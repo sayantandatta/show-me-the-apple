@@ -1,0 +1,2403 @@
+{
+"rose": [
+{
+"n": 0,
+"taxon": "roses",
+"credit": "(c) lamprisdimitris, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 128386918
+},
+{
+"n": 1,
+"taxon": "roses",
+"credit": "(c) \u042e\u0440\u0438\u0439 \u0414\u0430\u043d\u0438\u043b\u0435\u0432\u0441\u043a\u0438\u0439 (Yuriy Danilevsky), some rights reserved (CC BY), uploaded by \u042e\u0440\u0438\u0439 \u0414\u0430\u043d\u0438\u043b\u0435\u0432\u0441\u043a\u0438\u0439 (Yuriy Danilevsky)",
+"license": "cc-by",
+"id": 50016224
+},
+{
+"n": 2,
+"taxon": "roses",
+"credit": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+"license": "cc-by-sa",
+"id": 239297896
+}
+],
+"sunflower": [
+{
+"n": 0,
+"taxon": "Common Sunflower",
+"credit": "(c) Emily Scherer, some rights reserved (CC BY-NC), uploaded by Emily Scherer",
+"license": "cc-by-nc",
+"id": 323768714
+},
+{
+"n": 1,
+"taxon": "Common Sunflower",
+"credit": "(c) Emily Scherer, some rights reserved (CC BY-NC), uploaded by Emily Scherer",
+"license": "cc-by-nc",
+"id": 323768723
+},
+{
+"n": 2,
+"taxon": "Common Sunflower",
+"credit": "(c) Cristopher Rodr\u00edguez-Moreira, some rights reserved (CC BY-NC), uploaded by Cristopher Rodr\u00edguez-Moreira",
+"license": "cc-by-nc",
+"id": 186348243
+}
+],
+"lotus": [
+{
+"n": 0,
+"taxon": "Sacred Lotus",
+"credit": "(c) Inessa Ermolina, some rights reserved (CC BY-NC), uploaded by Inessa Ermolina",
+"license": "cc-by-nc",
+"id": 116385724
+},
+{
+"n": 1,
+"taxon": "Sacred Lotus",
+"credit": "(c) Yuwaraj Gurjar, some rights reserved (CC BY-NC), uploaded by Yuwaraj Gurjar",
+"license": "cc-by-nc",
+"id": 88667367
+},
+{
+"n": 2,
+"taxon": "Sacred Lotus",
+"credit": "(c) Dr. Alexey Yakovlev, all rights reserved, uploaded by Dr. Alexey Yakovlev",
+"license": null,
+"id": 205780221
+}
+],
+"tulip": [
+{
+"n": 0,
+"taxon": "tulips",
+"credit": "(c) \u0412\u0430\u0434\u0438\u043c, some rights reserved (CC BY-NC), uploaded by \u0412\u0430\u0434\u0438\u043c",
+"license": "cc-by-nc",
+"id": 118436887
+},
+{
+"n": 1,
+"taxon": "tulips",
+"credit": "(c) vladimir_epiktetov, some rights reserved (CC BY-NC), uploaded by vladimir_epiktetov",
+"license": "cc-by-nc",
+"id": 59432490
+},
+{
+"n": 2,
+"taxon": "tulips",
+"credit": "(c) Alenka Mihoric, some rights reserved (CC BY-NC), uploaded by Alenka Mihoric",
+"license": "cc-by-nc",
+"id": 170855133
+}
+],
+"daisy": [
+{
+"n": 0,
+"taxon": "Lawn daisy",
+"credit": "(c) m.dolores paderne sa\u2026, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 515847774
+},
+{
+"n": 1,
+"taxon": "Lawn daisy",
+"credit": "(c) Ben S., some rights reserved (CC BY-NC), uploaded by Ben S.",
+"license": "cc-by-nc",
+"id": 639680798
+},
+{
+"n": 2,
+"taxon": "Lawn daisy",
+"credit": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+"license": "cc-by-sa",
+"id": 208767960
+}
+],
+"marigold": [
+{
+"n": 0,
+"taxon": "Mexican Marigold",
+"credit": "(c) sofiadanielaperezsan01, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 446036067
+},
+{
+"n": 1,
+"taxon": "Mexican Marigold",
+"credit": "(c) Le\u00f3n Alexei Pizano Rodr\u00edguez, all rights reserved, uploaded by Le\u00f3n Alexei Pizano Rodr\u00edguez",
+"license": null,
+"id": 103434091
+},
+{
+"n": 2,
+"taxon": "Mexican Marigold",
+"credit": "(c) George Branchaud, all rights reserved, uploaded by George Branchaud",
+"license": null,
+"id": 48494494
+}
+],
+"hibiscus": [
+{
+"n": 0,
+"taxon": "Tricolor Hibiscus",
+"credit": "(c) sylb, all rights reserved, uploaded by sylb",
+"license": null,
+"id": 244124614
+},
+{
+"n": 1,
+"taxon": "Tricolor Hibiscus",
+"credit": "(c) sylb, all rights reserved, uploaded by sylb",
+"license": null,
+"id": 238725303
+},
+{
+"n": 2,
+"taxon": "Tricolor Hibiscus",
+"credit": "(c) Ariel Hernandez, some rights reserved (CC BY-NC), uploaded by Ariel Hernandez",
+"license": "cc-by-nc",
+"id": 263181044
+}
+],
+"lily": [
+{
+"n": 0,
+"taxon": "Madonna lily",
+"credit": "(c) Konstantinos Kalaentzis, all rights reserved, uploaded by Konstantinos Kalaentzis",
+"license": null,
+"id": 166792719
+},
+{
+"n": 1,
+"taxon": "Madonna lily",
+"credit": "(c) Li Jianong, some rights reserved (CC BY-NC), uploaded by Li Jianong",
+"license": "cc-by-nc",
+"id": 445450594
+},
+{
+"n": 2,
+"taxon": "Madonna lily",
+"credit": "(c) Kostas Zontanos, some rights reserved (CC BY), uploaded by Kostas Zontanos",
+"license": "cc-by",
+"id": 11248976
+}
+],
+"lavender": [
+{
+"n": 0,
+"taxon": "Common Lavender",
+"credit": "(c) epicnom, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 157057
+},
+{
+"n": 1,
+"taxon": "Common Lavender",
+"credit": "(c) Andrey Zharkikh, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 2697772
+},
+{
+"n": 2,
+"taxon": "Common Lavender",
+"credit": "(c) Andrey Zharkikh, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 2697773
+}
+],
+"dandelion": [
+{
+"n": 0,
+"taxon": "common dandelion",
+"credit": "(c) Paul Reeves, some rights reserved (CC BY-NC-SA), uploaded by Paul Reeves",
+"license": "cc-by-nc-sa",
+"id": 23575133
+},
+{
+"n": 1,
+"taxon": "common dandelion",
+"credit": "(c) Jason Grant, some rights reserved (CC BY), uploaded by Jason Grant",
+"license": "cc-by",
+"id": 127729932
+},
+{
+"n": 2,
+"taxon": "common dandelion",
+"credit": "(c) Yung-Lun Lin, some rights reserved (CC BY), uploaded by Yung-Lun Lin",
+"license": "cc-by",
+"id": 349813880
+}
+],
+"cactus": [
+{
+"n": 0,
+"taxon": "saguaro",
+"credit": "(c) Marianne Skov Jensen, some rights reserved (CC BY-NC), uploaded by Marianne Skov Jensen",
+"license": "cc-by-nc",
+"id": 77029090
+},
+{
+"n": 1,
+"taxon": "saguaro",
+"credit": "(c) Neil Hunt, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 81394
+},
+{
+"n": 2,
+"taxon": "saguaro",
+"credit": "(c) Steve Jones, some rights reserved (CC BY-NC), uploaded by Steve Jones",
+"license": "cc-by-nc",
+"id": 3046302
+}
+],
+"bamboo": [
+{
+"n": 0,
+"taxon": "common bamboo",
+"credit": "(c) darilismelendez84, some rights reserved (CC BY-NC), uploaded by darilismelendez84",
+"license": "cc-by-nc",
+"id": 104285251
+},
+{
+"n": 1,
+"taxon": "common bamboo",
+"credit": "(c) Maria Andrea A, some rights reserved (CC BY-NC), uploaded by Maria Andrea A",
+"license": "cc-by-nc",
+"id": 908390
+},
+{
+"n": 2,
+"taxon": "common bamboo",
+"credit": "(c) David Bree, some rights reserved (CC BY-NC), uploaded by David Bree",
+"license": "cc-by-nc",
+"id": 341671868
+}
+],
+"palm-tree": [
+{
+"n": 0,
+"taxon": "coconut palm",
+"credit": "(c) Kimberlie Sasan, some rights reserved (CC BY-ND), uploaded by Kimberlie Sasan",
+"license": "cc-by-nd",
+"id": 2373013
+},
+{
+"n": 1,
+"taxon": "coconut palm",
+"credit": "(c) Tiziano Luka Pesci Rubilar, some rights reserved (CC BY), uploaded by Tiziano Luka Pesci Rubilar",
+"license": "cc-by",
+"id": 117245085
+},
+{
+"n": 2,
+"taxon": "coconut palm",
+"credit": "(c) Steve Maldonado Silvestrini, some rights reserved (CC BY-NC), uploaded by Steve Maldonado Silvestrini",
+"license": "cc-by-nc",
+"id": 389189537
+}
+],
+"banyan-tree": [
+{
+"n": 0,
+"taxon": "Figs",
+"credit": "(c) Rudy Gelis, all rights reserved, uploaded by Rudy Gelis",
+"license": null,
+"id": 106941726
+},
+{
+"n": 1,
+"taxon": "Figs",
+"credit": "(c) susanneleonhartsberger, some rights reserved (CC BY-NC), uploaded by susanneleonhartsberger",
+"license": "cc-by-nc",
+"id": 220673992
+},
+{
+"n": 2,
+"taxon": "Figs",
+"credit": "(c) Saul Miguel Z, some rights reserved (CC BY-NC), uploaded by Saul Miguel Z",
+"license": "cc-by-nc",
+"id": 177750335
+}
+],
+"pine-tree": [
+{
+"n": 0,
+"taxon": "Scots pine",
+"credit": "(c) mustafa g\u00f6kmen, all rights reserved, uploaded by mustafa g\u00f6kmen",
+"license": null,
+"id": 60121428
+},
+{
+"n": 1,
+"taxon": "Scots pine",
+"credit": "(c) vyatka, some rights reserved (CC BY-NC), uploaded by vyatka",
+"license": "cc-by-nc",
+"id": 171073483
+},
+{
+"n": 2,
+"taxon": "Scots pine",
+"credit": "(c) Douglas Goldman, some rights reserved (CC BY-SA), uploaded by Douglas Goldman",
+"license": "cc-by-sa",
+"id": 268451762
+}
+],
+"fern": [
+{
+"n": 0,
+"taxon": "male fern",
+"credit": "(c) Jeremy Graves, all rights reserved, uploaded by Jeremy Graves",
+"license": null,
+"id": 19955604
+},
+{
+"n": 1,
+"taxon": "male fern",
+"credit": "(c) Valentin Hamon, some rights reserved (CC BY-NC), uploaded by Valentin Hamon",
+"license": "cc-by-nc",
+"id": 93296392
+},
+{
+"n": 2,
+"taxon": "male fern",
+"credit": "(c) Chris Ecroyd, some rights reserved (CC BY), uploaded by Chris Ecroyd",
+"license": "cc-by",
+"id": 27804415
+}
+],
+"moss": [
+{
+"n": 0,
+"taxon": "Mosses",
+"credit": "(c) Jason M Crockwell, some rights reserved (CC BY-NC-ND), uploaded by Jason M Crockwell",
+"license": "cc-by-nc-nd",
+"id": 3180282
+},
+{
+"n": 1,
+"taxon": "Mosses",
+"credit": "(c) leithallb, some rights reserved (CC BY-NC), uploaded by leithallb",
+"license": "cc-by-nc",
+"id": 29821039
+},
+{
+"n": 2,
+"taxon": "Mosses",
+"credit": "no rights reserved, uploaded by Peter de Lange",
+"license": "cc0",
+"id": 5454866
+}
+],
+"yak": [
+{
+"n": 0,
+"taxon": "Domestic Yak",
+"credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 253802998
+},
+{
+"n": 1,
+"taxon": "Domestic Yak",
+"credit": "(c) rubenbc, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 253802785
+},
+{
+"n": 2,
+"taxon": "Domestic Yak",
+"credit": "(c) RedGazelle15, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 149500100
+}
+],
+"reindeer": [
+{
+"n": 0,
+"taxon": "pixie cup and reindeer lichens",
+"credit": "(c) Tom Walker, some rights reserved (CC BY-NC), uploaded by Tom Walker",
+"license": "cc-by-nc",
+"id": 56773750
+},
+{
+"n": 1,
+"taxon": "pixie cup and reindeer lichens",
+"credit": "(c) Vladimir Bryukhov, some rights reserved (CC BY-NC), uploaded by Vladimir Bryukhov",
+"license": "cc-by-nc",
+"id": 61144667
+},
+{
+"n": 2,
+"taxon": "pixie cup and reindeer lichens",
+"credit": "(c) Jason Hollinger, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 226565
+}
+],
+"moose": [
+{
+"n": 0,
+"taxon": "Mosses",
+"credit": "(c) Jason M Crockwell, some rights reserved (CC BY-NC-ND), uploaded by Jason M Crockwell",
+"license": "cc-by-nc-nd",
+"id": 3180282
+},
+{
+"n": 1,
+"taxon": "Mosses",
+"credit": "(c) leithallb, some rights reserved (CC BY-NC), uploaded by leithallb",
+"license": "cc-by-nc",
+"id": 29821039
+},
+{
+"n": 2,
+"taxon": "Mosses",
+"credit": "no rights reserved, uploaded by Peter de Lange",
+"license": "cc0",
+"id": 5454866
+}
+],
+"antelope": [
+{
+"n": 0,
+"taxon": "Blackbuck",
+"credit": "(c) Avinash Bhagat, some rights reserved (CC BY-NC), uploaded by Avinash Bhagat",
+"license": "cc-by-nc",
+"id": 321065501
+},
+{
+"n": 1,
+"taxon": "Blackbuck",
+"credit": "(c) Paulmathi Vinod, some rights reserved (CC BY), uploaded by Paulmathi Vinod",
+"license": "cc-by",
+"id": 138665281
+},
+{
+"n": 2,
+"taxon": "Blackbuck",
+"credit": "(c) Sourav Halder, some rights reserved (CC BY-NC), uploaded by Sourav Halder",
+"license": "cc-by-nc",
+"id": 239063808
+}
+],
+"gazelle": [
+{
+"n": 0,
+"taxon": "Thomson's Gazelle",
+"credit": "(c) Peter Steward, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 345585066
+},
+{
+"n": 1,
+"taxon": "Thomson's Gazelle",
+"credit": "(c) subhashc, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 55987645
+},
+{
+"n": 2,
+"taxon": "Thomson's Gazelle",
+"credit": "(c) Nancy Christensen, all rights reserved, uploaded by Nancy Christensen",
+"license": null,
+"id": 132041009
+}
+],
+"warthog": [
+{
+"n": 0,
+"taxon": "Common Warthog",
+"credit": "(c) Mark Sikking, all rights reserved, uploaded by Mark Sikking",
+"license": null,
+"id": 264074428
+},
+{
+"n": 1,
+"taxon": "Common Warthog",
+"credit": "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 251735512
+},
+{
+"n": 2,
+"taxon": "Common Warthog",
+"credit": "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 187832008
+}
+],
+"wild-boar": [
+{
+"n": 0,
+"taxon": "Wild Boar",
+"credit": "(c) Nathalie Hausser, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 414500081
+},
+{
+"n": 1,
+"taxon": "Wild Boar",
+"credit": "(c) Paolo Mazzei, some rights reserved (CC BY-NC), uploaded by Paolo Mazzei",
+"license": "cc-by-nc",
+"id": 259197247
+},
+{
+"n": 2,
+"taxon": "Wild Boar",
+"credit": "(c) H\u00e5vard Rosenlund, all rights reserved, uploaded by H\u00e5vard Rosenlund",
+"license": null,
+"id": 270077658
+}
+],
+"jaguar": [
+{
+"n": 0,
+"taxon": "Lady Beetles",
+"credit": "(c) Ryosuke Kuwahara, some rights reserved (CC BY-NC), uploaded by Ryosuke Kuwahara",
+"license": "cc-by-nc",
+"id": 75979875
+},
+{
+"n": 1,
+"taxon": "Lady Beetles",
+"credit": "(c) Stuart Tingley, some rights reserved (CC BY-NC), uploaded by Stuart Tingley",
+"license": "cc-by-nc",
+"id": 33382751
+},
+{
+"n": 2,
+"taxon": "Lady Beetles",
+"credit": "(c) Jess Addams, all rights reserved, uploaded by Jess Addams",
+"license": null,
+"id": 175009156
+}
+],
+"black-panther": [
+{
+"n": 0,
+"taxon": "Carpenter, Leopard, Goat, and Allied Moths",
+"credit": "(c) Jaunne-Marelize Van Tonder, some rights reserved (CC BY-NC), uploaded by Jaunne-Marelize Van Tonder",
+"license": "cc-by-nc",
+"id": 30957047
+},
+{
+"n": 1,
+"taxon": "Carpenter, Leopard, Goat, and Allied Moths",
+"credit": "(c) Leonard Worthington, all rights reserved, uploaded by Leonard Worthington",
+"license": null,
+"id": 8804814
+},
+{
+"n": 2,
+"taxon": "Carpenter, Leopard, Goat, and Allied Moths",
+"credit": "(c) fubr, some rights reserved (CC BY-NC-ND), uploaded by fubr",
+"license": "cc-by-nc-nd",
+"id": 13729336
+}
+],
+"lynx": [
+{
+"n": 0,
+"taxon": "Eurasian Lynx",
+"credit": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning",
+"license": "cc-by",
+"id": 186702089
+},
+{
+"n": 1,
+"taxon": "Eurasian Lynx",
+"credit": "(c) Julia Moning, some rights reserved (CC BY), uploaded by Julia Moning",
+"license": "cc-by",
+"id": 246545275
+},
+{
+"n": 2,
+"taxon": "Eurasian Lynx",
+"credit": "(c) ZhenningLiu, some rights reserved (CC BY-NC), uploaded by ZhenningLiu",
+"license": "cc-by-nc",
+"id": 352868575
+}
+],
+"snow-leopard": [
+{
+"n": 0,
+"taxon": "Snow Leopard",
+"credit": "(c) Tambako The Jaguar, some rights reserved (CC BY-ND)",
+"license": "cc-by-nd",
+"id": 16308659
+},
+{
+"n": 1,
+"taxon": "Snow Leopard",
+"credit": "(c) Cloudtail the Snow Leopard, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 165382770
+},
+{
+"n": 2,
+"taxon": "Snow Leopard",
+"credit": "(c) \u6b66\u4ea6\u4e7e Yiqian Wu, some rights reserved (CC BY-NC), uploaded by \u6b66\u4ea6\u4e7e Yiqian Wu",
+"license": "cc-by-nc",
+"id": 280553502
+}
+],
+"baboon": [
+{
+"n": 0,
+"taxon": "Olive Baboon",
+"credit": "(c) Hugo Foxonet, all rights reserved, uploaded by Hugo Foxonet",
+"license": null,
+"id": 455319533
+},
+{
+"n": 1,
+"taxon": "Olive Baboon",
+"credit": "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+"license": "cc-by-nc",
+"id": 167939972
+},
+{
+"n": 2,
+"taxon": "Olive Baboon",
+"credit": "(c) 116916927065934112165, some rights reserved (CC BY), uploaded by 116916927065934112165",
+"license": "cc-by",
+"id": 33125
+}
+],
+"lemur": [
+{
+"n": 0,
+"taxon": "Ring-tailed Lemur",
+"credit": "(c) Tambako The Jaguar, some rights reserved (CC BY-ND)",
+"license": "cc-by-nd",
+"id": 25492
+},
+{
+"n": 1,
+"taxon": "Ring-tailed Lemur",
+"credit": "(c) Cloudtail the Snow Leopard, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 452483926
+},
+{
+"n": 2,
+"taxon": "Ring-tailed Lemur",
+"credit": "(c) Tambako The Jaguar, some rights reserved (CC BY-ND)",
+"license": "cc-by-nd",
+"id": 27154590
+}
+],
+"gibbon": [
+{
+"n": 0,
+"taxon": "Lar Gibbon",
+"credit": "(c) Ladislav Kr\u00e1l, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 265476979
+},
+{
+"n": 1,
+"taxon": "Lar Gibbon",
+"credit": "(c) Luca Napelo, some rights reserved (CC BY), uploaded by Luca Napelo",
+"license": "cc-by",
+"id": 84760698
+},
+{
+"n": 2,
+"taxon": "Lar Gibbon",
+"credit": "(c) \u0e27\u0e34\u0e0a\u0e34\u0e15 \u0e01\u0e2d\u0e07\u0e04\u0e33, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 263076602
+}
+],
+"anteater": [
+{
+"n": 0,
+"taxon": "Giant Anteater",
+"credit": "(c) Andy Jones, some rights reserved (CC BY-NC), uploaded by Andy Jones",
+"license": "cc-by-nc",
+"id": 108811809
+},
+{
+"n": 1,
+"taxon": "Giant Anteater",
+"credit": "(c) Fernando Flores, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 123119770
+},
+{
+"n": 2,
+"taxon": "Giant Anteater",
+"credit": "(c) barloventomagico, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 123119769
+}
+],
+"armadillo": [
+{
+"n": 0,
+"taxon": "Nine-banded Armadillos and Allies",
+"credit": "(c) Danny Goodding, all rights reserved, uploaded by Danny Goodding",
+"license": null,
+"id": 13756612
+},
+{
+"n": 1,
+"taxon": "Nine-banded Armadillos and Allies",
+"credit": "(c) fervaldezr, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 152031648
+},
+{
+"n": 2,
+"taxon": "Nine-banded Armadillos and Allies",
+"credit": "(c) James Tetreau, some rights reserved (CC BY), uploaded by James Tetreau",
+"license": "cc-by",
+"id": 285045112
+}
+],
+"platypus": [
+{
+"n": 0,
+"taxon": "Platypus",
+"credit": "(c) Alec Karcz, some rights reserved (CC BY-NC), uploaded by Alec Karcz",
+"license": "cc-by-nc",
+"id": 430934363
+},
+{
+"n": 1,
+"taxon": "Platypus",
+"credit": "(c) Jono Dashper, all rights reserved, uploaded by Jono Dashper",
+"license": null,
+"id": 278342378
+},
+{
+"n": 2,
+"taxon": "Platypus",
+"credit": "(c) Julien Rouard - Dreamtime Nature Photography, all rights reserved, uploaded by Julien Rouard - Dreamtime Nature Photography",
+"license": null,
+"id": 100089852
+}
+],
+"wombat": [
+{
+"n": 0,
+"taxon": "Bare-nosed Wombats",
+"credit": "(c) Duncan, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 32713
+},
+{
+"n": 1,
+"taxon": "Bare-nosed Wombats",
+"credit": "(c) Kai Squires, some rights reserved (CC BY), uploaded by Kai Squires",
+"license": "cc-by",
+"id": 64780758
+},
+{
+"n": 2,
+"taxon": "Bare-nosed Wombats",
+"credit": "(c) tas47, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 10712429
+}
+],
+"walrus": [
+{
+"n": 0,
+"taxon": "Walrus",
+"credit": "(c) Charles Young, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 65857
+},
+{
+"n": 1,
+"taxon": "Walrus",
+"credit": "(c) jfavery, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 218134551
+},
+{
+"n": 2,
+"taxon": "Walrus",
+"credit": "(c) Stephen Cresswell, some rights reserved (CC BY-NC-ND), uploaded by Stephen Cresswell",
+"license": "cc-by-nc-nd",
+"id": 60726767
+}
+],
+"seal": [
+{
+"n": 0,
+"taxon": "Harbor Seal",
+"credit": "(c) Andrew Reding, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 190781322
+},
+{
+"n": 1,
+"taxon": "Harbor Seal",
+"credit": "(c) Foxa Nature, all rights reserved, uploaded by Foxa Nature",
+"license": null,
+"id": 376604003
+},
+{
+"n": 2,
+"taxon": "Harbor Seal",
+"credit": "(c) Pierce Louderback, some rights reserved (CC BY-NC), uploaded by Pierce Louderback",
+"license": "cc-by-nc",
+"id": 318367039
+}
+],
+"orca": [
+{
+"n": 0,
+"taxon": "Orca",
+"credit": "(c) Sherry Kirkvold, some rights reserved (CC BY-NC), uploaded by Sherry Kirkvold",
+"license": "cc-by-nc",
+"id": 223550594
+},
+{
+"n": 1,
+"taxon": "Orca",
+"credit": "(c) Zach Baranowski, some rights reserved (CC BY-NC-ND), uploaded by Zach Baranowski",
+"license": "cc-by-nc-nd",
+"id": 28076087
+},
+{
+"n": 2,
+"taxon": "Orca",
+"credit": "\nRobert Pittman, no known copyright restrictions (public domain)",
+"license": "pd",
+"id": 360303852
+}
+],
+"narwhal": [
+{
+"n": 0,
+"taxon": "Narwhal",
+"credit": "(c) \n\u043f\u0440\u0435\u0441\u0441-\u0441\u043b\u0443\u0436\u0431\u0430 \u041f\u0410\u041e \"\u0413\u0430\u0437\u043f\u0440\u043e\u043c \u043d\u0435\u0444\u0442\u044c\", some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 66927345
+},
+{
+"n": 1,
+"taxon": "Narwhal",
+"credit": "(c) \n\u043f\u0440\u0435\u0441\u0441-\u0441\u043b\u0443\u0436\u0431\u0430 \u041f\u0410\u041e \"\u0413\u0430\u0437\u043f\u0440\u043e\u043c \u043d\u0435\u0444\u0442\u044c\", some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 66927347
+},
+{
+"n": 2,
+"taxon": "Narwhal",
+"credit": "(c) \n\u043f\u0440\u0435\u0441\u0441-\u0441\u043b\u0443\u0436\u0431\u0430 \u041f\u0410\u041e \"\u0413\u0430\u0437\u043f\u0440\u043e\u043c \u043d\u0435\u0444\u0442\u044c\", some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 66927346
+}
+],
+"manatee": [
+{
+"n": 0,
+"taxon": "West Indian Manatee",
+"credit": "(c) U.S. Fish and Wildlife Service Headquarters, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 17174106
+},
+{
+"n": 1,
+"taxon": "West Indian Manatee",
+"credit": "(c) Phil's 1stPix, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 77798574
+},
+{
+"n": 2,
+"taxon": "West Indian Manatee",
+"credit": "(c) ungerlord, some rights reserved (CC BY-NC), uploaded by ungerlord",
+"license": "cc-by-nc",
+"id": 173261823
+}
+],
+"squid": [
+{
+"n": 0,
+"taxon": "Loligo",
+"credit": "(c) josepvilanova, some rights reserved (CC BY-NC), uploaded by josepvilanova",
+"license": "cc-by-nc",
+"id": 61345280
+},
+{
+"n": 1,
+"taxon": "Loligo",
+"credit": "(c) josepvilanova, some rights reserved (CC BY-NC), uploaded by josepvilanova",
+"license": "cc-by-nc",
+"id": 61345271
+},
+{
+"n": 2,
+"taxon": "Loligo",
+"credit": "(c) josepvilanova, some rights reserved (CC BY-NC), uploaded by josepvilanova",
+"license": "cc-by-nc",
+"id": 63132769
+}
+],
+"shrimp": [
+{
+"n": 0,
+"taxon": "Caridean Shrimps",
+"credit": "(c) Pat Webster @underwaterpat, all rights reserved, uploaded by Pat Webster @underwaterpat",
+"license": null,
+"id": 177833907
+},
+{
+"n": 1,
+"taxon": "Caridean Shrimps",
+"credit": "(c) Riccardo Novaga, some rights reserved (CC BY-NC), uploaded by Riccardo Novaga",
+"license": "cc-by-nc",
+"id": 113019074
+},
+{
+"n": 2,
+"taxon": "Caridean Shrimps",
+"credit": "(c) Susan Wise-Eagle, some rights reserved (CC BY-NC), uploaded by Susan Wise-Eagle",
+"license": "cc-by-nc",
+"id": 18630718
+}
+],
+"clam": [
+{
+"n": 0,
+"taxon": "Northern Quahog",
+"credit": "(c) 2011 Marlo F. Krisberg, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 11249996
+},
+{
+"n": 1,
+"taxon": "Northern Quahog",
+"credit": "(c) Tig, all rights reserved, uploaded by Tig",
+"license": null,
+"id": 2985397
+},
+{
+"n": 2,
+"taxon": "Northern Quahog",
+"credit": "(c) Violet T., some rights reserved (CC BY), uploaded by Violet T.",
+"license": "cc-by",
+"id": 172397098
+}
+],
+"oyster": [
+{
+"n": 0,
+"taxon": "Pacific Oyster",
+"credit": "no rights reserved, uploaded by Al Kordesch",
+"license": "cc0",
+"id": 50908026
+},
+{
+"n": 1,
+"taxon": "Pacific Oyster",
+"credit": "(c) Rosser1954, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 116031021
+},
+{
+"n": 2,
+"taxon": "Pacific Oyster",
+"credit": "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+"license": "cc-by-nc",
+"id": 14067853
+}
+],
+"sea-urchin": [
+{
+"n": 0,
+"taxon": "Pacific Purple Sea Urchin",
+"credit": "(c) Dave, some rights reserved (CC BY-NC), uploaded by Dave",
+"license": "cc-by-nc",
+"id": 338665145
+},
+{
+"n": 1,
+"taxon": "Pacific Purple Sea Urchin",
+"credit": "(c) Genevi\u00e8ve Reynolds, some rights reserved (CC BY-NC), uploaded by Genevi\u00e8ve Reynolds",
+"license": "cc-by-nc",
+"id": 47373091
+},
+{
+"n": 2,
+"taxon": "Pacific Purple Sea Urchin",
+"credit": "(c) Robby Deans, some rights reserved (CC BY-NC), uploaded by Robby Deans",
+"license": "cc-by-nc",
+"id": 40831338
+}
+],
+"sea-turtle": [
+{
+"n": 0,
+"taxon": "Green Sea Turtle",
+"credit": "(c) MARC MARTIN SOLA, some rights reserved (CC BY-NC), uploaded by MARC MARTIN SOLA",
+"license": "cc-by-nc",
+"id": 197457958
+},
+{
+"n": 1,
+"taxon": "Green Sea Turtle",
+"credit": "(c) Paul Asman and Jill Lenoble, some rights reserved (CC BY), uploaded by Paul Asman and Jill Lenoble",
+"license": "cc-by",
+"id": 160686955
+},
+{
+"n": 2,
+"taxon": "Green Sea Turtle",
+"credit": "(c) Mountains to Sea Conservation Trust, some rights reserved (CC BY-NC), uploaded by Mountains to Sea Conservation Trust",
+"license": "cc-by-nc",
+"id": 39375107
+}
+],
+"tortoise": [
+{
+"n": 0,
+"taxon": "Indian Star Tortoise",
+"credit": "(c) Otto Byl\u00e9n Claesson, some rights reserved (CC BY-NC), uploaded by Otto Byl\u00e9n Claesson",
+"license": "cc-by-nc",
+"id": 109310050
+},
+{
+"n": 1,
+"taxon": "Indian Star Tortoise",
+"credit": "(c) kuribo, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 1800706
+},
+{
+"n": 2,
+"taxon": "Indian Star Tortoise",
+"credit": "(c) Pieter Prins, some rights reserved (CC BY-SA), uploaded by Pieter Prins",
+"license": "cc-by-sa",
+"id": 58244346
+}
+],
+"gecko": [
+{
+"n": 0,
+"taxon": "Tokay Gecko",
+"credit": "(c) Ganjar Cahyadi, some rights reserved (CC BY-NC), uploaded by Ganjar Cahyadi",
+"license": "cc-by-nc",
+"id": 7460707
+},
+{
+"n": 1,
+"taxon": "Tokay Gecko",
+"credit": "(c) Xavier Rufray, some rights reserved (CC BY-NC), uploaded by Xavier Rufray",
+"license": "cc-by-nc",
+"id": 104000974
+},
+{
+"n": 2,
+"taxon": "Tokay Gecko",
+"credit": "(c) Andrew Hoffman, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 91048963
+}
+],
+"komodo-dragon": [
+{
+"n": 0,
+"taxon": "Komodo Dragon",
+"credit": "(c) M. Ewell Young, some rights reserved (CC BY-NC), uploaded by M. Ewell Young",
+"license": "cc-by-nc",
+"id": 1892238
+},
+{
+"n": 1,
+"taxon": "Komodo Dragon",
+"credit": "(c) Bernard T Wahyu Wiryanta, some rights reserved (CC BY-NC), uploaded by Bernard T Wahyu Wiryanta",
+"license": "cc-by-nc",
+"id": 242367375
+},
+{
+"n": 2,
+"taxon": "Komodo Dragon",
+"credit": "(c) Mark Rosenstein, some rights reserved (CC BY-NC), uploaded by Mark Rosenstein",
+"license": "cc-by-nc",
+"id": 913537
+}
+],
+"alligator": [
+{
+"n": 0,
+"taxon": "American Alligator",
+"credit": "(c) sandiwheeler, some rights reserved (CC BY-NC), uploaded by sandiwheeler",
+"license": "cc-by-nc",
+"id": 446571555
+},
+{
+"n": 1,
+"taxon": "American Alligator",
+"credit": "(c) William Wise Photography, all rights reserved, uploaded by William Wise Photography",
+"license": null,
+"id": 343508251
+},
+{
+"n": 2,
+"taxon": "American Alligator",
+"credit": "(c) Josiah Smith, some rights reserved (CC BY-NC), uploaded by Josiah Smith",
+"license": "cc-by-nc",
+"id": 482931168
+}
+],
+"cobra": [
+{
+"n": 0,
+"taxon": "Indian Cobra",
+"credit": "(c) shajanshaki, some rights reserved (CC BY-NC), uploaded by shajanshaki",
+"license": "cc-by-nc",
+"id": 553532776
+},
+{
+"n": 1,
+"taxon": "Indian Cobra",
+"credit": "(c) Pedram T\u00fcrko\u011flu, all rights reserved, uploaded by Pedram T\u00fcrko\u011flu",
+"license": null,
+"id": 430514699
+},
+{
+"n": 2,
+"taxon": "Indian Cobra",
+"credit": "(c) Wolfgang W\u00fcster, all rights reserved, uploaded by Wolfgang W\u00fcster",
+"license": null,
+"id": 35545393
+}
+],
+"python": [
+{
+"n": 0,
+"taxon": "Indian Python",
+"credit": "(c) John Sullivan, some rights reserved (CC BY-NC), uploaded by John Sullivan",
+"license": "cc-by-nc",
+"id": 51465007
+},
+{
+"n": 1,
+"taxon": "Indian Python",
+"credit": "(c) Rameez Elm, some rights reserved (CC BY-NC), uploaded by Rameez Elm",
+"license": "cc-by-nc",
+"id": 137977570
+},
+{
+"n": 2,
+"taxon": "Indian Python",
+"credit": "(c) Uday Agashe, some rights reserved (CC BY-NC), uploaded by Uday Agashe",
+"license": "cc-by-nc",
+"id": 90415814
+}
+],
+"toad": [
+{
+"n": 0,
+"taxon": "common toadflax",
+"credit": "(c) Maja Dumat, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 542354433
+},
+{
+"n": 1,
+"taxon": "common toadflax",
+"credit": "(c) alcojo94, all rights reserved",
+"license": null,
+"id": 304992620
+},
+{
+"n": 2,
+"taxon": "common toadflax",
+"credit": "(c) Alexander Baransky, some rights reserved (CC BY-NC), uploaded by Alexander Baransky",
+"license": "cc-by-nc",
+"id": 70867092
+}
+],
+"salamander": [
+{
+"n": 0,
+"taxon": "Fire Salamander",
+"credit": "(c) Frank Vassen, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 159805189
+},
+{
+"n": 1,
+"taxon": "Fire Salamander",
+"credit": "(c) Alexandre Roux, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 159805190
+},
+{
+"n": 2,
+"taxon": "Fire Salamander",
+"credit": "(c) jacquesjean, some rights reserved (CC BY-NC), uploaded by jacquesjean",
+"license": "cc-by-nc",
+"id": 106375317
+}
+],
+"eel": [
+{
+"n": 0,
+"taxon": "European Eel",
+"credit": "(c) Mattia, some rights reserved (CC BY-NC), uploaded by Mattia",
+"license": "cc-by-nc",
+"id": 21512695
+},
+{
+"n": 1,
+"taxon": "European Eel",
+"credit": "(c) Anne Holz, some rights reserved (CC BY-NC), uploaded by Anne Holz",
+"license": "cc-by-nc",
+"id": 712567454
+},
+{
+"n": 2,
+"taxon": "European Eel",
+"credit": "(c) Fr\u00e9d\u00e9ric ANDRE, some rights reserved (CC BY-NC), uploaded by Fr\u00e9d\u00e9ric ANDRE",
+"license": "cc-by-nc",
+"id": 263878760
+}
+],
+"salmon": [
+{
+"n": 0,
+"taxon": "Atlantic Salmon",
+"credit": "(c) chirleu, all rights reserved, uploaded by chirleu",
+"license": null,
+"id": 60703307
+},
+{
+"n": 1,
+"taxon": "Atlantic Salmon",
+"credit": "(c) joelgillespie, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 771652830
+},
+{
+"n": 2,
+"taxon": "Atlantic Salmon",
+"credit": "(c) stproc, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 178009492
+}
+],
+"clownfish": [
+{
+"n": 0,
+"taxon": "Ocellaris Anemonefish",
+"credit": "(c) Francois Libert, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 106318566
+},
+{
+"n": 1,
+"taxon": "Ocellaris Anemonefish",
+"credit": "(c) zsispeo, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 70548606
+},
+{
+"n": 2,
+"taxon": "Ocellaris Anemonefish",
+"credit": "(c) terence zahner, some rights reserved (CC BY-NC), uploaded by terence zahner",
+"license": "cc-by-nc",
+"id": 66706727
+}
+],
+"swordfish": [
+{
+"n": 0,
+"taxon": "Swordfishes",
+"credit": "(c) CAFS, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 152542
+},
+{
+"n": 1,
+"taxon": "Swordfishes",
+"credit": "(c) Adam J. Searcy, some rights reserved (CC BY), uploaded by Adam J. Searcy",
+"license": "cc-by",
+"id": 9119187
+},
+{
+"n": 2,
+"taxon": "Swordfishes",
+"credit": "(c) Adam J. Searcy, some rights reserved (CC BY), uploaded by Adam J. Searcy",
+"license": "cc-by",
+"id": 9119190
+}
+],
+"pufferfish": [
+{
+"n": 0,
+"taxon": "Longspined Porcupinefish",
+"credit": "(c) Fran\u00e7ois Libert, some rights reserved (CC BY-NC-SA), uploaded by Fran\u00e7ois Libert",
+"license": "cc-by-nc-sa",
+"id": 246231050
+},
+{
+"n": 1,
+"taxon": "Longspined Porcupinefish",
+"credit": "(c) Jane Kempler &amp; Andrew Goldby Freelance, some rights reserved (CC BY-NC-ND), uploaded by Jane Kempler &amp; Andrew Goldby Freelance",
+"license": "cc-by-nc-nd",
+"id": 477552059
+},
+{
+"n": 2,
+"taxon": "Longspined Porcupinefish",
+"credit": "(c) Dan Schofield, some rights reserved (CC BY), uploaded by Dan Schofield",
+"license": "cc-by",
+"id": 253493654
+}
+],
+"catfish": [
+{
+"n": 0,
+"taxon": "Channel Catfish",
+"credit": "(c) Mitchel Buckner, some rights reserved (CC BY-NC), uploaded by Mitchel Buckner",
+"license": "cc-by-nc",
+"id": 455557089
+},
+{
+"n": 1,
+"taxon": "Channel Catfish",
+"credit": "(c) Ryan Somma, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 529934192
+},
+{
+"n": 2,
+"taxon": "Channel Catfish",
+"credit": "USFWS Mountain Prairie, no known copyright restrictions (public domain)",
+"license": "pd",
+"id": 482706016
+}
+],
+"sparrow": [
+{
+"n": 0,
+"taxon": "House Sparrow",
+"credit": "(c) Ximo Galarza, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 4608133
+},
+{
+"n": 1,
+"taxon": "House Sparrow",
+"credit": "(c) Esteban Poveda, some rights reserved (CC BY), uploaded by Esteban Poveda",
+"license": "cc-by",
+"id": 136543105
+},
+{
+"n": 2,
+"taxon": "House Sparrow",
+"credit": "(c) Deepak Sundar, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 181802760
+}
+],
+"robin": [
+{
+"n": 0,
+"taxon": "European Robin",
+"credit": "(c) Jakob W., all rights reserved, uploaded by Jakob W.",
+"license": null,
+"id": 331946615
+},
+{
+"n": 1,
+"taxon": "European Robin",
+"credit": "(c) \u041b\u044e\u0434\u043c\u0438\u043b\u0430 \u041c\u0430\u043b\u044b\u0448\u0435\u0432\u0430, all rights reserved, uploaded by \u041b\u044e\u0434\u043c\u0438\u043b\u0430 \u041c\u0430\u043b\u044b\u0448\u0435\u0432\u0430",
+"license": null,
+"id": 771532815
+},
+{
+"n": 2,
+"taxon": "European Robin",
+"credit": "(c) naturpel, some rights reserved (CC BY-NC), uploaded by naturpel",
+"license": "cc-by-nc",
+"id": 104940884
+}
+],
+"woodpecker": [
+{
+"n": 0,
+"taxon": "Great Spotted Woodpecker",
+"credit": "(c) Elio Giacone, some rights reserved (CC BY-NC), uploaded by Elio Giacone",
+"license": "cc-by-nc",
+"id": 259132621
+},
+{
+"n": 1,
+"taxon": "Great Spotted Woodpecker",
+"credit": "(c) Li Jianong, some rights reserved (CC BY-NC), uploaded by Li Jianong",
+"license": "cc-by-nc",
+"id": 247355086
+},
+{
+"n": 2,
+"taxon": "Great Spotted Woodpecker",
+"credit": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools",
+"license": "cc-by-nc",
+"id": 3152163
+}
+],
+"kingfisher": [
+{
+"n": 0,
+"taxon": "Common Kingfisher",
+"credit": "(c) Mark Kilner, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 61266631
+},
+{
+"n": 1,
+"taxon": "Common Kingfisher",
+"credit": "(c) Frank Sengpiel, some rights reserved (CC BY), uploaded by Frank Sengpiel",
+"license": "cc-by",
+"id": 33183952
+},
+{
+"n": 2,
+"taxon": "Common Kingfisher",
+"credit": "(c) Sonal Patil, all rights reserved, uploaded by Sonal Patil",
+"license": null,
+"id": 1871631
+}
+],
+"seagull": [
+{
+"n": 0,
+"taxon": "European Herring Gull",
+"credit": "(c) Andrew Thompson, some rights reserved (CC BY-NC), uploaded by Andrew Thompson",
+"license": "cc-by-nc",
+"id": 198439202
+},
+{
+"n": 1,
+"taxon": "European Herring Gull",
+"credit": "(c) Fr\u00e9d\u00e9ric Blanchet, some rights reserved (CC BY-NC), uploaded by Fr\u00e9d\u00e9ric Blanchet",
+"license": "cc-by-nc",
+"id": 237013643
+},
+{
+"n": 2,
+"taxon": "European Herring Gull",
+"credit": "(c) Juan Miguel Artigas Azas, all rights reserved, uploaded by Juan Miguel Artigas Azas",
+"license": null,
+"id": 473396878
+}
+],
+"vulture": [
+{
+"n": 0,
+"taxon": "Griffon Vultures",
+"credit": "(c) Titouan Roguet, all rights reserved, uploaded by Titouan Roguet",
+"license": null,
+"id": 181654436
+},
+{
+"n": 1,
+"taxon": "Griffon Vultures",
+"credit": "(c) Sourav Halder, some rights reserved (CC BY-NC), uploaded by Sourav Halder",
+"license": "cc-by-nc",
+"id": 436152824
+},
+{
+"n": 2,
+"taxon": "Griffon Vultures",
+"credit": "(c) \u0413\u0435\u043d\u043d\u0430\u0434\u0438\u0439 \u0414\u044f\u043a\u0438\u043d, some rights reserved (CC BY-NC), uploaded by \u0413\u0435\u043d\u043d\u0430\u0434\u0438\u0439 \u0414\u044f\u043a\u0438\u043d",
+"license": "cc-by-nc",
+"id": 338001804
+}
+],
+"hawk": [
+{
+"n": 0,
+"taxon": "Red-tailed Hawk",
+"credit": "(c) Craig K. Hunt, some rights reserved (CC BY-NC), uploaded by Craig K. Hunt",
+"license": "cc-by-nc",
+"id": 101327658
+},
+{
+"n": 1,
+"taxon": "Red-tailed Hawk",
+"credit": "(c) tony_tumminello, some rights reserved (CC BY-NC), uploaded by tony_tumminello",
+"license": "cc-by-nc",
+"id": 106771128
+},
+{
+"n": 2,
+"taxon": "Red-tailed Hawk",
+"credit": "(c) Liam Huber, some rights reserved (CC BY-NC), uploaded by Liam Huber",
+"license": "cc-by-nc",
+"id": 236676280
+}
+],
+"falcon": [
+{
+"n": 0,
+"taxon": "Peregrine Falcon",
+"credit": "(c) nautiboy, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 188188183
+},
+{
+"n": 1,
+"taxon": "Peregrine Falcon",
+"credit": "(c) Kirby Morejohn, some rights reserved (CC BY-NC), uploaded by Kirby Morejohn",
+"license": "cc-by-nc",
+"id": 605144853
+},
+{
+"n": 2,
+"taxon": "Peregrine Falcon",
+"credit": "(c) nautiboy, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 212499709
+}
+],
+"crane": [
+{
+"n": 0,
+"taxon": "Sarus Crane",
+"credit": "(c) Uday Tarphe, all rights reserved, uploaded by Uday Tarphe",
+"license": null,
+"id": 240246165
+},
+{
+"n": 1,
+"taxon": "Sarus Crane",
+"credit": "(c) Maryse, some rights reserved (CC BY-NC), uploaded by Maryse",
+"license": "cc-by-nc",
+"id": 235517741
+},
+{
+"n": 2,
+"taxon": "Sarus Crane",
+"credit": "(c) Uday Agashe, some rights reserved (CC BY-NC), uploaded by Uday Agashe",
+"license": "cc-by-nc",
+"id": 252514461
+}
+],
+"heron": [
+{
+"n": 0,
+"taxon": "Grey Heron",
+"credit": "(c) Frank Sengpiel, some rights reserved (CC BY), uploaded by Frank Sengpiel",
+"license": "cc-by",
+"id": 73516715
+},
+{
+"n": 1,
+"taxon": "Grey Heron",
+"credit": "(c) Michel NOEL, some rights reserved (CC BY-NC), uploaded by Michel NOEL",
+"license": "cc-by-nc",
+"id": 194963194
+},
+{
+"n": 2,
+"taxon": "Grey Heron",
+"credit": "(c) Jannik Peters, all rights reserved, uploaded by Jannik Peters",
+"license": null,
+"id": 217855071
+}
+],
+"emu": [
+{
+"n": 0,
+"taxon": "eastern black nightshade",
+"credit": "(c) Michael J. Papay, some rights reserved (CC BY), uploaded by Michael J. Papay",
+"license": "cc-by",
+"id": 416206127
+},
+{
+"n": 1,
+"taxon": "eastern black nightshade",
+"credit": "(c) Charles Winder, some rights reserved (CC BY-NC), uploaded by Charles Winder",
+"license": "cc-by-nc",
+"id": 220478769
+},
+{
+"n": 2,
+"taxon": "eastern black nightshade",
+"credit": "no rights reserved, uploaded by lanechaffin",
+"license": "cc0",
+"id": 165202105
+}
+],
+"puffin": [
+{
+"n": 0,
+"taxon": "Atlantic Puffin",
+"credit": "(c) Paul Steeves, some rights reserved (CC BY-NC), uploaded by Paul Steeves",
+"license": "cc-by-nc",
+"id": 63139388
+},
+{
+"n": 1,
+"taxon": "Atlantic Puffin",
+"credit": "(c) Jackson W.F. Chu, some rights reserved (CC BY-NC-SA), uploaded by Jackson W.F. Chu",
+"license": "cc-by-nc-sa",
+"id": 94420777
+},
+{
+"n": 2,
+"taxon": "Atlantic Puffin",
+"credit": "(c) John Beatty, some rights reserved (CC BY-NC), uploaded by John Beatty",
+"license": "cc-by-nc",
+"id": 9191101
+}
+],
+"macaw": [
+{
+"n": 0,
+"taxon": "Scarlet Macaw",
+"credit": "(c) Andrew Whitworth, all rights reserved, uploaded by Andrew Whitworth",
+"license": null,
+"id": 67503679
+},
+{
+"n": 1,
+"taxon": "Scarlet Macaw",
+"credit": "(c) Matthew Patchett, some rights reserved (CC BY-NC), uploaded by Matthew Patchett",
+"license": "cc-by-nc",
+"id": 233350330
+},
+{
+"n": 2,
+"taxon": "Scarlet Macaw",
+"credit": "(c) John Turner Cambridge, some rights reserved (CC BY-NC), uploaded by John Turner Cambridge",
+"license": "cc-by-nc",
+"id": 624458795
+}
+],
+"cockatoo": [
+{
+"n": 0,
+"taxon": "Sulphur-crested Cockatoo",
+"credit": "(c) Peter and Shelly, some rights reserved (CC BY-NC), uploaded by Peter and Shelly",
+"license": "cc-by-nc",
+"id": 247007913
+},
+{
+"n": 1,
+"taxon": "Sulphur-crested Cockatoo",
+"credit": "(c) Blake Holloway, all rights reserved, uploaded by Blake Holloway",
+"license": null,
+"id": 713025595
+},
+{
+"n": 2,
+"taxon": "Sulphur-crested Cockatoo",
+"credit": "(c) kaif_na, some rights reserved (CC BY-NC), uploaded by kaif_na",
+"license": "cc-by-nc",
+"id": 74562595
+}
+],
+"budgie": [
+{
+"n": 0,
+"taxon": "Budgerigar",
+"credit": "(c) Joseph j7uy5, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 66388650
+},
+{
+"n": 1,
+"taxon": "Budgerigar",
+"credit": "(c) Sandy Horne, some rights reserved (CC BY-NC), uploaded by Sandy Horne",
+"license": "cc-by-nc",
+"id": 250803004
+},
+{
+"n": 2,
+"taxon": "Budgerigar",
+"credit": "(c) Arthur Chapman, some rights reserved (CC BY-NC-SA), uploaded by Arthur Chapman",
+"license": "cc-by-nc-sa",
+"id": 230357205
+}
+],
+"dove": [
+{
+"n": 0,
+"taxon": "Eurasian Collared-Dove",
+"credit": "(c) Daniel, all rights reserved, uploaded by Daniel",
+"license": null,
+"id": 61919353
+},
+{
+"n": 1,
+"taxon": "Eurasian Collared-Dove",
+"credit": "(c) Andrea Delbarba, all rights reserved, uploaded by Andrea Delbarba",
+"license": null,
+"id": 72570731
+},
+{
+"n": 2,
+"taxon": "Eurasian Collared-Dove",
+"credit": "(c) Iruka, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 72298521
+}
+],
+"magpie": [
+{
+"n": 0,
+"taxon": "Eurasian Magpie",
+"credit": "(c) Agust\u00edn Povedano, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 103446096
+},
+{
+"n": 1,
+"taxon": "Eurasian Magpie",
+"credit": "(c) Li Jianong, some rights reserved (CC BY-NC), uploaded by Li Jianong",
+"license": "cc-by-nc",
+"id": 270119612
+},
+{
+"n": 2,
+"taxon": "Eurasian Magpie",
+"credit": "(c) Dietmar Kuballa, all rights reserved, uploaded by Dietmar Kuballa",
+"license": null,
+"id": 256224620
+}
+],
+"myna": [
+{
+"n": 0,
+"taxon": "Common Myna",
+"credit": "(c) Paul, all rights reserved, uploaded by Paul",
+"license": null,
+"id": 354943417
+},
+{
+"n": 1,
+"taxon": "Common Myna",
+"credit": "(c) Ken Butler, some rights reserved (CC BY-NC), uploaded by Ken Butler",
+"license": "cc-by-nc",
+"id": 347665088
+},
+{
+"n": 2,
+"taxon": "Common Myna",
+"credit": "(c) cog2022, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 261626947
+}
+],
+"cuckoo": [
+{
+"n": 0,
+"taxon": "Common Cuckoo",
+"credit": "(c) Oleg, some rights reserved (CC BY-NC), uploaded by Oleg",
+"license": "cc-by-nc",
+"id": 380547488
+},
+{
+"n": 1,
+"taxon": "Common Cuckoo",
+"credit": "(c) Erik Eckstein, some rights reserved (CC BY-NC), uploaded by Erik Eckstein",
+"license": "cc-by-nc",
+"id": 393826932
+},
+{
+"n": 2,
+"taxon": "Common Cuckoo",
+"credit": "(c) falcons4life, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 41463665
+}
+],
+"swallow": [
+{
+"n": 0,
+"taxon": "Barn Swallow",
+"credit": "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings",
+"license": "cc-by-nc",
+"id": 122469139
+},
+{
+"n": 1,
+"taxon": "Barn Swallow",
+"credit": "(c) Donald Davesne, some rights reserved (CC BY), uploaded by Donald Davesne",
+"license": "cc-by",
+"id": 635249690
+},
+{
+"n": 2,
+"taxon": "Barn Swallow",
+"credit": "(c) Luis de Fr\u00edas, all rights reserved, uploaded by Luis de Fr\u00edas",
+"license": null,
+"id": 14903150
+}
+],
+"quail": [
+{
+"n": 0,
+"taxon": "Common Quail",
+"credit": "(c) J\u00e1n Svetl\u00edk, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 5788480
+},
+{
+"n": 1,
+"taxon": "Common Quail",
+"credit": "(c) Dragonfyre, some rights reserved (CC BY-NC), uploaded by Dragonfyre",
+"license": "cc-by-nc",
+"id": 227167679
+},
+{
+"n": 2,
+"taxon": "Common Quail",
+"credit": "(c) Dragonfyre, some rights reserved (CC BY-NC), uploaded by Dragonfyre",
+"license": "cc-by-nc",
+"id": 227167644
+}
+],
+"moth": [
+{
+"n": 0,
+"taxon": "Atlas Moth",
+"credit": "(c) Winsten Slowswakey, all rights reserved, uploaded by Winsten Slowswakey",
+"license": null,
+"id": 416188682
+},
+{
+"n": 1,
+"taxon": "Atlas Moth",
+"credit": "(c) j_sicarius, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 1302287
+},
+{
+"n": 2,
+"taxon": "Atlas Moth",
+"credit": "(c) Lee Kai Chong, some rights reserved (CC BY-NC), uploaded by Lee Kai Chong",
+"license": "cc-by-nc",
+"id": 26279662
+}
+],
+"wasp": [
+{
+"n": 0,
+"taxon": "Northern Paper Wasp",
+"credit": "(c) Alex Shure, some rights reserved (CC BY-NC), uploaded by Alex Shure",
+"license": "cc-by-nc",
+"id": 92100442
+},
+{
+"n": 1,
+"taxon": "Northern Paper Wasp",
+"credit": "(c) Nick Day, all rights reserved, uploaded by Nick Day",
+"license": null,
+"id": 56042996
+},
+{
+"n": 2,
+"taxon": "Northern Paper Wasp",
+"credit": "(c) S. Queen, some rights reserved (CC BY-NC), uploaded by S. Queen",
+"license": "cc-by-nc",
+"id": 46132693
+}
+],
+"cricket": [
+{
+"n": 0,
+"taxon": "Field Crickets",
+"credit": "(c) Danilo Hegg, all rights reserved, uploaded by Danilo Hegg",
+"license": null,
+"id": 184980860
+},
+{
+"n": 1,
+"taxon": "Field Crickets",
+"credit": "(c) Valentin Hamon, some rights reserved (CC BY-NC), uploaded by Valentin Hamon",
+"license": "cc-by-nc",
+"id": 94190511
+},
+{
+"n": 2,
+"taxon": "Field Crickets",
+"credit": "(c) Martin Grimm, some rights reserved (CC BY-NC), uploaded by Martin Grimm",
+"license": "cc-by-nc",
+"id": 46985082
+}
+],
+"cockroach": [
+{
+"n": 0,
+"taxon": "American Cockroach",
+"credit": "(c) Steven Wang, all rights reserved, uploaded by Steven Wang",
+"license": null,
+"id": 333722306
+},
+{
+"n": 1,
+"taxon": "American Cockroach",
+"credit": "(c) Len Worthington, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 50490584
+},
+{
+"n": 2,
+"taxon": "American Cockroach",
+"credit": "(c) Mike Keeling, some rights reserved (CC BY-ND)",
+"license": "cc-by-nd",
+"id": 18407961
+}
+],
+"centipede": [
+{
+"n": 0,
+"taxon": "Giant Centipedes",
+"credit": "(c) gernotkunz, all rights reserved, uploaded by gernotkunz",
+"license": null,
+"id": 79008327
+},
+{
+"n": 1,
+"taxon": "Giant Centipedes",
+"credit": "(c) Adam Brice, all rights reserved, uploaded by Adam Brice",
+"license": null,
+"id": 44828926
+},
+{
+"n": 2,
+"taxon": "Giant Centipedes",
+"credit": "(c) Alice Abela, all rights reserved",
+"license": null,
+"id": 14211281
+}
+],
+"millipede": [
+{
+"n": 0,
+"taxon": "Giant African Millipede",
+"credit": "(c) Rog\u00e9rio Ferreira, all rights reserved, uploaded by Rog\u00e9rio Ferreira",
+"license": null,
+"id": 13755519
+},
+{
+"n": 1,
+"taxon": "Giant African Millipede",
+"credit": "(c) magdastlucia, some rights reserved (CC BY-NC), uploaded by magdastlucia",
+"license": "cc-by-nc",
+"id": 15548647
+},
+{
+"n": 2,
+"taxon": "Giant African Millipede",
+"credit": "(c) magdastlucia, some rights reserved (CC BY-NC), uploaded by magdastlucia",
+"license": "cc-by-nc",
+"id": 15548649
+}
+],
+"scorpion": [
+{
+"n": 0,
+"taxon": "African Emperor Scorpions",
+"credit": "(c) Matthieu Berroneau, all rights reserved",
+"license": null,
+"id": 169448714
+},
+{
+"n": 1,
+"taxon": "African Emperor Scorpions",
+"credit": "(c) Rob C. H. M. Oudejans, some rights reserved (CC BY-NC), uploaded by Rob C. H. M. Oudejans",
+"license": "cc-by-nc",
+"id": 58534055
+},
+{
+"n": 2,
+"taxon": "African Emperor Scorpions",
+"credit": "(c) togbui, all rights reserved, uploaded by togbui",
+"license": null,
+"id": 38396722
+}
+],
+"firefly": [
+{
+"n": 0,
+"taxon": "Common Eastern Firefly",
+"credit": "(c) Katja Schulz, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 4202184
+},
+{
+"n": 1,
+"taxon": "Common Eastern Firefly",
+"credit": "(c) WabbyTwaxx, all rights reserved, uploaded by WabbyTwaxx",
+"license": null,
+"id": 35720
+},
+{
+"n": 2,
+"taxon": "Common Eastern Firefly",
+"credit": "(c) John and Kendra Abbott, all rights reserved, uploaded by John and Kendra Abbott",
+"license": null,
+"id": 4103377
+}
+],
+"praying-mantis": [
+{
+"n": 0,
+"taxon": "European Mantis",
+"credit": "(c) Ryszard, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 180063407
+},
+{
+"n": 1,
+"taxon": "European Mantis",
+"credit": "(c) Charles J. Sharp\n, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 264035768
+},
+{
+"n": 2,
+"taxon": "European Mantis",
+"credit": "(c) Antonio Fasano, some rights reserved (CC BY-NC), uploaded by Antonio Fasano",
+"license": "cc-by-nc",
+"id": 181780705
+}
+],
+"stick-insect": [
+{
+"n": 0,
+"taxon": "Indian Walking Stick",
+"credit": "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+"license": "cc-by-nc",
+"id": 2402554
+},
+{
+"n": 1,
+"taxon": "Indian Walking Stick",
+"credit": "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+"license": "cc-by-nc",
+"id": 2402577
+},
+{
+"n": 2,
+"taxon": "Indian Walking Stick",
+"credit": "(c) Christian Schwarz, some rights reserved (CC BY-NC), uploaded by Christian Schwarz",
+"license": "cc-by-nc",
+"id": 2402568
+}
+],
+"slug": [
+{
+"n": 0,
+"taxon": "Large Red Slug",
+"credit": "(c) rockbadger, all rights reserved, uploaded by rockbadger",
+"license": null,
+"id": 209317932
+}
+],
+"bumblebee": [
+{
+"n": 0,
+"taxon": "Buff-tailed Bumble Bee",
+"credit": "(c) Thijs Valkenburg, some rights reserved (CC BY-NC), uploaded by Thijs Valkenburg",
+"license": "cc-by-nc",
+"id": 346252775
+},
+{
+"n": 1,
+"taxon": "Buff-tailed Bumble Bee",
+"credit": "(c) Bill Lucas, some rights reserved (CC BY-NC), uploaded by Bill Lucas",
+"license": "cc-by-nc",
+"id": 43060997
+},
+{
+"n": 2,
+"taxon": "Buff-tailed Bumble Bee",
+"credit": "(c) djbich, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 210303728
+}
+],
+"cicada": [
+{
+"n": 0,
+"taxon": "Typical Cicadas",
+"credit": "(c) Owen Ridgen, all rights reserved, uploaded by Owen Ridgen",
+"license": null,
+"id": 55452058
+},
+{
+"n": 1,
+"taxon": "Typical Cicadas",
+"credit": "(c) T. Flynn, all rights reserved, uploaded by T. Flynn",
+"license": null,
+"id": 20827865
+},
+{
+"n": 2,
+"taxon": "Typical Cicadas",
+"credit": "(c) Carlos Alexandre Mattos Raposo, some rights reserved (CC BY), uploaded by Carlos Alexandre Mattos Raposo",
+"license": "cc-by",
+"id": 165887953
+}
+],
+"mole": [
+{
+"n": 0,
+"taxon": "European Mole",
+"credit": "(c) Bogdan V. Kryzhatyuk, some rights reserved (CC BY-NC-SA), uploaded by Bogdan V. Kryzhatyuk",
+"license": "cc-by-nc-sa",
+"id": 79276172
+},
+{
+"n": 1,
+"taxon": "European Mole",
+"credit": "(c) Wildlife Wanderer, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 89814209
+},
+{
+"n": 2,
+"taxon": "European Mole",
+"credit": "(c) vadonleso.hu, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 358786412
+}
+],
+"rat": [
+{
+"n": 0,
+"taxon": "Brown Rat",
+"credit": "(c) Mark Philpott, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 1937462
+},
+{
+"n": 1,
+"taxon": "Brown Rat",
+"credit": "(c) \u0412\u0430\u0434\u0438\u043c \u0421\u0438\u043d\u044e\u0445\u0438\u043d, some rights reserved (CC BY-NC), uploaded by \u0412\u0430\u0434\u0438\u043c \u0421\u0438\u043d\u044e\u0445\u0438\u043d",
+"license": "cc-by-nc",
+"id": 614470240
+},
+{
+"n": 2,
+"taxon": "Brown Rat",
+"credit": "(c) Fran Wiesner, some rights reserved (CC BY-NC-ND), uploaded by Fran Wiesner",
+"license": "cc-by-nc-nd",
+"id": 247659072
+}
+],
+"chipmunk": [
+{
+"n": 0,
+"taxon": "Eastern Chipmunk",
+"credit": "(c) Mike Leveille, some rights reserved (CC BY-NC), uploaded by Mike Leveille",
+"license": "cc-by-nc",
+"id": 2211106
+},
+{
+"n": 1,
+"taxon": "Eastern Chipmunk",
+"credit": "(c) Christian Grenier, some rights reserved (CC BY-NC), uploaded by Christian Grenier",
+"license": "cc-by-nc",
+"id": 39784465
+},
+{
+"n": 2,
+"taxon": "Eastern Chipmunk",
+"credit": "(c) Christian Grenier, some rights reserved (CC BY-NC), uploaded by Christian Grenier",
+"license": "cc-by-nc",
+"id": 39784518
+}
+],
+"ferret": [
+{
+"n": 0,
+"taxon": "Domestic Ferret",
+"credit": "(c) \nAlfredo Guti\u00e9rrez, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 161947562
+},
+{
+"n": 1,
+"taxon": "Domestic Ferret",
+"credit": "(c) karen Bullock, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 145020401
+},
+{
+"n": 2,
+"taxon": "Domestic Ferret",
+"credit": "(c) Cloudtail the Snow Leopard, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 189056715
+}
+],
+"hare": [
+{
+"n": 0,
+"taxon": "Brown Hare",
+"credit": "(c) Ilya Belevich, all rights reserved, uploaded by Ilya Belevich",
+"license": null,
+"id": 3849124
+},
+{
+"n": 1,
+"taxon": "Brown Hare",
+"credit": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools",
+"license": "cc-by-nc",
+"id": 1843520
+},
+{
+"n": 2,
+"taxon": "Brown Hare",
+"credit": "(c) Kurilin M S, some rights reserved (CC BY-NC), uploaded by Kurilin M S",
+"license": "cc-by-nc",
+"id": 139291871
+}
+],
+"coyote": [
+{
+"n": 0,
+"taxon": "Coyote",
+"credit": "(c) Jorge Velez, all rights reserved, uploaded by Jorge Velez",
+"license": null,
+"id": 10963085
+},
+{
+"n": 1,
+"taxon": "Coyote",
+"credit": "(c) Rob Keeney, some rights reserved (CC BY-NC), uploaded by Rob Keeney",
+"license": "cc-by-nc",
+"id": 354490943
+},
+{
+"n": 2,
+"taxon": "Coyote",
+"credit": "(c) alexsngai, some rights reserved (CC BY-NC)",
+"license": "cc-by-nc",
+"id": 445930842
+}
+],
+"jackal": [
+{
+"n": 0,
+"taxon": "Golden Jackal",
+"credit": "(c) Balaji Venkatesh Sivaramakrishnan, some rights reserved (CC BY-NC-SA)",
+"license": "cc-by-nc-sa",
+"id": 12400254
+},
+{
+"n": 1,
+"taxon": "Golden Jackal",
+"credit": "(c) mikeggg, all rights reserved, uploaded by mikeggg",
+"license": null,
+"id": 255246635
+},
+{
+"n": 2,
+"taxon": "Golden Jackal",
+"credit": "(c) Jan Ebr &amp; Ivana Ebrov\u00e1, some rights reserved (CC BY), uploaded by Jan Ebr &amp; Ivana Ebrov\u00e1",
+"license": "cc-by",
+"id": 114837596
+}
+],
+"arctic-fox": [
+{
+"n": 0,
+"taxon": "Arctic Fox",
+"credit": "(c) Valerie, some rights reserved (CC BY-NC-ND)",
+"license": "cc-by-nc-nd",
+"id": 64217530
+},
+{
+"n": 1,
+"taxon": "Arctic Fox",
+"credit": "(c) Emma, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 388749029
+},
+{
+"n": 2,
+"taxon": "Arctic Fox",
+"credit": "(c) Chris Lloyd, some rights reserved (CC BY-NC), uploaded by Chris Lloyd",
+"license": "cc-by-nc",
+"id": 32705078
+}
+],
+"tapir": [
+{
+"n": 0,
+"taxon": "Malayan Tapir",
+"credit": "(c) Royle Safaris, some rights reserved (CC BY-NC), uploaded by Royle Safaris",
+"license": "cc-by-nc",
+"id": 299796044
+},
+{
+"n": 1,
+"taxon": "Malayan Tapir",
+"credit": "(c) Graham Montgomery, all rights reserved, uploaded by Graham Montgomery",
+"license": null,
+"id": 53832672
+},
+{
+"n": 2,
+"taxon": "Malayan Tapir",
+"credit": "(c) Allie_Caulfield, some rights reserved (CC BY)",
+"license": "cc-by",
+"id": 394188705
+}
+],
+"capybara": [
+{
+"n": 0,
+"taxon": "Capybara",
+"credit": "(c) Carlos Sanchez, some rights reserved (CC BY-NC), uploaded by Carlos Sanchez",
+"license": "cc-by-nc",
+"id": 91546944
+},
+{
+"n": 1,
+"taxon": "Capybara",
+"credit": "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+"license": "cc-by-sa",
+"id": 39870217
+},
+{
+"n": 2,
+"taxon": "Capybara",
+"credit": "(c) Michelle Delaloye, some rights reserved (CC BY-NC), uploaded by Michelle Delaloye",
+"license": "cc-by-nc",
+"id": 28834994
+}
+],
+"alpaca": [
+{
+"n": 0,
+"taxon": "Alpaca",
+"credit": "(c) Bernd Dietrich, some rights reserved (CC BY-NC), uploaded by Bernd Dietrich",
+"license": "cc-by-nc",
+"id": 100229477
+},
+{
+"n": 1,
+"taxon": "Alpaca",
+"credit": "(c) Jean-Marc Emery, all rights reserved, uploaded by Jean-Marc Emery",
+"license": null,
+"id": 251569463
+},
+{
+"n": 2,
+"taxon": "Alpaca",
+"credit": "(c) shiranhersh, all rights reserved, uploaded by shiranhersh",
+"license": null,
+"id": 22703716
+}
+]
+}
