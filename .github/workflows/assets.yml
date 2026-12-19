@@ -2,7 +2,7 @@ name: Fetch photos and record voice
 
 on:
   push:
-    branches: [assets-job]
+    branches: [assets-job-run]
   workflow_dispatch:
 
 permissions:
