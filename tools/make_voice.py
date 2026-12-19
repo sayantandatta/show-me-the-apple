@@ -1,6 +1,8 @@
 """Record every line the game speaks as a small Ogg Opus clip in voice/<id>.ogg.
 Runs on GitHub Actions. Voice: adult male, warm, neutral English; pace tuned to about 120 words a minute."""
-import asyncio, json, os, subprocess, sys, pathlib, shutil, re
+import asyncio, json, os, subprocess, sys, pathlib, shutil, re, time
+T0 = time.time(); LIMIT = float(os.environ.get('LIMIT', '600'))
+def left(): return LIMIT - (time.time() - T0)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'voice'; TMP = ROOT / 'tmp'
 LINES = json.load(open(ROOT / 'tools' / 'voice-lines.json'))
@@ -29,27 +31,37 @@ async def edge():
                 await edge_tts.Communicate(text, VOICE, rate=rate, pitch=PITCH).save(str(path))
                 if path.stat().st_size > 800: return True
             except Exception as e:
+                if k == 0 and left() > 0 and len(bad) < 3: print('edge error', repr(e)[:200], flush=True)
+                if left() < 30: return False
                 await asyncio.sleep(2 + 3 * k)
         return False
     # calibrate the pace on a few full sentences
-    test = [l for l in LINES if l['id'].startswith('f/')][:400:40]
+    IJ = OUT / 'info.json'
+    if IJ.exists():
+        prev = json.load(open(IJ)); rate = prev['rate']; wpm0 = prev['natural_wpm']
+    test = [] if IJ.exists() else [l for l in LINES if l['id'].startswith('f/')][:400:40]
     words = 0; secs = 0
     for i, l in enumerate(test):
         p = TMP / f'cal{i}.mp3'
         assert await one(l['text'], p, '+0%'), 'edge-tts unavailable'
         words += len(l['text'].split()); secs += dur(p)
-    wpm0 = words / secs * 60
-    pct = max(-45, min(10, round((TARGET / wpm0 - 1) * 100)))
-    rate = f'{pct:+d}%'
-    print('natural pace', round(wpm0), 'wpm; using rate', rate)
-    sem = asyncio.Semaphore(6); bad = []
+    if test:
+        wpm0 = words / secs * 60
+        pct = max(-45, min(10, round((TARGET / wpm0 - 1) * 100)))
+        rate = f'{pct:+d}%'
+    print('natural pace', round(wpm0), 'wpm; using rate', rate, flush=True)
+    json.dump({'engine': 'edge-tts', 'voice': VOICE, 'rate': rate, 'pitch': PITCH, 'natural_wpm': round(wpm0)}, open(OUT / 'info.json', 'w'))
+    sem = asyncio.Semaphore(8); bad = []; n = [0]
     async def job(l):
         async with sem:
+            if (OUT / (l['id'] + '.ogg')).exists() or left() < 30: return
             mp3 = TMP / (l['id'] + '.mp3')
             if not await one(l['text'], mp3, rate): bad.append(l['id']); return
-            encode(mp3, OUT / (l['id'] + '.ogg')); mp3.unlink()
+            await asyncio.to_thread(encode, mp3, OUT / (l['id'] + '.ogg')); mp3.unlink()
+            n[0] += 1
+            if n[0] % 200 == 0: print('clips', n[0], round(left()), flush=True)
     await asyncio.gather(*(job(l) for l in LINES))
-    if bad: raise RuntimeError(f'{len(bad)} clips failed')
+    print('failed', len(bad), bad[:10], flush=True)
     return {'engine': 'edge-tts', 'voice': VOICE, 'rate': rate, 'pitch': PITCH, 'natural_wpm': round(wpm0)}
 
 def piper():
@@ -62,16 +74,14 @@ def piper():
     return {'engine': 'piper', 'voice': model, 'rate': 'length-scale 1.3'}
 
 if __name__ == '__main__':
-    try: info = asyncio.run(edge())
-    except Exception as e:
-        print('edge-tts failed:', e, '- recording everything with Piper instead')
-        shutil.rmtree(OUT); [ (OUT / d).mkdir(parents=True) for d in ('p', 'f', 'c') ]
-        info = piper()
+    info = asyncio.run(edge())
     missing = [l['id'] for l in LINES if not (OUT / (l['id'] + '.ogg')).exists()]
-    if missing: print('MISSING', len(missing), missing[:20]); sys.exit(1)
-    fs = [l for l in LINES if l['id'].startswith('f/')][::30]
-    w = sum(len(l['text'].split()) for l in fs); s = sum(dur(OUT / (l['id'] + '.ogg')) for l in fs)
-    info['measured_wpm'] = round(w / s * 60); info['clips'] = len(LINES)
+    print('REMAINING', len(missing), flush=True)
+    fs = [l for l in LINES if l['id'].startswith('f/') and (OUT / (l['id'] + '.ogg')).exists()][::30]
+    if fs:
+        w = sum(len(l['text'].split()) for l in fs); s = sum(dur(OUT / (l['id'] + '.ogg')) for l in fs)
+        info['measured_wpm'] = round(w / s * 60)
+    info['clips'] = len(LINES) - len(missing); info['remaining'] = len(missing)
     info['bytes'] = sum(f.stat().st_size for f in OUT.rglob('*.ogg'))
     json.dump(info, open(OUT / 'info.json', 'w')); print(info)
     shutil.rmtree(TMP)

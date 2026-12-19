@@ -17,7 +17,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q requests pillow
-      - run: python tools/fetch_photos.py
+      - name: Bring back earlier results
+        run: git clone -q --depth 1 -b photos-out "https://github.com/${{ github.repository }}" out && rm -rf out/.git || mkdir -p out
+      - run: python -u tools/fetch_photos.py
       - name: Push the photos to the photos-out branch
         run: |
           cd out && git init -q -b photos-out
@@ -33,7 +35,9 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: pip install -q edge-tts piper-tts
-      - run: python tools/make_voice.py
+      - name: Bring back earlier results
+        run: git clone -q --depth 1 -b voice-out "https://github.com/${{ github.repository }}" voice && rm -rf voice/.git || mkdir -p voice
+      - run: python -u tools/make_voice.py
       - name: Push the clips to the voice-out branch
         run: |
           cd voice && git init -q -b voice-out
