@@ -1,0 +1,527 @@
+[
+{
+"w": "rose",
+"s": "rose",
+"q": "Rosa"
+},
+{
+"w": "sunflower",
+"s": "sunflower",
+"q": "Common sunflower"
+},
+{
+"w": "lotus",
+"s": "lotus",
+"q": "Sacred lotus"
+},
+{
+"w": "tulip",
+"s": "tulip",
+"q": "Tulipa"
+},
+{
+"w": "daisy",
+"s": "daisy",
+"q": "Common daisy"
+},
+{
+"w": "marigold",
+"s": "marigold",
+"q": "Tagetes erecta"
+},
+{
+"w": "hibiscus",
+"s": "hibiscus",
+"q": "Chinese hibiscus"
+},
+{
+"w": "lily",
+"s": "lily",
+"q": "Madonna lily"
+},
+{
+"w": "lavender",
+"s": "lavender",
+"q": "Lavandula angustifolia"
+},
+{
+"w": "dandelion",
+"s": "dandelion",
+"q": "Common dandelion"
+},
+{
+"w": "cactus",
+"s": "cactus",
+"q": "Saguaro"
+},
+{
+"w": "bamboo",
+"s": "bamboo",
+"q": "Bambusa vulgaris"
+},
+{
+"w": "palm tree",
+"s": "palm-tree",
+"q": "Coconut palm"
+},
+{
+"w": "banyan tree",
+"s": "banyan-tree",
+"q": "Banyan"
+},
+{
+"w": "pine tree",
+"s": "pine-tree",
+"q": "Scots pine"
+},
+{
+"w": "fern",
+"s": "fern",
+"q": "Male fern"
+},
+{
+"w": "moss",
+"s": "moss",
+"q": "Bryophyta"
+},
+{
+"w": "yak",
+"s": "yak",
+"q": "Domestic yak"
+},
+{
+"w": "reindeer",
+"s": "reindeer",
+"q": "reindeer"
+},
+{
+"w": "moose",
+"s": "moose",
+"q": "Moose"
+},
+{
+"w": "antelope",
+"s": "antelope",
+"q": "Blackbuck"
+},
+{
+"w": "gazelle",
+"s": "gazelle",
+"q": "Thomson's gazelle"
+},
+{
+"w": "warthog",
+"s": "warthog",
+"q": "Common warthog"
+},
+{
+"w": "wild boar",
+"s": "wild-boar",
+"q": "wild boar"
+},
+{
+"w": "jaguar",
+"s": "jaguar",
+"q": "Jaguar"
+},
+{
+"w": "black panther",
+"s": "black-panther",
+"q": "Leopard"
+},
+{
+"w": "lynx",
+"s": "lynx",
+"q": "Eurasian lynx"
+},
+{
+"w": "snow leopard",
+"s": "snow-leopard",
+"q": "snow leopard"
+},
+{
+"w": "baboon",
+"s": "baboon",
+"q": "Olive baboon"
+},
+{
+"w": "lemur",
+"s": "lemur",
+"q": "Ring-tailed lemur"
+},
+{
+"w": "gibbon",
+"s": "gibbon",
+"q": "Lar gibbon"
+},
+{
+"w": "anteater",
+"s": "anteater",
+"q": "Giant anteater"
+},
+{
+"w": "armadillo",
+"s": "armadillo",
+"q": "Nine-banded armadillo"
+},
+{
+"w": "platypus",
+"s": "platypus",
+"q": "Platypus"
+},
+{
+"w": "wombat",
+"s": "wombat",
+"q": "Common wombat"
+},
+{
+"w": "walrus",
+"s": "walrus",
+"q": "walrus"
+},
+{
+"w": "seal",
+"s": "seal",
+"q": "Harbor seal"
+},
+{
+"w": "orca",
+"s": "orca",
+"q": "Orca"
+},
+{
+"w": "narwhal",
+"s": "narwhal",
+"q": "narwhal"
+},
+{
+"w": "manatee",
+"s": "manatee",
+"q": "West Indian manatee"
+},
+{
+"w": "squid",
+"s": "squid",
+"q": "Loligo"
+},
+{
+"w": "shrimp",
+"s": "shrimp",
+"q": "Caridea"
+},
+{
+"w": "clam",
+"s": "clam",
+"q": "Mercenaria mercenaria"
+},
+{
+"w": "oyster",
+"s": "oyster",
+"q": "Pacific oyster"
+},
+{
+"w": "sea urchin",
+"s": "sea-urchin",
+"q": "Purple sea urchin"
+},
+{
+"w": "sea turtle",
+"s": "sea-turtle",
+"q": "Green sea turtle"
+},
+{
+"w": "tortoise",
+"s": "tortoise",
+"q": "Indian star tortoise"
+},
+{
+"w": "gecko",
+"s": "gecko",
+"q": "Tokay gecko"
+},
+{
+"w": "komodo dragon",
+"s": "komodo-dragon",
+"q": "komodo dragon"
+},
+{
+"w": "alligator",
+"s": "alligator",
+"q": "American alligator"
+},
+{
+"w": "cobra",
+"s": "cobra",
+"q": "Indian cobra"
+},
+{
+"w": "python",
+"s": "python",
+"q": "Indian python"
+},
+{
+"w": "toad",
+"s": "toad",
+"q": "Common toad"
+},
+{
+"w": "salamander",
+"s": "salamander",
+"q": "Fire salamander"
+},
+{
+"w": "eel",
+"s": "eel",
+"q": "European eel"
+},
+{
+"w": "salmon",
+"s": "salmon",
+"q": "Atlantic salmon"
+},
+{
+"w": "clownfish",
+"s": "clownfish",
+"q": "Ocellaris clownfish"
+},
+{
+"w": "swordfish",
+"s": "swordfish",
+"q": "swordfish"
+},
+{
+"w": "pufferfish",
+"s": "pufferfish",
+"q": "Diodon holocanthus"
+},
+{
+"w": "catfish",
+"s": "catfish",
+"q": "Channel catfish"
+},
+{
+"w": "sparrow",
+"s": "sparrow",
+"q": "House sparrow"
+},
+{
+"w": "robin",
+"s": "robin",
+"q": "European robin"
+},
+{
+"w": "woodpecker",
+"s": "woodpecker",
+"q": "Great spotted woodpecker"
+},
+{
+"w": "kingfisher",
+"s": "kingfisher",
+"q": "Common kingfisher"
+},
+{
+"w": "seagull",
+"s": "seagull",
+"q": "European herring gull"
+},
+{
+"w": "vulture",
+"s": "vulture",
+"q": "Griffon vulture"
+},
+{
+"w": "hawk",
+"s": "hawk",
+"q": "Red-tailed hawk"
+},
+{
+"w": "falcon",
+"s": "falcon",
+"q": "Peregrine falcon"
+},
+{
+"w": "crane",
+"s": "crane",
+"q": "Sarus crane"
+},
+{
+"w": "heron",
+"s": "heron",
+"q": "Grey heron"
+},
+{
+"w": "emu",
+"s": "emu",
+"q": "Emu"
+},
+{
+"w": "puffin",
+"s": "puffin",
+"q": "Atlantic puffin"
+},
+{
+"w": "macaw",
+"s": "macaw",
+"q": "Scarlet macaw"
+},
+{
+"w": "cockatoo",
+"s": "cockatoo",
+"q": "Sulphur-crested cockatoo"
+},
+{
+"w": "budgie",
+"s": "budgie",
+"q": "Budgerigar"
+},
+{
+"w": "dove",
+"s": "dove",
+"q": "Eurasian collared dove"
+},
+{
+"w": "magpie",
+"s": "magpie",
+"q": "Eurasian magpie"
+},
+{
+"w": "myna",
+"s": "myna",
+"q": "Common myna"
+},
+{
+"w": "cuckoo",
+"s": "cuckoo",
+"q": "Common cuckoo"
+},
+{
+"w": "swallow",
+"s": "swallow",
+"q": "Barn swallow"
+},
+{
+"w": "quail",
+"s": "quail",
+"q": "Common quail"
+},
+{
+"w": "moth",
+"s": "moth",
+"q": "Atlas moth"
+},
+{
+"w": "wasp",
+"s": "wasp",
+"q": "Common wasp"
+},
+{
+"w": "cricket",
+"s": "cricket",
+"q": "Field cricket"
+},
+{
+"w": "cockroach",
+"s": "cockroach",
+"q": "American cockroach"
+},
+{
+"w": "centipede",
+"s": "centipede",
+"q": "Scolopendra"
+},
+{
+"w": "millipede",
+"s": "millipede",
+"q": "Giant African millipede"
+},
+{
+"w": "scorpion",
+"s": "scorpion",
+"q": "Emperor scorpion"
+},
+{
+"w": "firefly",
+"s": "firefly",
+"q": "Common eastern firefly"
+},
+{
+"w": "praying mantis",
+"s": "praying-mantis",
+"q": "European mantis"
+},
+{
+"w": "stick insect",
+"s": "stick-insect",
+"q": "Indian stick insect"
+},
+{
+"w": "slug",
+"s": "slug",
+"q": "Arion rufus"
+},
+{
+"w": "bumblebee",
+"s": "bumblebee",
+"q": "Buff-tailed bumblebee"
+},
+{
+"w": "cicada",
+"s": "cicada",
+"q": "Cicadidae"
+},
+{
+"w": "mole",
+"s": "mole",
+"q": "European mole"
+},
+{
+"w": "rat",
+"s": "rat",
+"q": "Brown rat"
+},
+{
+"w": "chipmunk",
+"s": "chipmunk",
+"q": "Eastern chipmunk"
+},
+{
+"w": "ferret",
+"s": "ferret",
+"q": "Domestic ferret"
+},
+{
+"w": "hare",
+"s": "hare",
+"q": "European hare"
+},
+{
+"w": "coyote",
+"s": "coyote",
+"q": "coyote"
+},
+{
+"w": "jackal",
+"s": "jackal",
+"q": "Golden jackal"
+},
+{
+"w": "arctic fox",
+"s": "arctic-fox",
+"q": "arctic fox"
+},
+{
+"w": "tapir",
+"s": "tapir",
+"q": "Malayan tapir"
+},
+{
+"w": "capybara",
+"s": "capybara",
+"q": "capybara"
+},
+{
+"w": "alpaca",
+"s": "alpaca",
+"q": "alpaca"
+}
+]
