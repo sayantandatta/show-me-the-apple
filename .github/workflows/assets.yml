@@ -19,7 +19,7 @@ jobs:
       - run: pip install -q requests pillow
       - name: Bring back earlier results
         run: git clone -q --depth 1 -b photos-out "https://github.com/${{ github.repository }}" out && rm -rf out/.git || mkdir -p out
-      - run: python -u tools/fetch_photos.py
+      - run: python -u tools/probe.py
       - name: Push the photos to the photos-out branch
         run: |
           cd out && git init -q -b photos-out
