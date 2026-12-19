@@ -1,0 +1,2517 @@
+[
+{
+"w": "tyre",
+"s": "tyre",
+"t": "Tire"
+},
+{
+"w": "steering wheel",
+"s": "steering-wheel",
+"t": "Steering wheel"
+},
+{
+"w": "traffic cone",
+"s": "traffic-cone",
+"t": "Traffic cone"
+},
+{
+"w": "zebra crossing",
+"s": "zebra-crossing",
+"t": "Zebra crossing"
+},
+{
+"w": "tunnel",
+"s": "tunnel",
+"t": "Tunnel"
+},
+{
+"w": "railway track",
+"s": "railway-track",
+"t": "Railway track"
+},
+{
+"w": "airport",
+"s": "airport",
+"t": "Airport"
+},
+{
+"w": "petrol pump",
+"s": "petrol-pump",
+"t": "Fuel dispenser"
+},
+{
+"w": "street light",
+"s": "street-light",
+"t": "Street light"
+},
+{
+"w": "sky",
+"s": "sky",
+"t": "Sky"
+},
+{
+"w": "sea",
+"s": "sea",
+"t": "Sea"
+},
+{
+"w": "wave",
+"s": "wave",
+"t": "Wind wave"
+},
+{
+"w": "sand",
+"s": "sand",
+"t": "Sand"
+},
+{
+"w": "mud",
+"s": "mud",
+"t": "Mud"
+},
+{
+"w": "puddle",
+"s": "puddle",
+"t": "Puddle"
+},
+{
+"w": "pond",
+"s": "pond",
+"t": "Pond"
+},
+{
+"w": "waterfall",
+"s": "waterfall",
+"t": "Waterfall"
+},
+{
+"w": "island",
+"s": "island",
+"t": "Island"
+},
+{
+"w": "desert",
+"s": "desert",
+"t": "Desert"
+},
+{
+"w": "forest",
+"s": "forest",
+"t": "Forest"
+},
+{
+"w": "field",
+"s": "field",
+"t": "Field (agriculture)"
+},
+{
+"w": "hill",
+"s": "hill",
+"t": "Hill"
+},
+{
+"w": "cave",
+"s": "cave",
+"t": "Cave"
+},
+{
+"w": "iceberg",
+"s": "iceberg",
+"t": "Iceberg"
+},
+{
+"w": "snowflake",
+"s": "snowflake",
+"t": "Snowflake"
+},
+{
+"w": "snowman",
+"s": "snowman",
+"t": "Snowman"
+},
+{
+"w": "icicle",
+"s": "icicle",
+"t": "Icicle"
+},
+{
+"w": "fog",
+"s": "fog",
+"t": "Fog"
+},
+{
+"w": "lightning",
+"s": "lightning",
+"t": "Lightning"
+},
+{
+"w": "tornado",
+"s": "tornado",
+"t": "Tornado"
+},
+{
+"w": "sunset",
+"s": "sunset",
+"t": "Sunset"
+},
+{
+"w": "shadow",
+"s": "shadow",
+"t": "Shadow"
+},
+{
+"w": "fire",
+"s": "fire",
+"t": "Fire"
+},
+{
+"w": "smoke",
+"s": "smoke",
+"t": "Smoke"
+},
+{
+"w": "planet",
+"s": "planet",
+"t": "Saturn"
+},
+{
+"w": "earth",
+"s": "earth",
+"t": "Earth"
+},
+{
+"w": "rose",
+"s": "rose",
+"t": "Rose"
+},
+{
+"w": "sunflower",
+"s": "sunflower",
+"t": "Common sunflower"
+},
+{
+"w": "lotus",
+"s": "lotus",
+"t": "Nelumbo nucifera"
+},
+{
+"w": "tulip",
+"s": "tulip",
+"t": "Tulip"
+},
+{
+"w": "daisy",
+"s": "daisy",
+"t": "Bellis perennis"
+},
+{
+"w": "marigold",
+"s": "marigold",
+"t": "Tagetes"
+},
+{
+"w": "hibiscus",
+"s": "hibiscus",
+"t": "Hibiscus rosa-sinensis"
+},
+{
+"w": "lily",
+"s": "lily",
+"t": "Lilium candidum"
+},
+{
+"w": "lavender",
+"s": "lavender",
+"t": "Lavandula"
+},
+{
+"w": "dandelion",
+"s": "dandelion",
+"t": "Taraxacum"
+},
+{
+"w": "cactus",
+"s": "cactus",
+"t": "Cactus"
+},
+{
+"w": "bamboo",
+"s": "bamboo",
+"t": "Bamboo"
+},
+{
+"w": "palm tree",
+"s": "palm-tree",
+"t": "Coconut"
+},
+{
+"w": "banyan tree",
+"s": "banyan-tree",
+"t": "Banyan"
+},
+{
+"w": "pine tree",
+"s": "pine-tree",
+"t": "Pine"
+},
+{
+"w": "fern",
+"s": "fern",
+"t": "Fern"
+},
+{
+"w": "moss",
+"s": "moss",
+"t": "Moss"
+},
+{
+"w": "bush",
+"s": "bush",
+"t": "Shrub"
+},
+{
+"w": "log",
+"s": "log",
+"t": "Logging"
+},
+{
+"w": "stick",
+"s": "stick",
+"t": "Branch"
+},
+{
+"w": "root",
+"s": "root",
+"t": "Root"
+},
+{
+"w": "seed",
+"s": "seed",
+"t": "Seed"
+},
+{
+"w": "pine cone",
+"s": "pine-cone",
+"t": "Conifer cone"
+},
+{
+"w": "nest",
+"s": "nest",
+"t": "Bird nest"
+},
+{
+"w": "feather",
+"s": "feather",
+"t": "Feather"
+},
+{
+"w": "pebble",
+"s": "pebble",
+"t": "Pebble"
+},
+{
+"w": "crystal",
+"s": "crystal",
+"t": "Quartz"
+},
+{
+"w": "diamond",
+"s": "diamond",
+"t": "Diamond"
+},
+{
+"w": "wheat",
+"s": "wheat",
+"t": "Wheat"
+},
+{
+"w": "cotton",
+"s": "cotton",
+"t": "Cotton"
+},
+{
+"w": "scarecrow",
+"s": "scarecrow",
+"t": "Scarecrow"
+},
+{
+"w": "well",
+"s": "well",
+"t": "Well"
+},
+{
+"w": "windmill",
+"s": "windmill",
+"t": "Windmill"
+},
+{
+"w": "zoo",
+"s": "zoo",
+"t": "Zoo"
+},
+{
+"w": "circus",
+"s": "circus",
+"t": "Circus"
+},
+{
+"w": "playground",
+"s": "playground",
+"t": "Playground"
+},
+{
+"w": "market",
+"s": "market",
+"t": "Marketplace"
+},
+{
+"w": "hospital",
+"s": "hospital",
+"t": "Hospital"
+},
+{
+"w": "temple",
+"s": "temple",
+"t": "Hindu temple"
+},
+{
+"w": "post office",
+"s": "post-office",
+"t": "Post office"
+},
+{
+"w": "fire station",
+"s": "fire-station",
+"t": "Fire station"
+},
+{
+"w": "stadium",
+"s": "stadium",
+"t": "Stadium"
+},
+{
+"w": "aquarium",
+"s": "aquarium",
+"t": "Aquarium"
+},
+{
+"w": "skyscraper",
+"s": "skyscraper",
+"t": "Skyscraper"
+},
+{
+"w": "igloo",
+"s": "igloo",
+"t": "Igloo"
+},
+{
+"w": "tree house",
+"s": "tree-house",
+"t": "Tree house"
+},
+{
+"w": "road",
+"s": "road",
+"t": "Road"
+},
+{
+"w": "statue",
+"s": "statue",
+"t": "Statue"
+},
+{
+"w": "pyramid",
+"s": "pyramid",
+"t": "Giza pyramid complex"
+},
+{
+"w": "face",
+"s": "face",
+"t": "Smile"
+},
+{
+"w": "neck",
+"s": "neck",
+"t": "Neck"
+},
+{
+"w": "shoulder",
+"s": "shoulder",
+"t": "Shoulder"
+},
+{
+"w": "elbow",
+"s": "elbow",
+"t": "Elbow"
+},
+{
+"w": "thumb",
+"s": "thumb",
+"t": "Thumb signal"
+},
+{
+"w": "lips",
+"s": "lips",
+"t": "Lip"
+},
+{
+"w": "eyebrow",
+"s": "eyebrow",
+"t": "Eyebrow"
+},
+{
+"w": "beard",
+"s": "beard",
+"t": "Beard"
+},
+{
+"w": "ponytail",
+"s": "ponytail",
+"t": "Ponytail"
+},
+{
+"w": "footprint",
+"s": "footprint",
+"t": "Footprint"
+},
+{
+"w": "skeleton",
+"s": "skeleton",
+"t": "Human skeleton"
+},
+{
+"w": "king",
+"s": "king",
+"t": "King (playing card)"
+},
+{
+"w": "astronaut",
+"s": "astronaut",
+"t": "Astronaut"
+},
+{
+"w": "pilot",
+"s": "pilot",
+"t": "Aircraft pilot"
+},
+{
+"w": "police officer",
+"s": "police-officer",
+"t": "Police officer"
+},
+{
+"w": "chef",
+"s": "chef",
+"t": "Chef"
+},
+{
+"w": "calf",
+"s": "calf",
+"t": "Calf (animal)"
+},
+{
+"w": "foal",
+"s": "foal",
+"t": "Foal"
+},
+{
+"w": "piglet",
+"s": "piglet",
+"t": "Piglet (animal)"
+},
+{
+"w": "duckling",
+"s": "duckling",
+"t": "Duckling"
+},
+{
+"w": "fawn",
+"s": "fawn",
+"t": "White-tailed deer"
+},
+{
+"w": "bull",
+"s": "bull",
+"t": "Bull"
+},
+{
+"w": "ox",
+"s": "ox",
+"t": "Ox"
+},
+{
+"w": "yak",
+"s": "yak",
+"t": "Yak"
+},
+{
+"w": "reindeer",
+"s": "reindeer",
+"t": "Reindeer"
+},
+{
+"w": "moose",
+"s": "moose",
+"t": "Moose"
+},
+{
+"w": "antelope",
+"s": "antelope",
+"t": "Blackbuck"
+},
+{
+"w": "gazelle",
+"s": "gazelle",
+"t": "Thomson's gazelle"
+},
+{
+"w": "warthog",
+"s": "warthog",
+"t": "Common warthog"
+},
+{
+"w": "wild boar",
+"s": "wild-boar",
+"t": "Wild boar"
+},
+{
+"w": "jaguar",
+"s": "jaguar",
+"t": "Jaguar"
+},
+{
+"w": "black panther",
+"s": "black-panther",
+"t": "Black panther"
+},
+{
+"w": "lynx",
+"s": "lynx",
+"t": "Eurasian lynx"
+},
+{
+"w": "snow leopard",
+"s": "snow-leopard",
+"t": "Snow leopard"
+},
+{
+"w": "baboon",
+"s": "baboon",
+"t": "Olive baboon"
+},
+{
+"w": "lemur",
+"s": "lemur",
+"t": "Ring-tailed lemur"
+},
+{
+"w": "gibbon",
+"s": "gibbon",
+"t": "Lar gibbon"
+},
+{
+"w": "anteater",
+"s": "anteater",
+"t": "Giant anteater"
+},
+{
+"w": "armadillo",
+"s": "armadillo",
+"t": "Nine-banded armadillo"
+},
+{
+"w": "platypus",
+"s": "platypus",
+"t": "Platypus"
+},
+{
+"w": "wombat",
+"s": "wombat",
+"t": "Wombat"
+},
+{
+"w": "walrus",
+"s": "walrus",
+"t": "Walrus"
+},
+{
+"w": "seal",
+"s": "seal",
+"t": "Harbor seal"
+},
+{
+"w": "orca",
+"s": "orca",
+"t": "Orca"
+},
+{
+"w": "narwhal",
+"s": "narwhal",
+"t": "Narwhal"
+},
+{
+"w": "manatee",
+"s": "manatee",
+"t": "Manatee"
+},
+{
+"w": "squid",
+"s": "squid",
+"t": "Squid"
+},
+{
+"w": "shrimp",
+"s": "shrimp",
+"t": "Shrimp"
+},
+{
+"w": "clam",
+"s": "clam",
+"t": "Clam"
+},
+{
+"w": "oyster",
+"s": "oyster",
+"t": "Oyster"
+},
+{
+"w": "sea urchin",
+"s": "sea-urchin",
+"t": "Sea urchin"
+},
+{
+"w": "sea turtle",
+"s": "sea-turtle",
+"t": "Green sea turtle"
+},
+{
+"w": "tortoise",
+"s": "tortoise",
+"t": "Tortoise"
+},
+{
+"w": "gecko",
+"s": "gecko",
+"t": "Tokay gecko"
+},
+{
+"w": "komodo dragon",
+"s": "komodo-dragon",
+"t": "Komodo dragon"
+},
+{
+"w": "alligator",
+"s": "alligator",
+"t": "American alligator"
+},
+{
+"w": "cobra",
+"s": "cobra",
+"t": "Indian cobra"
+},
+{
+"w": "python",
+"s": "python",
+"t": "Indian python"
+},
+{
+"w": "toad",
+"s": "toad",
+"t": "Common toad"
+},
+{
+"w": "tadpole",
+"s": "tadpole",
+"t": "Tadpole"
+},
+{
+"w": "salamander",
+"s": "salamander",
+"t": "Fire salamander"
+},
+{
+"w": "eel",
+"s": "eel",
+"t": "European eel"
+},
+{
+"w": "salmon",
+"s": "salmon",
+"t": "Atlantic salmon"
+},
+{
+"w": "clownfish",
+"s": "clownfish",
+"t": "Ocellaris clownfish"
+},
+{
+"w": "swordfish",
+"s": "swordfish",
+"t": "Swordfish"
+},
+{
+"w": "pufferfish",
+"s": "pufferfish",
+"t": "Porcupinefish"
+},
+{
+"w": "catfish",
+"s": "catfish",
+"t": "Channel catfish"
+},
+{
+"w": "sparrow",
+"s": "sparrow",
+"t": "House sparrow"
+},
+{
+"w": "robin",
+"s": "robin",
+"t": "European robin"
+},
+{
+"w": "woodpecker",
+"s": "woodpecker",
+"t": "Great spotted woodpecker"
+},
+{
+"w": "kingfisher",
+"s": "kingfisher",
+"t": "Common kingfisher"
+},
+{
+"w": "seagull",
+"s": "seagull",
+"t": "European herring gull"
+},
+{
+"w": "vulture",
+"s": "vulture",
+"t": "Griffon vulture"
+},
+{
+"w": "hawk",
+"s": "hawk",
+"t": "Red-tailed hawk"
+},
+{
+"w": "falcon",
+"s": "falcon",
+"t": "Peregrine falcon"
+},
+{
+"w": "crane",
+"s": "crane",
+"t": "Sarus crane"
+},
+{
+"w": "heron",
+"s": "heron",
+"t": "Grey heron"
+},
+{
+"w": "emu",
+"s": "emu",
+"t": "Emu"
+},
+{
+"w": "puffin",
+"s": "puffin",
+"t": "Atlantic puffin"
+},
+{
+"w": "macaw",
+"s": "macaw",
+"t": "Scarlet macaw"
+},
+{
+"w": "cockatoo",
+"s": "cockatoo",
+"t": "Sulphur-crested cockatoo"
+},
+{
+"w": "budgie",
+"s": "budgie",
+"t": "Budgerigar"
+},
+{
+"w": "canary",
+"s": "canary",
+"t": "Domestic canary"
+},
+{
+"w": "dove",
+"s": "dove",
+"t": "Release dove"
+},
+{
+"w": "magpie",
+"s": "magpie",
+"t": "Eurasian magpie"
+},
+{
+"w": "myna",
+"s": "myna",
+"t": "Common myna"
+},
+{
+"w": "cuckoo",
+"s": "cuckoo",
+"t": "Common cuckoo"
+},
+{
+"w": "swallow",
+"s": "swallow",
+"t": "Barn swallow"
+},
+{
+"w": "quail",
+"s": "quail",
+"t": "Common quail"
+},
+{
+"w": "moth",
+"s": "moth",
+"t": "Moth"
+},
+{
+"w": "wasp",
+"s": "wasp",
+"t": "Wasp"
+},
+{
+"w": "cricket",
+"s": "cricket",
+"t": "Cricket (insect)"
+},
+{
+"w": "cockroach",
+"s": "cockroach",
+"t": "Cockroach"
+},
+{
+"w": "centipede",
+"s": "centipede",
+"t": "Centipede"
+},
+{
+"w": "millipede",
+"s": "millipede",
+"t": "Millipede"
+},
+{
+"w": "scorpion",
+"s": "scorpion",
+"t": "Scorpion"
+},
+{
+"w": "firefly",
+"s": "firefly",
+"t": "Firefly"
+},
+{
+"w": "praying mantis",
+"s": "praying-mantis",
+"t": "European mantis"
+},
+{
+"w": "stick insect",
+"s": "stick-insect",
+"t": "Phasmatodea"
+},
+{
+"w": "slug",
+"s": "slug",
+"t": "Slug"
+},
+{
+"w": "bumblebee",
+"s": "bumblebee",
+"t": "Bumblebee"
+},
+{
+"w": "cicada",
+"s": "cicada",
+"t": "Cicada"
+},
+{
+"w": "mole",
+"s": "mole",
+"t": "European mole"
+},
+{
+"w": "rat",
+"s": "rat",
+"t": "Brown rat"
+},
+{
+"w": "chipmunk",
+"s": "chipmunk",
+"t": "Eastern chipmunk"
+},
+{
+"w": "ferret",
+"s": "ferret",
+"t": "Ferret"
+},
+{
+"w": "hare",
+"s": "hare",
+"t": "European hare"
+},
+{
+"w": "coyote",
+"s": "coyote",
+"t": "Coyote"
+},
+{
+"w": "jackal",
+"s": "jackal",
+"t": "Golden jackal"
+},
+{
+"w": "arctic fox",
+"s": "arctic-fox",
+"t": "Arctic fox"
+},
+{
+"w": "mammoth",
+"s": "mammoth",
+"t": "Woolly mammoth"
+},
+{
+"w": "triceratops",
+"s": "triceratops",
+"t": "Triceratops"
+},
+{
+"w": "stegosaurus",
+"s": "stegosaurus",
+"t": "Stegosaurus"
+},
+{
+"w": "tapir",
+"s": "tapir",
+"t": "Malayan tapir"
+},
+{
+"w": "capybara",
+"s": "capybara",
+"t": "Capybara"
+},
+{
+"w": "alpaca",
+"s": "alpaca",
+"t": "Alpaca"
+},
+{
+"w": "dalmatian",
+"s": "dalmatian",
+"t": "Dalmatian (dog)"
+},
+{
+"w": "grapefruit",
+"s": "grapefruit",
+"t": "Grapefruit"
+},
+{
+"w": "tangerine",
+"s": "tangerine",
+"t": "Tangerine"
+},
+{
+"w": "cranberry",
+"s": "cranberry",
+"t": "Cranberry"
+},
+{
+"w": "gooseberry",
+"s": "gooseberry",
+"t": "Gooseberry"
+},
+{
+"w": "mulberry",
+"s": "mulberry",
+"t": "Morus (plant)"
+},
+{
+"w": "starfruit",
+"s": "starfruit",
+"t": "Carambola"
+},
+{
+"w": "dragon fruit",
+"s": "dragon-fruit",
+"t": "Pitaya"
+},
+{
+"w": "passion fruit",
+"s": "passion-fruit",
+"t": "Passiflora edulis"
+},
+{
+"w": "persimmon",
+"s": "persimmon",
+"t": "Persimmon"
+},
+{
+"w": "olive",
+"s": "olive",
+"t": "Olive"
+},
+{
+"w": "raisin",
+"s": "raisin",
+"t": "Raisin"
+},
+{
+"w": "chikoo",
+"s": "chikoo",
+"t": "Manilkara zapota"
+},
+{
+"w": "tamarind",
+"s": "tamarind",
+"t": "Tamarind"
+},
+{
+"w": "sugarcane",
+"s": "sugarcane",
+"t": "Sugarcane"
+},
+{
+"w": "radish",
+"s": "radish",
+"t": "Daikon"
+},
+{
+"w": "turnip",
+"s": "turnip",
+"t": "Turnip"
+},
+{
+"w": "okra",
+"s": "okra",
+"t": "Okra"
+},
+{
+"w": "celery",
+"s": "celery",
+"t": "Celery"
+},
+{
+"w": "leek",
+"s": "leek",
+"t": "Leek"
+},
+{
+"w": "asparagus",
+"s": "asparagus",
+"t": "Asparagus"
+},
+{
+"w": "coriander",
+"s": "coriander",
+"t": "Coriander"
+},
+{
+"w": "mint",
+"s": "mint",
+"t": "Mentha"
+},
+{
+"w": "chilli",
+"s": "chilli",
+"t": "Chili pepper"
+},
+{
+"w": "bitter gourd",
+"s": "bitter-gourd",
+"t": "Momordica charantia"
+},
+{
+"w": "bottle gourd",
+"s": "bottle-gourd",
+"t": "Calabash"
+},
+{
+"w": "drumstick",
+"s": "drumstick",
+"t": "Moringa oleifera"
+},
+{
+"w": "yam",
+"s": "yam",
+"t": "Yam (vegetable)"
+},
+{
+"w": "spring onion",
+"s": "spring-onion",
+"t": "Scallion"
+},
+{
+"w": "brussels sprout",
+"s": "brussels-sprout",
+"t": "Brussels sprout"
+},
+{
+"w": "chickpeas",
+"s": "chickpeas",
+"t": "Chickpea"
+},
+{
+"w": "kidney beans",
+"s": "kidney-beans",
+"t": "Kidney bean"
+},
+{
+"w": "cashew",
+"s": "cashew",
+"t": "Cashew"
+},
+{
+"w": "hazelnut",
+"s": "hazelnut",
+"t": "Hazelnut"
+},
+{
+"w": "chestnut",
+"s": "chestnut",
+"t": "Chestnut"
+},
+{
+"w": "sunflower seeds",
+"s": "sunflower-seeds",
+"t": "Sunflower seed"
+},
+{
+"w": "toast",
+"s": "toast",
+"t": "Toast (food)"
+},
+{
+"w": "pancake",
+"s": "pancake",
+"t": "Pancake"
+},
+{
+"w": "waffle",
+"s": "waffle",
+"t": "Waffle"
+},
+{
+"w": "croissant",
+"s": "croissant",
+"t": "Croissant"
+},
+{
+"w": "doughnut",
+"s": "doughnut",
+"t": "Doughnut"
+},
+{
+"w": "muffin",
+"s": "muffin",
+"t": "Muffin"
+},
+{
+"w": "cupcake",
+"s": "cupcake",
+"t": "Cupcake"
+},
+{
+"w": "pie",
+"s": "pie",
+"t": "Apple pie"
+},
+{
+"w": "brownie",
+"s": "brownie",
+"t": "Chocolate brownie"
+},
+{
+"w": "jelly",
+"s": "jelly",
+"t": "Gelatin dessert"
+},
+{
+"w": "lollipop",
+"s": "lollipop",
+"t": "Lollipop"
+},
+{
+"w": "marshmallow",
+"s": "marshmallow",
+"t": "Marshmallow"
+},
+{
+"w": "honey",
+"s": "honey",
+"t": "Honey"
+},
+{
+"w": "sugar",
+"s": "sugar",
+"t": "Sugar"
+},
+{
+"w": "flour",
+"s": "flour",
+"t": "Flour"
+},
+{
+"w": "ketchup",
+"s": "ketchup",
+"t": "Ketchup"
+},
+{
+"w": "pickle",
+"s": "pickle",
+"t": "South Asian pickle"
+},
+{
+"w": "paneer",
+"s": "paneer",
+"t": "Paneer"
+},
+{
+"w": "ghee",
+"s": "ghee",
+"t": "Ghee"
+},
+{
+"w": "lassi",
+"s": "lassi",
+"t": "Lassi"
+},
+{
+"w": "samosa",
+"s": "samosa",
+"t": "Samosa"
+},
+{
+"w": "pakora",
+"s": "pakora",
+"t": "Pakora"
+},
+{
+"w": "paratha",
+"s": "paratha",
+"t": "Paratha"
+},
+{
+"w": "naan",
+"s": "naan",
+"t": "Naan"
+},
+{
+"w": "poori",
+"s": "poori",
+"t": "Puri (food)"
+},
+{
+"w": "biryani",
+"s": "biryani",
+"t": "Biryani"
+},
+{
+"w": "khichdi",
+"s": "khichdi",
+"t": "Khichdi"
+},
+{
+"w": "upma",
+"s": "upma",
+"t": "Upma"
+},
+{
+"w": "poha",
+"s": "poha",
+"t": "Pohe"
+},
+{
+"w": "vada",
+"s": "vada",
+"t": "Medu vada"
+},
+{
+"w": "chutney",
+"s": "chutney",
+"t": "Chutney"
+},
+{
+"w": "kheer",
+"s": "kheer",
+"t": "Kheer"
+},
+{
+"w": "laddu",
+"s": "laddu",
+"t": "Laddu"
+},
+{
+"w": "jalebi",
+"s": "jalebi",
+"t": "Jalebi"
+},
+{
+"w": "gulab jamun",
+"s": "gulab-jamun",
+"t": "Gulab jamun"
+},
+{
+"w": "kulfi",
+"s": "kulfi",
+"t": "Kulfi"
+},
+{
+"w": "papad",
+"s": "papad",
+"t": "Papadam"
+},
+{
+"w": "momo",
+"s": "momo",
+"t": "Momo (food)"
+},
+{
+"w": "sushi",
+"s": "sushi",
+"t": "Sushi"
+},
+{
+"w": "taco",
+"s": "taco",
+"t": "Taco"
+},
+{
+"w": "french fries",
+"s": "french-fries",
+"t": "French fries"
+},
+{
+"w": "chips",
+"s": "chips",
+"t": "Potato chip"
+},
+{
+"w": "sausage",
+"s": "sausage",
+"t": "Sausage"
+},
+{
+"w": "omelette",
+"s": "omelette",
+"t": "Omelette"
+},
+{
+"w": "fried egg",
+"s": "fried-egg",
+"t": "Fried egg"
+},
+{
+"w": "porridge",
+"s": "porridge",
+"t": "Porridge"
+},
+{
+"w": "salad",
+"s": "salad",
+"t": "Salad"
+},
+{
+"w": "curry",
+"s": "curry",
+"t": "Curry"
+},
+{
+"w": "kebab",
+"s": "kebab",
+"t": "Kebab"
+},
+{
+"w": "cracker",
+"s": "cracker",
+"t": "Cracker (food)"
+},
+{
+"w": "bun",
+"s": "bun",
+"t": "Bun"
+},
+{
+"w": "baguette",
+"s": "baguette",
+"t": "Baguette"
+},
+{
+"w": "tea",
+"s": "tea",
+"t": "Tea"
+},
+{
+"w": "coffee",
+"s": "coffee",
+"t": "Coffee"
+},
+{
+"w": "milkshake",
+"s": "milkshake",
+"t": "Milkshake"
+},
+{
+"w": "smoothie",
+"s": "smoothie",
+"t": "Smoothie"
+},
+{
+"w": "lemonade",
+"s": "lemonade",
+"t": "Lemonade"
+},
+{
+"w": "hot chocolate",
+"s": "hot-chocolate",
+"t": "Hot chocolate"
+},
+{
+"w": "ice cube",
+"s": "ice-cube",
+"t": "Ice cube"
+},
+{
+"w": "cream",
+"s": "cream",
+"t": "Whipped cream"
+},
+{
+"w": "tofu",
+"s": "tofu",
+"t": "Tofu"
+},
+{
+"w": "dumpling",
+"s": "dumpling",
+"t": "Jiaozi"
+},
+{
+"w": "meatball",
+"s": "meatball",
+"t": "Meatball"
+},
+{
+"w": "spring roll",
+"s": "spring-roll",
+"t": "Spring roll"
+},
+{
+"w": "barfi",
+"s": "barfi",
+"t": "Barfi"
+},
+{
+"w": "armchair",
+"s": "armchair",
+"t": "Club chair"
+},
+{
+"w": "stool",
+"s": "stool",
+"t": "Stool (seat)"
+},
+{
+"w": "high chair",
+"s": "high-chair",
+"t": "High chair"
+},
+{
+"w": "bunk bed",
+"s": "bunk-bed",
+"t": "Bunk bed"
+},
+{
+"w": "mattress",
+"s": "mattress",
+"t": "Mattress"
+},
+{
+"w": "cushion",
+"s": "cushion",
+"t": "Cushion"
+},
+{
+"w": "quilt",
+"s": "quilt",
+"t": "Quilt"
+},
+{
+"w": "rug",
+"s": "rug",
+"t": "Carpet"
+},
+{
+"w": "hanger",
+"s": "hanger",
+"t": "Clothes hanger"
+},
+{
+"w": "shelf",
+"s": "shelf",
+"t": "Shelf (storage)"
+},
+{
+"w": "cupboard",
+"s": "cupboard",
+"t": "Cupboard"
+},
+{
+"w": "desk",
+"s": "desk",
+"t": "Desk"
+},
+{
+"w": "picture frame",
+"s": "picture-frame",
+"t": "Picture frame"
+},
+{
+"w": "painting",
+"s": "painting",
+"t": "Oil painting"
+},
+{
+"w": "calendar",
+"s": "calendar",
+"t": "Calendar"
+},
+{
+"w": "alarm clock",
+"s": "alarm-clock",
+"t": "Alarm clock"
+},
+{
+"w": "roof",
+"s": "roof",
+"t": "Roof"
+},
+{
+"w": "chimney",
+"s": "chimney",
+"t": "Chimney"
+},
+{
+"w": "gate",
+"s": "gate",
+"t": "Gate"
+},
+{
+"w": "balcony",
+"s": "balcony",
+"t": "Balcony"
+},
+{
+"w": "garage",
+"s": "garage",
+"t": "Garage (residential)"
+},
+{
+"w": "tap",
+"s": "tap",
+"t": "Tap (valve)"
+},
+{
+"w": "shower",
+"s": "shower",
+"t": "Shower"
+},
+{
+"w": "sponge",
+"s": "sponge",
+"t": "Sponge (tool)"
+},
+{
+"w": "shampoo",
+"s": "shampoo",
+"t": "Shampoo"
+},
+{
+"w": "tissue",
+"s": "tissue",
+"t": "Facial tissue"
+},
+{
+"w": "dustpan",
+"s": "dustpan",
+"t": "Dustpan"
+},
+{
+"w": "hairbrush",
+"s": "hairbrush",
+"t": "Hairbrush"
+},
+{
+"w": "nail clipper",
+"s": "nail-clipper",
+"t": "Nail clipper"
+},
+{
+"w": "perfume",
+"s": "perfume",
+"t": "Perfume"
+},
+{
+"w": "hair clip",
+"s": "hair-clip",
+"t": "Barrette"
+},
+{
+"w": "ribbon",
+"s": "ribbon",
+"t": "Ribbon"
+},
+{
+"w": "safety pin",
+"s": "safety-pin",
+"t": "Safety pin"
+},
+{
+"w": "button",
+"s": "button",
+"t": "Button"
+},
+{
+"w": "zip",
+"s": "zip",
+"t": "Zipper"
+},
+{
+"w": "thread",
+"s": "thread",
+"t": "Thread (yarn)"
+},
+{
+"w": "needle",
+"s": "needle",
+"t": "Sewing needle"
+},
+{
+"w": "wool",
+"s": "wool",
+"t": "Yarn"
+},
+{
+"w": "tape",
+"s": "tape",
+"t": "Adhesive tape"
+},
+{
+"w": "glue",
+"s": "glue",
+"t": "Glue stick"
+},
+{
+"w": "stapler",
+"s": "stapler",
+"t": "Stapler"
+},
+{
+"w": "paper",
+"s": "paper",
+"t": "Paper"
+},
+{
+"w": "notebook",
+"s": "notebook",
+"t": "Notebook"
+},
+{
+"w": "envelope",
+"s": "envelope",
+"t": "Envelope"
+},
+{
+"w": "newspaper",
+"s": "newspaper",
+"t": "Newspaper"
+},
+{
+"w": "map",
+"s": "map",
+"t": "Map"
+},
+{
+"w": "globe",
+"s": "globe",
+"t": "Globe"
+},
+{
+"w": "chalk",
+"s": "chalk",
+"t": "Sidewalk chalk"
+},
+{
+"w": "blackboard",
+"s": "blackboard",
+"t": "Blackboard"
+},
+{
+"w": "marker",
+"s": "marker",
+"t": "Marker pen"
+},
+{
+"w": "paint",
+"s": "paint",
+"t": "Watercolor painting"
+},
+{
+"w": "easel",
+"s": "easel",
+"t": "Easel"
+},
+{
+"w": "sticker",
+"s": "sticker",
+"t": "Sticker"
+},
+{
+"w": "calculator",
+"s": "calculator",
+"t": "Calculator"
+},
+{
+"w": "magnifying glass",
+"s": "magnifying-glass",
+"t": "Magnifying glass"
+},
+{
+"w": "magnet",
+"s": "magnet",
+"t": "Magnet"
+},
+{
+"w": "torch",
+"s": "torch",
+"t": "Flashlight"
+},
+{
+"w": "battery",
+"s": "battery",
+"t": "AA battery"
+},
+{
+"w": "plug",
+"s": "plug",
+"t": "AC power plugs and sockets"
+},
+{
+"w": "switch",
+"s": "switch",
+"t": "Light switch"
+},
+{
+"w": "headphones",
+"s": "headphones",
+"t": "Headphones"
+},
+{
+"w": "tablet",
+"s": "tablet",
+"t": "Tablet computer"
+},
+{
+"w": "telescope",
+"s": "telescope",
+"t": "Telescope"
+},
+{
+"w": "microscope",
+"s": "microscope",
+"t": "Microscope"
+},
+{
+"w": "thermometer",
+"s": "thermometer",
+"t": "Medical thermometer"
+},
+{
+"w": "wheelchair",
+"s": "wheelchair",
+"t": "Wheelchair"
+},
+{
+"w": "walking stick",
+"s": "walking-stick",
+"t": "Walking stick"
+},
+{
+"w": "kettle",
+"s": "kettle",
+"t": "Kettle"
+},
+{
+"w": "blender",
+"s": "blender",
+"t": "Blender"
+},
+{
+"w": "pressure cooker",
+"s": "pressure-cooker",
+"t": "Pressure cooker"
+},
+{
+"w": "oven",
+"s": "oven",
+"t": "Oven"
+},
+{
+"w": "grater",
+"s": "grater",
+"t": "Grater"
+},
+{
+"w": "rolling pin",
+"s": "rolling-pin",
+"t": "Rolling pin"
+},
+{
+"w": "chopping board",
+"s": "chopping-board",
+"t": "Cutting board"
+},
+{
+"w": "whisk",
+"s": "whisk",
+"t": "Whisk"
+},
+{
+"w": "spatula",
+"s": "spatula",
+"t": "Spatula"
+},
+{
+"w": "tongs",
+"s": "tongs",
+"t": "Tongs"
+},
+{
+"w": "lunch box",
+"s": "lunch-box",
+"t": "Lunch box"
+},
+{
+"w": "flask",
+"s": "flask",
+"t": "Vacuum flask"
+},
+{
+"w": "straw",
+"s": "straw",
+"t": "Drinking straw"
+},
+{
+"w": "chopsticks",
+"s": "chopsticks",
+"t": "Chopsticks"
+},
+{
+"w": "jar",
+"s": "jar",
+"t": "Mason jar"
+},
+{
+"w": "can",
+"s": "can",
+"t": "Steel and tin cans"
+},
+{
+"w": "funnel",
+"s": "funnel",
+"t": "Funnel"
+},
+{
+"w": "matchbox",
+"s": "matchbox",
+"t": "Matchbox"
+},
+{
+"w": "dishwasher",
+"s": "dishwasher",
+"t": "Dishwasher"
+},
+{
+"w": "saw",
+"s": "saw",
+"t": "Hand saw"
+},
+{
+"w": "axe",
+"s": "axe",
+"t": "Axe"
+},
+{
+"w": "pliers",
+"s": "pliers",
+"t": "Pliers"
+},
+{
+"w": "spanner",
+"s": "spanner",
+"t": "Wrench"
+},
+{
+"w": "tape measure",
+"s": "tape-measure",
+"t": "Tape measure"
+},
+{
+"w": "paint roller",
+"s": "paint-roller",
+"t": "Paint roller"
+},
+{
+"w": "rake",
+"s": "rake",
+"t": "Rake (tool)"
+},
+{
+"w": "watering can",
+"s": "watering-can",
+"t": "Watering can"
+},
+{
+"w": "hose",
+"s": "hose",
+"t": "Garden hose"
+},
+{
+"w": "rope",
+"s": "rope",
+"t": "Rope"
+},
+{
+"w": "toolbox",
+"s": "toolbox",
+"t": "Toolbox"
+},
+{
+"w": "brick",
+"s": "brick",
+"t": "Brick"
+},
+{
+"w": "suitcase",
+"s": "suitcase",
+"t": "Suitcase"
+},
+{
+"w": "coin",
+"s": "coin",
+"t": "Coin"
+},
+{
+"w": "gift",
+"s": "gift",
+"t": "Gift wrapping"
+},
+{
+"w": "trophy",
+"s": "trophy",
+"t": "Trophy"
+},
+{
+"w": "medal",
+"s": "medal",
+"t": "Medal"
+},
+{
+"w": "crown",
+"s": "crown",
+"t": "Crown (headgear)"
+},
+{
+"w": "ring",
+"s": "ring",
+"t": "Ring (jewellery)"
+},
+{
+"w": "bracelet",
+"s": "bracelet",
+"t": "Bracelet"
+},
+{
+"w": "earring",
+"s": "earring",
+"t": "Earring"
+},
+{
+"w": "bangle",
+"s": "bangle",
+"t": "Bangle"
+},
+{
+"w": "vest",
+"s": "vest",
+"t": "Sleeveless shirt"
+},
+{
+"w": "cardigan",
+"s": "cardigan",
+"t": "Cardigan (sweater)"
+},
+{
+"w": "hoodie",
+"s": "hoodie",
+"t": "Hoodie"
+},
+{
+"w": "kurta",
+"s": "kurta",
+"t": "Kurta"
+},
+{
+"w": "sari",
+"s": "sari",
+"t": "Sari"
+},
+{
+"w": "turban",
+"s": "turban",
+"t": "Turban"
+},
+{
+"w": "leggings",
+"s": "leggings",
+"t": "Leggings"
+},
+{
+"w": "swimsuit",
+"s": "swimsuit",
+"t": "One-piece swimsuit"
+},
+{
+"w": "goggles",
+"s": "goggles",
+"t": "Swimming goggles"
+},
+{
+"w": "slippers",
+"s": "slippers",
+"t": "Slipper"
+},
+{
+"w": "flip-flops",
+"s": "flip-flops",
+"t": "Flip-flops"
+},
+{
+"w": "belt",
+"s": "belt",
+"t": "Belt (clothing)"
+},
+{
+"w": "uniform",
+"s": "uniform",
+"t": "School uniform"
+},
+{
+"w": "suit",
+"s": "suit",
+"t": "Suit"
+},
+{
+"w": "bathrobe",
+"s": "bathrobe",
+"t": "Bathrobe"
+},
+{
+"w": "shawl",
+"s": "shawl",
+"t": "Shawl"
+},
+{
+"w": "earmuffs",
+"s": "earmuffs",
+"t": "Earmuffs"
+},
+{
+"w": "shoelace",
+"s": "shoelace",
+"t": "Shoelaces"
+},
+{
+"w": "pocket",
+"s": "pocket",
+"t": "Pocket"
+},
+{
+"w": "yo-yo",
+"s": "yo-yo",
+"t": "Yo-yo"
+},
+{
+"w": "spinning top",
+"s": "spinning-top",
+"t": "Spinning top"
+},
+{
+"w": "marbles",
+"s": "marbles",
+"t": "Marble (toy)"
+},
+{
+"w": "dice",
+"s": "dice",
+"t": "Dice"
+},
+{
+"w": "toy car",
+"s": "toy-car",
+"t": "Model car"
+},
+{
+"w": "toy train",
+"s": "toy-train",
+"t": "Wooden toy train"
+},
+{
+"w": "rocking horse",
+"s": "rocking-horse",
+"t": "Rocking horse"
+},
+{
+"w": "rattle",
+"s": "rattle",
+"t": "Rattle (percussion instrument)"
+},
+{
+"w": "rubber duck",
+"s": "rubber-duck",
+"t": "Rubber duck"
+},
+{
+"w": "skipping rope",
+"s": "skipping-rope",
+"t": "Skipping rope"
+},
+{
+"w": "hula hoop",
+"s": "hula-hoop",
+"t": "Hula hoop"
+},
+{
+"w": "frisbee",
+"s": "frisbee",
+"t": "Frisbee"
+},
+{
+"w": "trampoline",
+"s": "trampoline",
+"t": "Trampoline"
+},
+{
+"w": "sandpit",
+"s": "sandpit",
+"t": "Sandpit"
+},
+{
+"w": "sandcastle",
+"s": "sandcastle",
+"t": "Sand art and play"
+},
+{
+"w": "bouncy castle",
+"s": "bouncy-castle",
+"t": "Inflatable castle"
+},
+{
+"w": "clay",
+"s": "clay",
+"t": "Plasticine"
+},
+{
+"w": "dollhouse",
+"s": "dollhouse",
+"t": "Dollhouse"
+},
+{
+"w": "puppet",
+"s": "puppet",
+"t": "Hand puppet"
+},
+{
+"w": "board game",
+"s": "board-game",
+"t": "Board game"
+},
+{
+"w": "chess",
+"s": "chess",
+"t": "Chess"
+},
+{
+"w": "playing cards",
+"s": "playing-cards",
+"t": "Playing card"
+},
+{
+"w": "carrom",
+"s": "carrom",
+"t": "Carrom"
+},
+{
+"w": "tea set",
+"s": "tea-set",
+"t": "Tea set"
+},
+{
+"w": "football",
+"s": "football",
+"t": "Ball (association football)"
+},
+{
+"w": "cricket bat",
+"s": "cricket-bat",
+"t": "Cricket bat"
+},
+{
+"w": "hockey stick",
+"s": "hockey-stick",
+"t": "Field hockey stick"
+},
+{
+"w": "golf ball",
+"s": "golf-ball",
+"t": "Golf ball"
+},
+{
+"w": "bowling pin",
+"s": "bowling-pin",
+"t": "Bowling pin"
+},
+{
+"w": "shuttlecock",
+"s": "shuttlecock",
+"t": "Shuttlecock"
+},
+{
+"w": "volleyball",
+"s": "volleyball",
+"t": "Volleyball (ball)"
+},
+{
+"w": "skateboard",
+"s": "skateboard",
+"t": "Skateboard"
+},
+{
+"w": "roller skates",
+"s": "roller-skates",
+"t": "Roller skates"
+},
+{
+"w": "ice skates",
+"s": "ice-skates",
+"t": "Ice skate"
+},
+{
+"w": "skis",
+"s": "skis",
+"t": "Ski"
+},
+{
+"w": "surfboard",
+"s": "surfboard",
+"t": "Surfboard"
+},
+{
+"w": "swimming pool",
+"s": "swimming-pool",
+"t": "Swimming pool"
+},
+{
+"w": "goal",
+"s": "goal",
+"t": "Goal (sports)"
+},
+{
+"w": "dumbbell",
+"s": "dumbbell",
+"t": "Dumbbell"
+},
+{
+"w": "fishing rod",
+"s": "fishing-rod",
+"t": "Fishing rod"
+},
+{
+"w": "life jacket",
+"s": "life-jacket",
+"t": "Personal flotation device"
+},
+{
+"w": "swim ring",
+"s": "swim-ring",
+"t": "Swim ring"
+},
+{
+"w": "flute",
+"s": "flute",
+"t": "Bansuri"
+},
+{
+"w": "tabla",
+"s": "tabla",
+"t": "Tabla"
+},
+{
+"w": "sitar",
+"s": "sitar",
+"t": "Sitar"
+},
+{
+"w": "harmonium",
+"s": "harmonium",
+"t": "Pump organ"
+},
+{
+"w": "tambourine",
+"s": "tambourine",
+"t": "Tambourine"
+},
+{
+"w": "cymbals",
+"s": "cymbals",
+"t": "Cymbal"
+},
+{
+"w": "triangle",
+"s": "triangle",
+"t": "Triangle (musical instrument)"
+},
+{
+"w": "saxophone",
+"s": "saxophone",
+"t": "Saxophone"
+},
+{
+"w": "accordion",
+"s": "accordion",
+"t": "Accordion"
+},
+{
+"w": "harp",
+"s": "harp",
+"t": "Harp"
+},
+{
+"w": "ukulele",
+"s": "ukulele",
+"t": "Ukulele"
+},
+{
+"w": "gong",
+"s": "gong",
+"t": "Gong"
+},
+{
+"w": "double-decker bus",
+"s": "double-decker-bus",
+"t": "Double-decker bus"
+},
+{
+"w": "race car",
+"s": "race-car",
+"t": "Formula One car"
+},
+{
+"w": "caravan",
+"s": "caravan",
+"t": "Caravan (trailer)"
+},
+{
+"w": "cement mixer",
+"s": "cement-mixer",
+"t": "Concrete mixer"
+},
+{
+"w": "bulldozer",
+"s": "bulldozer",
+"t": "Bulldozer"
+},
+{
+"w": "road roller",
+"s": "road-roller",
+"t": "Road roller"
+},
+{
+"w": "tower crane",
+"s": "tower-crane",
+"t": "Crane (machine)"
+},
+{
+"w": "dump truck",
+"s": "dump-truck",
+"t": "Dump truck"
+},
+{
+"w": "tanker",
+"s": "tanker",
+"t": "Tank truck"
+},
+{
+"w": "combine harvester",
+"s": "combine-harvester",
+"t": "Combine harvester"
+},
+{
+"w": "cable car",
+"s": "cable-car",
+"t": "Aerial lift"
+},
+{
+"w": "metro",
+"s": "metro",
+"t": "Delhi Metro"
+},
+{
+"w": "steam engine",
+"s": "steam-engine",
+"t": "Steam locomotive"
+},
+{
+"w": "jet",
+"s": "jet",
+"t": "Jet airliner"
+},
+{
+"w": "drone",
+"s": "drone",
+"t": "Quadcopter"
+},
+{
+"w": "satellite",
+"s": "satellite",
+"t": "Satellite"
+},
+{
+"w": "kayak",
+"s": "kayak",
+"t": "Kayak"
+},
+{
+"w": "yacht",
+"s": "yacht",
+"t": "Yacht"
+},
+{
+"w": "ferry",
+"s": "ferry",
+"t": "Ferry"
+},
+{
+"w": "anchor",
+"s": "anchor",
+"t": "Anchor"
+}
+]
