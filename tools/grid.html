@@ -15,7 +15,11 @@ async function look(titles,lic){const out={};for(let i=0;i<titles.length;i+=48){
   const root=document.getElementById("root");let done=0,miss=[];const cells=[];
   for(let g=0;g<mine.length;g+=6){const d=document.createElement("div");d.className="g";d.setAttribute("role","img");d.setAttribute("aria-label","g"+(g/6));
     mine.slice(g,g+6).forEach(t=>{const c=document.createElement("div");d.appendChild(c);cells.push([t,c])});root.appendChild(d)}
-  await Promise.all(cells.map(([t,c])=>new Promise(res=>{if(!a[t]){miss.push(t);return res()}const im=new Image();im.onload=()=>{c.style.backgroundImage="url('"+a[t]+"')";done++;res()};im.onerror=()=>{miss.push(t);res()};im.src=a[t]})));
+  const noimg=[];const load=(u,k)=>new Promise(res=>{const im=new Image();im.onload=()=>res(true);im.onerror=()=>k>0?setTimeout(()=>load(u,k-1).then(res),2500):res(false);im.src=u+(k<4?"?r="+k:"")});
+  let i=0;const work=async()=>{while(i<cells.length){const [t,c]=cells[i++];if(!a[t]){noimg.push(t);continue}
+    if(await load(a[t],4)){c.style.backgroundImage="url('"+a[t]+"')";done++}else miss.push(t);await new Promise(r=>setTimeout(r,150))}};
+  await Promise.all([work(),work(),work()]);
+  miss.push("NOIMAGE:",...noimg);
   document.getElementById("st").textContent="READY "+done+"/"+mine.length+" missing: "+miss.join(" | ");
 }catch(e){document.getElementById("st").textContent="ERROR "+e}})();
 </script>
