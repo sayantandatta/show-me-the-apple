@@ -1,0 +1,13 @@
+{
+  "name": "show-me-the-apple",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Show me the apple: a tap-the-picture word game for toddlers",
+  "scripts": { "sync": "cap sync android", "open": "cap open android" },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
+    "@capacitor/android": "^7.6.10",
+    "@capacitor/cli": "^7.6.10",
+    "@capacitor/core": "^7.6.10"
+  }
+}

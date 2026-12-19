@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Show me the apple</title>
+<meta name="claude:search" content="A picture game for toddlers aged two and a half to three. A voice says show me the apple, the child taps the matching real photo out of four or six, and hears cheerful praise and one fact about the word. Easy level picks pictures from the same category, hard level mixes random objects. Includes a grown-ups panel with a 500-noun word bank, categories and knowledge sentences. Also called a first words quiz or tap the picture flashcards.">
+<style>@font-face{font-family:"Baloo 2";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}</style>
+<style>
+/* Plan: one calm sky-coloured screen; the photos are the only loud thing. Big rounded tiles, one orange accent for the voice button, green only for a right answer. */
+:root{--bg:#E6F3FC;--ink:#16324B;--muted:#557089;--card:#FFFFFF;--line:#C4DDEF;--accent:#F27D0C;--accent-ink:#FFFFFF;--good:#1FA866;--star:#F6B400;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E2133;--ink:#E8F3FB;--muted:#9DB6CB;--card:#183349;--line:#2B4C66;--accent:#FF9A3C;--accent-ink:#1A1206;--good:#43D08E;--star:#FFCB3D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E2133;--ink:#E8F3FB;--muted:#9DB6CB;--card:#183349;--line:#2B4C66;--accent:#FF9A3C;--accent-ink:#1A1206;--good:#43D08E;--star:#FFCB3D;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100%;display:flex;flex-direction:column;padding:12px 16px 14px;gap:10px;max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.say{width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.say:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.say svg{width:30px;height:30px}
+.say.on{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.stars{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:26px;color:var(--ink)}
+.stars svg{width:28px;height:28px;fill:var(--star)}
+.grown{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--muted);position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.grown i{position:absolute;inset:0;background:var(--line);transform:scaleX(0);transform-origin:left;opacity:.7}
+.grown.holding i{transform:scaleX(1);transition:transform .9s linear}
+.grown span{position:relative}
+</style>
+<div class="app" id="app">
+  <div class="top">
+    <button class="say" id="sayBtn" aria-label="Hear it again">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    </button>
+    <div class="stars" aria-label="Stars won"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.200-6.500L2.500 9.400l6.600-.900z"/></svg><span id="starCount">0</span></div>
+    <button class="grown" id="grownBtn" aria-label="Grown-ups: press and hold to open settings and the word list"><i></i><span>Grown-ups: hold</span></button>
+  </div>
+
+<style>
+.stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.board{--cols:2;--rows:2;width:min(100cqw,calc(100cqh * var(--cols) / var(--rows)));aspect-ratio:var(--cols)/var(--rows);display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:clamp(8px,2.4cqw,16px)}
+.board.six{--rows:3}
+@media (orientation:landscape){.board.six{--cols:3;--rows:2}}
+.tile{border:0;padding:0;border-radius:clamp(14px,4cqw,26px);overflow:hidden;background:var(--card);box-shadow:0 4px 0 var(--line);position:relative;min-width:0;min-height:0;transition:transform .15s ease,opacity .25s ease,box-shadow .2s ease}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.tile:active{transform:scale(.97)}
+.tile.no{animation:wobble .45s ease;opacity:.45}
+.tile.yes{box-shadow:0 0 0 6px var(--good),0 10px 24px rgba(0,0,0,.2);transform:scale(1.03);z-index:2}
+.tile.yes::after{content:"";position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:var(--good) center/60% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+.tile.fade{opacity:.25}
+.tile.hint{animation:hint 1s ease-in-out 2}
+@keyframes wobble{20%{transform:translateX(-7px) rotate(-2deg)}50%{transform:translateX(7px) rotate(2deg)}80%{transform:translateX(-4px)}}
+@keyframes hint{50%{transform:scale(1.05);box-shadow:0 0 0 6px var(--star)}}
+.cap{min-height:74px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:0}
+.cap b{font-family:var(--display);font-weight:800;font-size:clamp(26px,7vw,38px);line-height:1.1;text-wrap:balance}
+.cap span{color:var(--muted);font-size:clamp(15px,4vw,18px);font-weight:700;text-wrap:balance}
+</style>
+  <div class="stage"><div class="board" id="board" aria-live="off"></div></div>
+  <div class="cap" aria-live="polite"><b id="capBig">Show me the apple</b><span id="capSmall">Tap the big button to start</span></div>
+</div>
+
+<style>
+.cover{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:24px 16px;z-index:10}
+.cover .in{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;max-width:420px}
+.cover h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,52px);line-height:1.02;margin:0;text-wrap:balance}
+.cover p{margin:0;color:var(--muted);font-weight:700}
+.go{width:132px;height:132px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.go svg{width:60px;height:60px;margin-left:8px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:4px;background:var(--card);gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.note{font-size:14px}
+</style>
+<div class="cover" id="cover">
+  <div class="in">
+    <h1>Show me the apple</h1>
+    <p>Listen, then tap the right picture.</p>
+    <button class="go" id="goBtn" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.500v17a1 1 0 0 0 1.500.900l14-8.500a1 1 0 0 0 0-1.700l-14-8.500A1 1 0 0 0 6 3.500z"/></svg></button>
+    <div class="seg" role="group" aria-label="Level">
+      <button data-level="easy" aria-pressed="true">Easy: same group</button>
+      <button data-level="hard" aria-pressed="false">Hard: mixed</button>
+    </div>
+    <p class="note" id="loadNote">Getting the pictures ready</p>
+  </div>
+</div>
+
+<style>
+.panel{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;overflow:hidden}
+.panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1.5px solid var(--line)}
+.panel h2{font-family:var(--display);font-weight:800;font-size:22px;margin:0;white-space:nowrap}
+.panel .x{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700}
+.panel .body{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.row label{font-weight:700;min-width:84px}
+.panel h3{font-family:var(--display);font-size:20px;margin:0}
+.facts{color:var(--muted);font-size:15px;margin:0}
+#q{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+#wl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#wl>li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
+#wl img,#wl .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg)}
+#wl .ph{display:grid;place-items:center;font-size:11px;color:var(--muted);font-weight:700;text-align:center;line-height:1.1;border:1.5px dashed var(--line)}
+#wl strong{font-family:var(--display);font-size:20px;line-height:1.1}
+#wl .cats{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 6px}
+#wl .cats span{font-size:12.5px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:1px 8px}
+#wl ol{margin:0;padding-left:18px;font-size:15px}
+.more{align-self:center;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:700}
+</style>
+<div class="panel" id="panel" hidden>
+  <header><h2>For grown-ups</h2><button class="x" id="closePanel">Back to game</button></header>
+  <div class="body">
+    <div class="row"><label id="lvLab">Level</label>
+      <div class="seg" role="group" aria-labelledby="lvLab"><button data-level="easy" aria-pressed="true">Easy: same group</button><button data-level="hard" aria-pressed="false">Hard: mixed</button></div></div>
+    <div class="row"><label id="tiLab">Pictures</label>
+      <div class="seg" role="group" aria-labelledby="tiLab"><button data-tiles="4" aria-pressed="true">4</button><button data-tiles="6" aria-pressed="false">6</button></div></div>
+    <p class="facts">Easy shows pictures that share one category with the answer, such as four fruits. Hard mixes any objects. Look-alikes such as cup and mug never appear together.</p>
+    <h3>Word bank</h3>
+    <p class="facts" id="bankFacts"></p>
+    <div class="row"><input id="q" type="search" placeholder="Search a word or a category, such as fruits" aria-label="Search the word bank" autocomplete="off"></div>
+    <ul id="wl"></ul>
+    <button class="more" id="moreBtn" hidden>Show more words</button>
+    <p class="facts">Photos: ImageNet sample images, the Fruits-360 set by Mihai Oltean, Wikimedia Commons, and photos added by the owner. Fine for play at home; check the image rights before putting this in a store.</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const PRAISE=["That's right!","That's correct!","Correct, you're awesome!","Yes! Well done!","You got it! Great job!","Wow, that's right!"];
+const LOOKALIKE=[["cup","mug","teapot","jug"],["phone","telephone","remote"],["computer","laptop","keyboard","television"],["bed","cot","cradle","mosquito net","pillow"],["chair","rocking chair","bench","sofa"],
+ ["bus","school bus","tram","van"],["train","fast train"],["truck","pickup truck","garbage truck","tow truck","fire truck"],["boat","canoe","sailboat","ship"],["car","taxi","jeep","police car","go-kart"],
+ ["basket","laundry basket","shopping cart"],["bowl","soup","cooking pot"],["ball","tennis ball","rugby ball","baseball"],["lion","tiger","leopard","cheetah"],["monkey","gorilla","chimpanzee","orangutan"],
+ ["bear","polar bear"],["panda","red panda"],["hen","rooster","bird"],["duck","goose","swan"],["dog","wolf","fox","hyena"],["cow","buffalo","bison","bullock cart"],["horse","horse cart"],["snake","lizard","chameleon","iguana","crocodile"],
+ ["orange","apricot","peach","mango","lemon","lime","guava"],["plum","blueberry","fig","beetroot"],["potato","sweet potato","ginger"],["raspberry","blackberry","strawberry","lychee"],["cucumber","zucchini"],["onion","garlic"],
+ ["almond","pistachio","walnut","dates","coconut"],["bread","bagel","pretzel"],["ice cream","ice lolly"],["airplane","rocket","airship"],["hot air balloon","parachute"],["bicycle","tricycle","scooter"],
+ ["castle","palace","mosque","church"],["house","barn","hut","window"],["bakery","grocery shop","toy shop","restaurant","candy"],["mountain","volcano","cliff"],["beach","lake"],["shoe","boot","sandal"],
+ ["coat","sweater","sweatshirt","t-shirt","dress"],["hat","helmet"],["tie","bow tie"],["backpack","handbag","wallet"],["drum","xylophone"],["guitar","violin"],["hammer","nail","screw","screwdriver","drill"],
+ ["broom","mop","shovel"],["soap","lotion","medicine","bottle"],["clock","watch","compass","weighing scale"],["stove","microwave","toaster","fridge","washing machine"],["box","plastic bag","trash can","barrel","bucket"],
+ ["pen","paintbrush","ruler","sharpener","eraser","pencil case"],["spoon","ladle","strainer","frying pan"],["flower","flowerpot","vase"],["spider","spider web"],["starfish","seashell","crab","lobster"],["fish","goldfish","coral reef","stingray"],
+ ["bee","fly","ant","beetle","grasshopper","dragonfly","ladybug"],["turtle","frog"],["flamingo","stork","ostrich","pelican"],["owl","eagle"],["bathtub","sink","toilet"],["towel","toilet paper","diaper","bib"],
+ ["puppy","dog"],["kitten","cat"],["pony","horse","donkey"],["goat","sheep","deer","kangaroo"],["turkey","hen","rooster","peacock"],["pigeon","crow","bird"],["dolphin","shark","whale"],["caterpillar","worm","snake"],
+ ["mosquito","fly","bee","dragonfly","grasshopper"],["mouse","hamster","guinea pig","squirrel","hedgehog","raccoon","porcupine"],["rhino","hippo","elephant"],["bat","owl"],["octopus","jellyfish","starfish"],["seahorse","fish","goldfish"],
+ ["grapes","blueberry","blackberry","plum"],["beans","peas","cucumber","zucchini"],["egg","frying pan"],["milk","water","glass","juice","yogurt","cup","mug","jug"],["cheese","butter"],["rice","idli","bowl","soup","noodles","cereal","pasta","yogurt"],
+ ["roti","dosa","pizza","plate"],["sandwich","burger","hot dog","bread"],["cake","cookie","biscuit","chocolate","candy","bagel"],["popcorn","cauliflower"],["toothbrush","toothpaste","comb"],["mirror","window"],
+ ["baby bottle","bottle","lotion","soap"],["plate","bowl","tray"],["fork","spoon","ladle"],["key","lock"],["pencil","crayon","pen","eraser","paintbrush"],["ladder","stairs"],["light bulb","lamp","candle"],
+ ["shirt","t-shirt","sweater","coat","jacket","sweatshirt"],["trousers","jeans"],["cap","hat","helmet"],["gloves","mitten"],["glasses","sunglasses"],["basketball","ball","tennis ball","orange"],["doll","baby","girl","boy","teddy bear","mother","father"],
+ ["blocks","puzzle"],["balloon","hot air balloon","bubble"],["kite","parachute"],["helicopter","airplane"],["motorbike","scooter","bicycle"],["digger","tractor","forklift"],["stroller","shopping cart","cot","cradle"],
+ ["park","grass","tree","fence","greenhouse","bench"],["snow","mountain","sled","polar bear"],["leaf","tree"],["river","lake","beach","canoe","boat"],["foot","toe","shoe","sandal","sock","knee"],["arm","hand"],["tongue","teeth"],["ear","eye"],
+ ["mother","father","baby","farmer","firefighter"],["cloud","rainbow","airplane"],["potty","toilet"],["school","teacher","library"],["doctor","stethoscope","medicine","bandage"],["grandpa","grandma","father","mother","glasses","sunglasses","jacket","hat"],
+ ["tummy","arm","knee"],["leg","foot","knee","toe"],["finger","hand","arm"],["mouth","teeth","tongue","nose"],["nose","eye","ear","mouth"],["hair","head"],["lamb","sheep","goat"],["blanket","sofa","bed","pillow","towel"],["jam","honeycomb","soup"],["dal","soup","bowl","juice"],["peanut","almond","walnut","pistachio","potato","ginger"],
+ ["lettuce","cabbage","spinach","broccoli","leaf"],["chick","hen","rooster","bird","duck"],["knife","fork","spoon","scissors"],["door","window","wardrobe"],["skirt","dress","shorts"],["raincoat","coat","jacket","umbrella"],
+ ["shorts","trousers","jeans"],["slide","seesaw","swing"],["star","starfish"],["sun","moon","orange"],["rain","cloud","rainbow","umbrella"],["rock","mountain","cliff","beach"],["teacher","library","mother","girl","boy"],["moon","ball"]];
+const groupOf={};LOOKALIKE.forEach((g,i)=>g.forEach(w=>(groupOf[w]??=[]).push(i)));
+const clash=(a,b)=>a===b||(groupOf[a]&&groupOf[b]&&groupOf[a].some(i=>groupOf[b].includes(i)));
+
+let WORDS=[],PLAY=[],byCat={};
+const state={level:"easy",tiles:4,stars:0};
+let round=null,busy=true,recent=[],wrongs=0,started=false;
+try{const s=JSON.parse(localStorage.getItem("showme-settings")||"{}");if(s.level==="hard")state.level="hard";if(s.tiles===6)state.tiles=6}catch(e){}
+
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* Chooses the answer and the other pictures for one round. Pure apart from Math.random. */
+function chooseRound(play,cats,level,n,avoid){
+  const pool=play.filter(w=>!avoid.includes(w.w));
+  const target=pick(pool.length?pool:play);
+  const fill=(cands)=>{const out=[];for(const w of shuffle(cands.slice())){if(out.length===n-1)break;if(!clash(w.w,target.w)&&!out.some(o=>clash(o.w,w.w)))out.push(w)}return out};
+  let others=[],cat=null;
+  if(level==="easy"){
+    for(const c of shuffle(target.c.slice())){const got=fill((cats[c]||[]).filter(w=>w!==target));if(got.length===n-1){others=got;cat=c;break}}
+  }
+  if(others.length<n-1){cat=null;others=fill(play.filter(w=>w!==target))}
+  return {target,cat,tiles:shuffle([target,...others])};
+}
+
+/* ---------- voice ---------- */
+let tts=null,speakToken=0;
+/* Inside the Android app the WebView has no speech of its own, so the phone's voice is used through the app. */
+const NATIVE=(()=>{try{return window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech||null}catch(e){return null}})();
+let nativeLang="en-GB";
+if(NATIVE){try{NATIVE.isLanguageSupported({lang:"en-GB"}).then(r=>{if(r&&r.supported===false)nativeLang="en-US"}).catch(()=>{})}catch(e){}
+  tts={speak:(text,o)=>NATIVE.stop().catch(()=>{}).then(()=>NATIVE.speak({text,lang:nativeLang,rate:o&&o.rate||1,pitch:o&&o.rate>1?1.3:1.1,volume:1,category:"playback"})),stop:()=>NATIVE.stop().catch(()=>{})}}
+if(!NATIVE&&window.claude&&typeof window.claude.use==="function"){window.claude.use("tts").then(t=>{tts=t}).catch(()=>{})}
+function browserSay(text,excited){return new Promise(res=>{
+  if(!("speechSynthesis" in window)){setTimeout(res,Math.min(4000,900+text.length*45));return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=excited?1:.88;u.pitch=excited?1.35:1.15;
+    let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,1500+text.length*90)}catch(e){res()}})}
+async function say(text,excited){
+  const my=++speakToken;$("sayBtn").classList.add("on");
+  try{
+    if(tts){
+      try{await Promise.race([tts.speak(text,{rate:excited?1.05:.9,language:"en"}),sleep(12000)])}
+      catch(e){if(e&&e.code==="not_granted")tts=null;if(my===speakToken&&!(e&&e.code==="viewer_stopped"))await browserSay(text,excited)}
+    }else await browserSay(text,excited);
+  }finally{if(my===speakToken)$("sayBtn").classList.remove("on")}
+  return my===speakToken;
+}
+const prompt=()=>"Show me the "+round.target.w+".";
+
+/* ---------- game ---------- */
+function preload(list){return Promise.all(list.map(w=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src="img/"+w.i;setTimeout(r,6000)})))}
+async function newRound(){
+  busy=true;wrongs=0;
+  round=chooseRound(PLAY,byCat,state.level,state.tiles,recent);
+  recent.push(round.target.w);if(recent.length>40)recent.shift();
+  await preload(round.tiles);
+  const b=$("board");b.className="board"+(state.tiles===6?" six":"");b.textContent="";
+  round.tiles.forEach(w=>{const t=document.createElement("button");t.className="tile";t.setAttribute("aria-label",w.w);
+    const im=document.createElement("img");im.src="img/"+w.i;im.alt="";im.draggable=false;t.appendChild(im);
+    t.addEventListener("click",()=>tap(w,t));b.appendChild(t)});
+  $("capBig").textContent="Show me the "+round.target.w;$("capSmall").textContent=round.cat?"All of these are "+round.cat:"";
+  busy=false;say(prompt());
+}
+async function tap(w,el){
+  if(busy||el.classList.contains("no"))return;
+  if(w===round.target){
+    busy=true;el.classList.add("yes");[...$("board").children].forEach(t=>{if(t!==el)t.classList.add("fade")});
+    state.stars++;$("starCount").textContent=state.stars;
+    const fact=pick(w.s);$("capBig").textContent=w.w[0].toUpperCase()+w.w.slice(1)+"!";$("capSmall").textContent=fact;
+    const cheer=state.stars%10===0?"Ten stars! You're a superstar!":pick(PRAISE);
+    const t0=Date.now();await say(cheer+" "+fact,true);
+    if(Date.now()-t0<1800)await sleep(1800-(Date.now()-t0));
+    await sleep(500);if(started&&$("panel").hidden)newRound();
+  }else{
+    wrongs++;el.classList.add("no");
+    if(wrongs>=2){const right=[...$("board").children].find(t=>t.getAttribute("aria-label")===round.target.w);if(right){right.classList.remove("hint");void right.offsetWidth;right.classList.add("hint")}}
+    say("Try again! "+prompt());
+  }
+}
+$("sayBtn").addEventListener("click",()=>{if(round&&!busy)say(prompt())});
+
+/* ---------- settings ---------- */
+function paintSettings(){
+  document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===state.level)));
+  document.querySelectorAll("[data-tiles]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.tiles===state.tiles)));
+  try{localStorage.setItem("showme-settings",JSON.stringify({level:state.level,tiles:state.tiles}))}catch(e){}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-level],[data-tiles]");if(!b)return;
+  if(b.dataset.level)state.level=b.dataset.level;else state.tiles=+b.dataset.tiles;paintSettings()});
+$("goBtn").addEventListener("click",()=>{if(!PLAY.length)return;started=true;$("cover").hidden=true;newRound()});
+
+/* press and hold, so little fingers stay in the game */
+let holdT=null;const g=$("grownBtn");
+const endHold=()=>{clearTimeout(holdT);holdT=null;g.classList.remove("holding")};
+g.addEventListener("pointerdown",e=>{e.preventDefault();g.classList.add("holding");holdT=setTimeout(()=>{endHold();openPanel()},900)});
+["pointerup","pointerleave","pointercancel"].forEach(n=>g.addEventListener(n,endHold));
+g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPanel()}});
+g.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* ---------- grown-ups panel and word bank ---------- */
+let shown=0,filtered=[];
+function rowFor(w){const li=document.createElement("li");
+  if(w.i){const im=document.createElement("img");im.loading="lazy";im.src="img/"+w.i;im.alt="";li.appendChild(im)}else{const p=document.createElement("div");p.className="ph";p.textContent="no photo yet";li.appendChild(p)}
+  const d=document.createElement("div");const s=document.createElement("strong");s.textContent=w.w;d.appendChild(s);
+  const c=document.createElement("div");c.className="cats";w.c.forEach(x=>{const sp=document.createElement("span");sp.textContent=x;c.appendChild(sp)});d.appendChild(c);
+  const ol=document.createElement("ol");w.s.forEach(x=>{const it=document.createElement("li");it.textContent=x;ol.appendChild(it)});d.appendChild(ol);
+  li.appendChild(d);return li}
+function renderList(reset){
+  if(reset){const q=$("q").value.trim().toLowerCase();filtered=q?WORDS.filter(w=>w.w.includes(q)||w.c.some(c=>c.includes(q))):WORDS;shown=0;$("wl").textContent=""}
+  const next=filtered.slice(shown,shown+40);next.forEach(w=>$("wl").appendChild(rowFor(w)));shown+=next.length;
+  $("moreBtn").hidden=shown>=filtered.length;$("moreBtn").textContent="Show more words ("+(filtered.length-shown)+" left)";
+}
+function openPanel(){speakToken++;try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}$("sayBtn").classList.remove("on");$("panel").hidden=false;if(!$("wl").children.length)renderList(true)}
+$("closePanel").addEventListener("click",()=>{$("panel").hidden=true;if(started)newRound()});
+$("q").addEventListener("input",()=>renderList(true));
+$("moreBtn").addEventListener("click",()=>renderList(false));
+addEventListener("claude:export",e=>{try{e.detail.setRows("#wl",WORDS.map(w=>({Word:w.w,Categories:w.c.join(", "),"Sentence 1":w.s[0],"Sentence 2":w.s[1],"Sentence 3":w.s[2],"Photo in game":w.i?"yes":"no"})))}catch(_){}});
+
+/* ---------- boot ---------- */
+function start(saved){
+  if(saved&&saved.level)state.level=saved.level==="hard"?"hard":"easy";
+  if(saved&&saved.tiles)state.tiles=saved.tiles===6?6:4;
+  if(saved&&saved.stars){state.stars=saved.stars|0;$("starCount").textContent=state.stars}
+  paintSettings();
+  fetch("words.json").then(r=>r.json()).then(list=>{
+    WORDS=list;PLAY=list.filter(w=>w.i);byCat={};
+    PLAY.forEach(w=>w.c.forEach(c=>(byCat[c]??=[]).push(w)));
+    const nc=new Set(list.flatMap(w=>w.c)).size;
+    $("bankFacts").textContent=list.length+" nouns in "+nc+" categories, each with three sentences. "+PLAY.length+" have a real photo and appear in the game; the other "+(list.length-PLAY.length)+" are listed here without a photo.";
+    $("loadNote").textContent=PLAY.length+" pictures ready. Turn the sound on.";
+  }).catch(()=>{$("loadNote").textContent="The word list did not load. Close this page and open it again."});
+}
+window.claude?.hot?.snapshot?.(()=>({level:state.level,tiles:state.tiles,stars:state.stars}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

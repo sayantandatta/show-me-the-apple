@@ -1,0 +1,7 @@
+{
+  "appId": "com.sayantandatta.showmetheapple",
+  "appName": "Show me the apple",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "backgroundColor": "#ffffff" },
+  "server": { "androidScheme": "https" }
+}
