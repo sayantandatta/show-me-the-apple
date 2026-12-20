@@ -1,11 +1,12 @@
 # Credits
 
 ## Voice
-Recorded with the Microsoft Edge neural voice "Andrew" (en-US-AndrewMultilingualNeural), slowed to about 120 words a minute.
+Recorded with the Microsoft Edge neural voice "Christopher" (en-US-ChristopherNeural), slowed to about 108 words a minute.
 
 ## Photos
 - First 500 words: ImageNet sample images, the Fruits-360 set by Mihai Oltean, Wikimedia Commons, and photos added by the owner.
 - Later words: lead images from English Wikipedia articles (Wikimedia Commons, free licences), and the iNaturalist photos listed below.
+- 50 photos added by the owner, 18 of them from Unsplash.
 - Backgrounds: photos added by the owner.
 
 Fine for play at home; check the image rights before putting this in a store.
