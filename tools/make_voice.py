@@ -9,7 +9,7 @@ LINES = json.load(open(ROOT / 'tools' / 'voice-lines.json'))
 VOICE = os.environ.get('VOICE', 'en-US-AndrewMultilingualNeural')
 PITCH = os.environ.get('PITCH', '-4Hz')
 TARGET = float(os.environ.get('WPM', '120'))
-for d in ('p', 'f', 'c'): (OUT / d).mkdir(parents=True, exist_ok=True); (TMP / d).mkdir(parents=True, exist_ok=True)
+for d in ('p', 'f', 'c', 'w'): (OUT / d).mkdir(parents=True, exist_ok=True); (TMP / d).mkdir(parents=True, exist_ok=True)
 
 def dur(path, trim=True):
     af = ['-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'] if trim else []
