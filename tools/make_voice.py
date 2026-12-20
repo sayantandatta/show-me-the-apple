@@ -39,6 +39,7 @@ async def edge():
     IJ = OUT / 'info.json'
     if IJ.exists():
         prev = json.load(open(IJ)); rate = prev['rate']; wpm0 = prev['natural_wpm']
+    wpm0 = 0; rate = ''
     test = [] if IJ.exists() else [l for l in LINES if l['id'].startswith('f/')][:400:40]
     words = 0; secs = 0
     for i, l in enumerate(test):
@@ -49,6 +50,7 @@ async def edge():
         wpm0 = words / secs * 60
         pct = max(-50, min(10, round((TARGET / wpm0 - 1) * 100)))
         rate = f'{pct:+d}%'
+    rate = os.environ.get('RATE') or rate
     print('natural pace', round(wpm0), 'wpm; using rate', rate, flush=True)
     json.dump({'engine': 'edge-tts', 'voice': VOICE, 'rate': rate, 'pitch': PITCH, 'natural_wpm': round(wpm0)}, open(OUT / 'info.json', 'w'))
     sem = asyncio.Semaphore(8); bad = []; n = [0]
