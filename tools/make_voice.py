@@ -47,7 +47,7 @@ async def edge():
         words += len(l['text'].split()); secs += dur(p)
     if test:
         wpm0 = words / secs * 60
-        pct = max(-45, min(10, round((TARGET / wpm0 - 1) * 100)))
+        pct = max(-50, min(10, round((TARGET / wpm0 - 1) * 100)))
         rate = f'{pct:+d}%'
     print('natural pace', round(wpm0), 'wpm; using rate', rate, flush=True)
     json.dump({'engine': 'edge-tts', 'voice': VOICE, 'rate': rate, 'pitch': PITCH, 'natural_wpm': round(wpm0)}, open(OUT / 'info.json', 'w'))
