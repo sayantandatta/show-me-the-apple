@@ -44,7 +44,7 @@ Press and hold **Grown-ups: hold** to change the level, switch between four and 
 
 The background is picked at random and changes after every 20 words.
 
-Each word has five clips: the question, a naming line and three facts. The naming line fits the word: "This is an apple", "These are grapes", "This is rice", "This is the sky". The clips use a calm adult male voice at about 108 words a minute. If a clip is ever missing, the phone's own text-to-speech voice reads the line instead.
+Each word has five clips: the question, a naming line and three facts. The naming line fits the word: "This is an apple", "These are grapes", "This is rice", "This is the sky". The clips use a calm adult male voice at about 117 words a minute. If a clip is ever missing, the phone's own text-to-speech voice reads the line instead.
 
 ## Project layout
 
