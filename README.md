@@ -8,11 +8,13 @@ Open the file on an Android phone or tablet and allow installing from this sourc
 
 ## How it plays
 
-1. Tap **Play**. The voice asks for one word and shows four or six real photos.
-2. A right tap earns a star, a cheer ("That's right!") and one fact about the word.
-3. A wrong tap gets "That's incorrect. This is a dog. Please try again.", naming the picture that was tapped. After two wrong taps the right picture wiggles as a hint.
-4. The speaker button repeats the question.
-5. The **✕** button says "Thank you for playing", shows the score and closes the app.
+1. Tap the green **Play** button. The voice asks for one word and shows four or six real photos in framed cards.
+2. A right tap plays a chime, sends a star flying into the star track at the top, and the voice cheers ("That's right!"). A fact about the word follows every third right answer by default. Tapping anywhere during the cheer skips ahead to the next picture.
+3. A wrong tap plays a soft "boop", the voice names what was tapped ("These are maracas.") and asks for the word again. After two wrong taps the right picture wiggles as a hint.
+4. Five stars fill the star track; the fifth gets a celebration ("Five stars! You're a superstar!") and the track starts again.
+5. After 20 rounds (changeable) an **All done!** screen appears. Playing again needs a press and hold.
+6. The speaker button repeats the question.
+7. The red **✕** button needs a press and hold. It says "Thank you for playing", shows the score and closes the app.
 
 ### Levels
 
@@ -23,28 +25,33 @@ Open the file on an Android phone or tablet and allow installing from this sourc
 
 Words that look alike (duck and duckling, orange and tangerine) are never shown in the same round.
 
-### Score
-
-- **Stars** count every right answer and carry over between sessions.
-- **Right first time** is the percentage of words answered correctly on the first tap. It resets each time the app starts.
-
 ### Grown-ups panel
 
-Press and hold **Grown-ups: hold** to change the level, switch between four and six pictures, and browse or search the word list.
+Press and hold the **lock** button to open it. It shows this session's stars and the **right first time** score (the share of words answered on the first tap), and lets you change:
+
+| Setting | Choices |
+|---|---|
+| Level | Easy, Hard |
+| Pictures | 4, 6 |
+| Rounds per go | 10, 20, no limit |
+| Facts | every right answer, every third, off |
+| Background | cartoon sky, your photos (the seven photos change after every 20 words) |
+
+It also lists the whole word bank with search. Seven words whose photos are hard to recognise (airport, statue, sea, harmonium, king, hair, head) stay in the word bank but are left out of play until better photos are added.
 
 ## What is inside
 
 | Item | Count |
 |---|---|
-| Words, each with a photo | 990 |
+| Words, each with a photo | 990 (983 in play) |
 | Categories per word | 3 to 6 |
 | Fact sentences per word | 3 |
-| Recorded voice clips | 4,960 |
+| Recorded voice clips | 4,962 |
 | Background photos | 7 |
 
-The background is picked at random and changes after every 20 words.
+The look is a bright cartoon day: sky, sun, drifting clouds and green hills, white photo cards with blue frames and a magenta word banner.
 
-Each word has five clips: the question, a naming line and three facts. The naming line fits the word: "This is an apple", "These are grapes", "This is rice", "This is the sky". The clips use a calm adult male voice at about 130 words a minute. If a clip is ever missing, the phone's own text-to-speech voice reads the line instead.
+Each word has five clips: the question, a naming line and three facts. The naming line fits the word: "This is an apple", "These are grapes", "This is rice", "This is the sky". The clips use the Microsoft neural voice "Jenny", a friendly female voice: questions at about 125 words a minute, cheers a little livelier and facts a little slower. If a clip is ever missing, the phone's own text-to-speech voice reads the line instead.
 
 ## Project layout
 

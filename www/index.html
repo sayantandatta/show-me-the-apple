@@ -7,16 +7,17 @@
 <meta name="claude:search" content="A picture game for toddlers aged two and a half to three. A voice says show me the apple, the child taps the matching real photo out of four or six, and hears cheerful praise and one fact about the word. Easy level picks pictures from the same category, hard level mixes random objects. Includes a grown-ups panel with a 500-noun word bank, categories and knowledge sentences. Also called a first words quiz or tap the picture flashcards.">
 <style>@font-face{font-family:"Baloo 2";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}</style>
 <style>
-/* Plan: one calm sky-coloured screen; the photos are the only loud thing. Big rounded tiles, one orange accent for the voice button, green only for a right answer. */
-:root{--bg:#E6F3FC;--ink:#16324B;--muted:#557089;--card:#FFFFFF;--line:#C4DDEF;--accent:#F27D0C;--accent-ink:#FFFFFF;--good:#1FA866;--star:#F6B400;
-  --display:"Baloo 2","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E2133;--ink:#E8F3FB;--muted:#9DB6CB;--card:#183349;--line:#2B4C66;--accent:#FF9A3C;--accent-ink:#1A1206;--good:#43D08E;--star:#FFCB3D;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0E2133;--ink:#E8F3FB;--muted:#9DB6CB;--card:#183349;--line:#2B4C66;--accent:#FF9A3C;--accent-ink:#1A1206;--good:#43D08E;--star:#FFCB3D;color-scheme:dark}
+/* Plan: a bright cartoon day, after the reference screenshots. Sky and hills behind, white photo cards with thick blue frames,
+   a magenta banner for the words, chunky round buttons. Green only for a right answer; grown-up buttons need a press and hold. */
+:root{--sky1:#4FC0F2;--sky2:#CBEFFD;--ink:#123A63;--muted:#4A6A8A;--card:#FFFFFF;--line:#BFE0F5;
+  --blue:#1E7FD8;--blue-d:#13599E;--pink:#E5197E;--pink-d:#A30E58;--yellow:#FFC629;--yellow-d:#D99A00;
+  --orange:#FF8A1F;--orange-d:#C9620A;--green:#36B34B;--green-d:#21822F;--red:#F04A3E;--red-d:#B02A21;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow:hidden}
+body{background:var(--sky1);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -24,121 +25,181 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <body>
 
 <style>
-.app{height:100%;display:flex;flex-direction:column;padding:12px 16px 14px;gap:10px;max-width:760px;margin:0 auto}
-#bg,#bg2{position:fixed;inset:0;background:center/cover no-repeat;z-index:0;transition:opacity .9s ease}
+/* ---- the scene ---- */
+#scene{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--sky1) 0%,#8ED8F8 55%,var(--sky2) 100%);overflow:hidden}
+#scene .sun{position:absolute;right:7%;top:6%;width:min(22vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#FFF4B0 0 45%,#FFD84A 46% 100%);box-shadow:0 0 0 14px rgba(255,230,120,.35),0 0 0 30px rgba(255,230,120,.15)}
+#scene .cloud{position:absolute;height:36px;border-radius:40px;background:#fff;opacity:.95;animation:drift 70s linear infinite}
+#scene .cloud::before,#scene .cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+#scene .cloud::before{width:54%;aspect-ratio:1;left:14%;bottom:30%}
+#scene .cloud::after{width:38%;aspect-ratio:1;right:14%;bottom:25%}
+#scene .c1{width:130px;top:12%;left:-10%;animation-duration:80s}
+#scene .c2{width:96px;top:30%;left:40%;animation-duration:95s;animation-delay:-40s}
+#scene .c3{width:150px;top:20%;left:70%;animation-duration:110s;animation-delay:-70s}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+#scene .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}
+body.photos #scene{display:none}
+#bg,#bg2{position:fixed;inset:0;background:center/cover no-repeat;z-index:0;transition:opacity .9s ease;display:none}
+body.photos #bg,body.photos #bg2{display:block}
 #bg2{opacity:0}
-.app{position:relative;z-index:1}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;background:color-mix(in srgb,var(--bg) 84%,transparent);border-radius:999px;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.exit{width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center}
-.exit svg{width:22px;height:22px}
-.cover .exit2{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 22px;font-weight:700;color:var(--muted)}
-.bye{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 90%,transparent);text-align:center;padding:24px}
-.bye b{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,56px);line-height:1.05;text-wrap:balance}
-.say{width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.say:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+
+/* ---- top bar ---- */
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px 14px;gap:10px;max-width:780px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;min-height:62px}
+.rb{border-radius:50%;border:4px solid #fff;display:grid;place-items:center;flex:none;padding:0;position:relative}
+.rb:active{transform:translateY(3px)}
+.say{width:62px;height:62px;background:var(--orange);color:#fff;box-shadow:0 5px 0 var(--orange-d)}
+.say:active{box-shadow:0 2px 0 var(--orange-d)}
 .say svg{width:30px;height:30px}
 .say.on{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
-.acc{font-family:var(--body,inherit);font-weight:700;font-size:15px;color:var(--muted);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:4px}
-.bye span{display:block;font-family:var(--display);font-weight:600;font-size:clamp(20px,6vw,30px);margin-top:14px;color:var(--muted)}
-.stars{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:800;font-size:26px;color:var(--ink)}
-.stars svg{width:28px;height:28px;fill:var(--star)}
-.grown{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--muted);position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
-.grown i{position:absolute;inset:0;background:var(--line);transform:scaleX(0);transform-origin:left;opacity:.7}
-.grown.holding i{transform:scaleX(1);transition:transform .9s linear}
-.grown span{position:relative}
-</style>
-<div id="bg"></div><div id="bg2"></div>
-<div class="app" id="app">
-  <div class="top">
-    <button class="say" id="sayBtn" aria-label="Hear it again">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-    </button>
-    <div class="stars" aria-label="Stars won"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.200-6.500L2.500 9.400l6.600-.900z"/></svg><span id="starCount">0</span><span class="acc" id="acc" aria-label="Right first time" hidden></span></div>
-    <button class="grown" id="grownBtn" aria-label="Grown-ups: press and hold to open settings and the word list"><i></i><span>Grown-ups: hold</span></button>
-    <button class="exit" id="exitBtn" aria-label="Exit the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
+.jar{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:clamp(1px,.8vw,5px);background:#fff;border:4px solid var(--blue);border-radius:999px;padding:5px 10px;box-shadow:0 5px 0 var(--blue-d);height:52px}
+.jar svg{flex:none;width:clamp(26px,8vw,38px);height:clamp(26px,8vw,38px);fill:#E3EEF7;stroke:#C9DCEB;stroke-width:1.2;transition:transform .3s}
+.jar svg.on{fill:var(--yellow);stroke:var(--yellow-d);animation:pop .45s ease}
+.jar.party svg{animation:wiggle .5s ease-in-out 3}
+@keyframes pop{40%{transform:scale(1.5) rotate(-12deg)}}
+@keyframes wiggle{25%{transform:rotate(-14deg) scale(1.2)}75%{transform:rotate(14deg) scale(1.2)}}
+.fly{position:fixed;z-index:30;width:56px;height:56px;fill:var(--yellow);stroke:var(--yellow-d);stroke-width:1.2;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.small{width:46px;height:46px;border-width:3px}
+.lock{background:#fff;color:var(--blue);box-shadow:0 4px 0 var(--line)}
+.exit{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d)}
+.small svg.ic{width:22px;height:22px}
+/* press-and-hold ring */
+.hold{touch-action:none;-webkit-touch-callout:none}
+.hold .ring{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.hold .ring circle{fill:none;stroke:var(--yellow);stroke-width:5;stroke-linecap:round;stroke-dasharray:101;stroke-dashoffset:101;opacity:0}
+.hold.holding .ring circle{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.2s linear}
 
-<style>
+/* ---- cards ---- */
 .stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
-.board{--cols:2;--rows:2;width:min(100cqw,calc(100cqh * var(--cols) / var(--rows)));aspect-ratio:var(--cols)/var(--rows);display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:clamp(8px,2.4cqw,16px)}
+.board{--cols:2;--rows:2;width:min(100cqw,calc(100cqh * var(--cols) / var(--rows)));aspect-ratio:var(--cols)/var(--rows);display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:clamp(10px,3cqw,20px);padding:4px 4px 10px}
 .board.six{--rows:3}
 @media (orientation:landscape){.board.six{--cols:3;--rows:2}}
-.tile{border:0;padding:0;border-radius:clamp(14px,4cqw,26px);overflow:hidden;background:var(--card);box-shadow:0 4px 0 var(--line);position:relative;min-width:0;min-height:0;transition:transform .15s ease,opacity .25s ease,box-shadow .2s ease}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.tile:active{transform:scale(.97)}
-.tile.no{animation:wobble .45s ease;opacity:.45}
-.tile.yes{box-shadow:0 0 0 6px var(--good),0 10px 24px rgba(0,0,0,.2);transform:scale(1.03);z-index:2}
-.tile.yes::after{content:"";position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:var(--good) center/60% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
-.tile.fade{opacity:.25}
-.tile.hint{animation:hint 1s ease-in-out 2}
-@keyframes wobble{20%{transform:translateX(-7px) rotate(-2deg)}50%{transform:translateX(7px) rotate(2deg)}80%{transform:translateX(-4px)}}
-@keyframes hint{50%{transform:scale(1.05);box-shadow:0 0 0 6px var(--star)}}
-.cap{min-height:74px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:0;background:color-mix(in srgb,var(--bg) 84%,transparent);border-radius:22px;padding:6px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.cap b{font-family:var(--display);font-weight:800;font-size:clamp(26px,7vw,38px);line-height:1.1;text-wrap:balance}
-.cap span{color:var(--muted);font-size:clamp(15px,4vw,18px);font-weight:700;text-wrap:balance}
+.tile{border:5px solid var(--blue);padding:5px;border-radius:clamp(16px,4.4cqw,28px);background:#fff;box-shadow:0 6px 0 var(--blue-d);position:relative;min-width:0;min-height:0;transition:transform .15s ease,opacity .25s ease,box-shadow .2s ease,border-color .2s}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:clamp(10px,3cqw,20px);pointer-events:none;-webkit-user-drag:none;user-select:none}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--blue-d)}
+.tile.no{animation:wobble .45s ease;opacity:.5;border-color:#9DB3C6;box-shadow:0 6px 0 #7890A5}
+.tile.yes{border-color:var(--green);box-shadow:0 6px 0 var(--green-d),0 0 0 8px rgba(54,179,75,.35);transform:scale(1.05);z-index:2}
+.tile.yes::after{content:"";position:absolute;right:-12px;top:-12px;width:52px;height:52px;border-radius:50%;border:4px solid #fff;background:var(--green) center/58% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");animation:pop .4s ease}
+.tile.fade{opacity:.3;transform:scale(.94)}
+.tile.hint{animation:hint 1s ease-in-out 3}
+@keyframes wobble{20%{transform:translateX(-8px) rotate(-3deg)}50%{transform:translateX(8px) rotate(3deg)}80%{transform:translateX(-4px)}}
+@keyframes hint{50%{transform:scale(1.07);border-color:var(--yellow);box-shadow:0 6px 0 var(--yellow-d),0 0 0 10px rgba(255,198,41,.5)}}
+.spark{position:fixed;z-index:29;width:12px;height:12px;border-radius:50%;pointer-events:none}
+
+/* ---- the word banner ---- */
+.cap{min-height:78px;text-align:center;display:flex;flex-direction:column;justify-content:center;background:var(--pink);color:#fff;border:4px solid #fff;border-radius:24px;padding:6px 16px;box-shadow:0 6px 0 var(--pink-d)}
+.cap b{font-family:var(--display);font-weight:800;font-size:clamp(28px,7.6vw,42px);line-height:1.05;text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.cap span{font-size:clamp(15px,4vw,19px);font-weight:700;opacity:.95;text-wrap:balance}
+.cap span:empty{display:none}
 </style>
-  <div class="stage"><div class="board" id="board" aria-live="off"></div></div>
-  <div class="cap" aria-live="polite"><b id="capBig">Show me the apple</b><span id="capSmall">Tap the big button to start</span></div>
+<div id="scene" aria-hidden="true"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <svg class="hills" viewBox="0 0 1000 300" preserveAspectRatio="none"><path fill="#9EE06A" d="M0 110C170 30 330 150 520 90S850 40 1000 100V300H0Z"/><path fill="#6CCB45" d="M0 180C200 120 380 230 580 170S880 140 1000 180V300H0Z"/><path fill="#4DB636" d="M0 245C250 205 500 275 760 235S940 225 1000 240V300H0Z"/></svg></div>
+<div id="bg"></div><div id="bg2"></div>
+<svg width="0" height="0" style="position:absolute"><defs><path id="star" d="M12 2.2l2.95 6.1 6.7.95-4.85 4.7 1.15 6.65L12 17.45 6.05 20.6l1.15-6.65L2.35 9.25l6.7-.95z"/></defs></svg>
+<div class="app" id="app">
+  <div class="top">
+    <button class="rb say" id="sayBtn" aria-label="Hear it again">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    </button>
+    <div class="jar" id="jar" role="img" aria-label="Stars"></div>
+    <button class="rb small lock hold" id="grownBtn" aria-label="Grown-ups: press and hold for settings">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg></button>
+    <button class="rb small exit hold" id="exitBtn" aria-label="Exit: press and hold">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg></button>
+  </div>
+  <div class="stage" id="stage"><div class="board" id="board" aria-live="off"></div></div>
+  <div class="cap" aria-live="polite"><b id="capBig">Show me the apple</b><span id="capSmall"></span></div>
 </div>
 
 <style>
-.cover{position:fixed;inset:0;background:transparent;display:grid;place-items:center;padding:24px 16px;z-index:10}
-.cover .in{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;max-width:420px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:32px;padding:28px 22px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
-.cover h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,52px);line-height:1.02;margin:0;text-wrap:balance}
-.cover p{margin:0;color:var(--muted);font-weight:700}
-.go{width:132px;height:132px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2)}
-.go:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.go svg{width:60px;height:60px;margin-left:8px}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:4px;background:var(--card);gap:4px}
-.seg button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:700;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* ---- cover, all-done and goodbye screens ---- */
+.cover,.done,.bye{position:fixed;inset:0;display:grid;place-items:center;padding:20px 16px;z-index:10}
+.done{z-index:12;background:rgba(79,192,242,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.bye{z-index:40}
+.card{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;width:min(440px,100%);background:#fff;border:5px solid var(--blue);border-radius:34px;padding:0 20px 24px;box-shadow:0 8px 0 var(--blue-d)}
+.banner{margin-top:-28px;background:var(--pink);color:#fff;border:4px solid #fff;border-radius:22px;padding:6px 22px 4px;box-shadow:0 6px 0 var(--pink-d);font-family:var(--display);font-weight:800;font-size:clamp(30px,9vw,46px);line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.18);text-wrap:balance;margin-bottom:4px}
+.card p{margin:0;color:var(--muted);font-weight:700}
+.go{width:138px;height:138px;background:var(--green);color:#fff;box-shadow:0 8px 0 var(--green-d);border-width:6px}
+.go:active{box-shadow:0 3px 0 var(--green-d)}
+.go svg{width:62px;height:62px;margin-left:8px}
+.seg{display:inline-flex;border:3px solid var(--line);border-radius:999px;padding:4px;background:#F2F9FE;gap:4px;flex-wrap:wrap;justify-content:center}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:800;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue-d)}
 .note{font-size:14px}
+.pill{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 20px 8px 14px;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:10px;position:relative}
+.pill .ring{inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:none}
+.pill .ring rect{fill:none;stroke:var(--yellow);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.pill.holding .ring rect{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.2s linear}
+.big3{display:flex;gap:8px;margin-top:6px}
+.big3 svg{width:64px;height:64px;fill:var(--yellow);stroke:var(--yellow-d);stroke-width:1;animation:pop .6s ease both}
+.big3 svg:nth-child(2){width:84px;height:84px;margin-top:-14px;animation-delay:.15s}.big3 svg:nth-child(3){animation-delay:.3s}
+.bye b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,9vw,48px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.bye span{display:block;font-weight:700;margin-top:10px;color:var(--muted)}
+.bye .card{padding:26px 20px}
 </style>
-<div class="bye" id="bye" hidden><div><b>Thank you for playing!</b><span id="byeScore"></span></div></div>
+<div class="bye" id="bye" hidden><div class="card"><b>Thank you for playing!</b><span id="byeScore"></span></div></div>
+<div class="done" id="done" hidden><div class="card">
+  <div class="banner">All done!</div>
+  <div class="big3"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+  <p id="doneNote">Great job!</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <button class="pill hold" id="againBtn" aria-label="Play again: press and hold"><svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="36" rx="18" pathLength="1"/></svg>Hold to play again</button>
+    <button class="pill hold" id="exitBtn3" aria-label="Exit: press and hold"><svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="36" rx="18" pathLength="1"/></svg>Hold to exit</button>
+  </div></div></div>
 <div class="cover" id="cover">
-  <div class="in">
-    <h1>Show me the apple</h1>
+  <div class="card">
+    <div class="banner">Show me the apple</div>
     <p>Listen, then tap the right picture.</p>
-    <button class="go" id="goBtn" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.500v17a1 1 0 0 0 1.500.900l14-8.500a1 1 0 0 0 0-1.700l-14-8.500A1 1 0 0 0 6 3.500z"/></svg></button>
+    <button class="rb go" id="goBtn" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.7l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></button>
     <div class="seg" role="group" aria-label="Level">
-      <button data-level="easy" aria-pressed="true">Easy: same group</button>
-      <button data-level="hard" aria-pressed="false">Hard: mixed</button>
+      <button data-level="easy" aria-pressed="true">Easy</button>
+      <button data-level="hard" aria-pressed="false">Hard</button>
     </div>
     <p class="note" id="loadNote">Getting the pictures ready</p>
-    <button class="exit2" id="exitBtn2">Exit</button>
+    <p class="note">Grown-ups: press and hold the lock for settings.</p>
+    <button class="pill hold" id="exitBtn2" aria-label="Exit: press and hold"><svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="36" rx="18" pathLength="1"/></svg>Hold to exit</button>
   </div>
 </div>
 
 <style>
-.panel{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;overflow:hidden}
-.panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1.5px solid var(--line)}
-.panel h2{font-family:var(--display);font-weight:800;font-size:22px;margin:0;white-space:nowrap}
-.panel .x{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700}
-.panel .body{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;margin:0 auto}
-.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.row label{font-weight:700;min-width:84px}
-.panel h3{font-family:var(--display);font-size:20px;margin:0}
+/* ---- grown-ups panel ---- */
+.panel{position:fixed;inset:0;background:#EAF7FE;z-index:20;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:text;user-select:text}
+.panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--blue);color:#fff}
+.panel h2{font-family:var(--display);font-weight:800;font-size:24px;margin:0;white-space:nowrap}
+.panel .x{border:3px solid #fff;background:var(--green);color:#fff;border-radius:999px;padding:7px 16px;font-weight:800;box-shadow:0 3px 0 var(--green-d)}
+.panel .body{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px;max-width:780px;width:100%;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.row label{font-weight:800;min-width:96px}
+.panel h3{font-family:var(--display);font-size:22px;margin:0}
 .facts{color:var(--muted);font-size:15px;margin:0}
-#q{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+.stat{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800}
+#q{flex:1;min-width:0;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font:inherit}
 #wl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-#wl>li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
-#wl img,#wl .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg)}
-#wl .ph{display:grid;place-items:center;font-size:11px;color:var(--muted);font-weight:700;text-align:center;line-height:1.1;border:1.5px dashed var(--line)}
+#wl>li{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start}
+#wl img,#wl .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#EAF7FE}
+#wl .ph{display:grid;place-items:center;font-size:11px;color:var(--muted);font-weight:700;text-align:center;line-height:1.1;border:2px dashed var(--line)}
 #wl strong{font-family:var(--display);font-size:20px;line-height:1.1}
 #wl .cats{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 6px}
-#wl .cats span{font-size:12.5px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:1px 8px}
+#wl .cats span{font-size:12.5px;font-weight:700;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:0 8px}
 #wl ol{margin:0;padding-left:18px;font-size:15px}
-.more{align-self:center;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:700}
+.more{align-self:center;border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:800}
 </style>
 <div class="panel" id="panel" hidden>
   <header><h2>For grown-ups</h2><button class="x" id="closePanel">Back to game</button></header>
   <div class="body">
+    <p class="stat" id="sessStats">No rounds played yet.</p>
     <div class="row"><label id="lvLab">Level</label>
       <div class="seg" role="group" aria-labelledby="lvLab"><button data-level="easy" aria-pressed="true">Easy: same group</button><button data-level="hard" aria-pressed="false">Hard: mixed</button></div></div>
     <div class="row"><label id="tiLab">Pictures</label>
       <div class="seg" role="group" aria-labelledby="tiLab"><button data-tiles="4" aria-pressed="true">4</button><button data-tiles="6" aria-pressed="false">6</button></div></div>
-    <p class="facts">Easy shows pictures that share one category with the answer, such as four fruits. Hard mixes any objects. Look-alikes such as cup and mug never appear together.</p>
+    <div class="row"><label id="liLab">Rounds per go</label>
+      <div class="seg" role="group" aria-labelledby="liLab"><button data-limit="10">10</button><button data-limit="20">20</button><button data-limit="0">No limit</button></div></div>
+    <div class="row"><label id="faLab">Facts</label>
+      <div class="seg" role="group" aria-labelledby="faLab"><button data-facts="1">Every time</button><button data-facts="3">Every third</button><button data-facts="0">Off</button></div></div>
+    <div class="row"><label id="scLab">Background</label>
+      <div class="seg" role="group" aria-labelledby="scLab"><button data-scene="cartoon">Cartoon sky</button><button data-scene="photos">Your photos</button></div></div>
+    <p class="facts">Easy shows pictures that share one category with the answer, such as four fruits. Hard mixes any objects. Look-alikes such as cup and mug never appear together. After the set number of rounds the game shows an "All done!" screen. The lock and exit buttons need a press and hold, so little fingers stay in the game.</p>
     <h3>Word bank</h3>
     <p class="facts" id="bankFacts"></p>
     <div class="row"><input id="q" type="search" placeholder="Search a word or a category, such as fruits" aria-label="Search the word bank" autocomplete="off"></div>
@@ -147,7 +208,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <p class="facts">Photos: ImageNet sample images, the Fruits-360 set by Mihai Oltean, Wikipedia and Wikimedia Commons (see CREDITS.md in the project), and photos added by the owner. Fine for play at home; check the image rights before putting this in a store.</p>
   </div>
 </div>
-
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -179,17 +239,48 @@ const groupOf={};LOOKALIKE.forEach((g,i)=>g.forEach(w=>(groupOf[w]??=[]).push(i)
 const clash=(a,b)=>a===b||(groupOf[a]&&groupOf[b]&&groupOf[a].some(i=>groupOf[b].includes(i)));
 
 let WORDS=[],PLAY=[],byCat={};
-const state={level:"easy",tiles:4,stars:0};
-let round=null,busy=true,recent=[],wrongs=0,started=false,played=0,rounds=0,firsts=0;
-/* session score: how often the first tap was the right one */
-function showScore(){if(!rounds)return;const p=Math.round(100*firsts/rounds);$("acc").hidden=false;$("acc").textContent=p+"%";$("byeScore").textContent="Right first time: "+p+"% ("+firsts+" of "+rounds+")"}
+const state={level:"easy",tiles:4,stars:0,limit:20,facts:3,scene:"cartoon"};
+/* Photos kept in the word bank but left out of the game because they are hard to recognise. */
+const RETIRED=new Set(["airport","statue","sea","harmonium","king","hair","head"]);
+let round=null,busy=true,recent=[],wrongs=0,started=false,played=0,rounds=0,firsts=0,goRounds=0,celebrating=false,skipNow=null,skipAt=0;
+/* session score for grown-ups: how often the first tap was the right one */
+function showScore(){if(!rounds)return;const p=Math.round(100*firsts/rounds);
+  $("sessStats").textContent="This session: "+state.stars+" stars in total, right first time "+p+"% ("+firsts+" of "+rounds+" rounds).";
+  $("byeScore").textContent="Right first time: "+p+"% ("+firsts+" of "+rounds+")"}
+/* star track: ten slots that fill up, then celebrate and start again */
+const STAR='<svg viewBox="0 0 24 24"><use href="#star"/></svg>';
+/* five slots: few enough for a toddler to see them fill */
+const JAR=5;$("jar").innerHTML=STAR.repeat(JAR);
+function paintJar(full){const n=state.stars%JAR;[...$("jar").children].forEach((e,i)=>e.classList.toggle("on",full||i<n))}
+function flyStar(fromEl){
+  const slots=[...$("jar").children],to=slots[(state.stars-1)%JAR];if(!to||!fromEl.animate){paintJar();return}
+  const a=fromEl.getBoundingClientRect(),b=to.getBoundingClientRect();
+  const f=document.createElementNS("http://www.w3.org/2000/svg","svg");f.setAttribute("viewBox","0 0 24 24");f.setAttribute("class","fly");f.innerHTML='<use href="#star"/>';
+  f.style.left=(a.left+a.width/2-28)+"px";f.style.top=(a.top+a.height/2-28)+"px";document.body.appendChild(f);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  f.animate([{transform:"scale(.4) rotate(0)"},{transform:"translate("+dx*.35+"px,"+(dy*.35-60)+"px) scale(1.5) rotate(160deg)",offset:.45},{transform:"translate("+dx+"px,"+dy+"px) scale(.45) rotate(360deg)"}],{duration:900,easing:"cubic-bezier(.3,.1,.3,1)"}).onfinish=()=>{f.remove();const five=state.stars%JAR===0;paintJar(five);if(five)party()};
+}
+function party(){const j=$("jar");j.classList.remove("party");void j.offsetWidth;j.classList.add("party");sparks(j,24)}
+function sparks(el,n){const r=el.getBoundingClientRect(),cols=["#FFC629","#E5197E","#36B34B","#1E7FD8","#FF8A1F"];
+  for(let i=0;i<n;i++){const d=document.createElement("div");d.className="spark";d.style.background=cols[i%5];d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top+r.height/2)+"px";document.body.appendChild(d);
+    const ang=Math.random()*Math.PI*2,dist=60+Math.random()*90;
+    (d.animate?d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:"translate("+Math.cos(ang)*dist+"px,"+(Math.sin(ang)*dist+40)+"px) scale(.3)",opacity:0}],{duration:800+Math.random()*400,easing:"cubic-bezier(.2,.7,.4,1)"}).finished:sleep(0)).then(()=>d.remove(),()=>d.remove())}}
+/* soft sounds made on the phone: a chime for right, a gentle boop for wrong */
+let AC=null;
+function tone(seq){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.01;
+  seq.forEach(([f,at,len,f2])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(f,t0+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+at+len);
+    g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(.22,t0+at+.02);g.gain.exponentialRampToValueAtTime(.001,t0+at+len);o.connect(g).connect(AC.destination);o.start(t0+at);o.stop(t0+at+len+.05)})}catch(e){}}
+const chime=()=>tone([[784,0,.25],[1047,.12,.4]]);
+const boop=()=>tone([[330,0,.28,220]]);
 /* ---------- background: one of seven photos, picked at random, changed after every 20 words ---------- */
 const BGS=[1,2,3,4,5,6,7];let bgNow=0,bgTop=false;
-function nextBg(){let n;do{n=BGS[Math.floor(Math.random()*BGS.length)]}while(n===bgNow);bgNow=n;
+function nextBg(){if(state.scene!=="photos")return;let n;do{n=BGS[Math.floor(Math.random()*BGS.length)]}while(n===bgNow);bgNow=n;
   const im=new Image();im.onload=()=>{const show=document.getElementById(bgTop?"bg":"bg2"),hide=document.getElementById(bgTop?"bg2":"bg");
     show.style.backgroundImage="url(bg/"+n+".jpg)";show.style.opacity=1;hide.style.opacity=0;bgTop=!bgTop};im.src="bg/"+n+".jpg"}
-nextBg();
-try{const s=JSON.parse(localStorage.getItem("showme-settings")||"{}");if(s.level==="hard")state.level="hard";if(s.tiles===6)state.tiles=6}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("showme-settings")||"{}");if(s.level==="hard")state.level="hard";if(s.tiles===6)state.tiles=6;
+  if([0,10,20].includes(s.limit))state.limit=s.limit;if([0,1,3].includes(s.facts))state.facts=s.facts;if(s.scene==="photos")state.scene="photos"}catch(e){}
+function paintScene(){document.body.classList.toggle("photos",state.scene==="photos");if(state.scene==="photos"&&!bgNow)nextBg()}
+paintScene();
 
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -249,7 +340,7 @@ const prompt=()=>[["p/"+key(round.target),"Show me the "+round.target.w+"."]];
 /* ---------- game ---------- */
 function preload(list){return Promise.all(list.map(w=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src="img/"+w.i;setTimeout(r,6000)})))}
 async function newRound(){
-  busy=true;wrongs=0;
+  busy=true;wrongs=0;celebrating=false;paintJar();
   round=chooseRound(PLAY,byCat,state.level,state.tiles,recent);
   recent.push(round.target.w);if(recent.length>40)recent.shift();
   await preload(round.tiles);
@@ -257,55 +348,72 @@ async function newRound(){
   round.tiles.forEach(w=>{const t=document.createElement("button");t.className="tile";t.setAttribute("aria-label",w.w);
     const im=document.createElement("img");im.src="img/"+w.i;im.alt="";im.draggable=false;t.appendChild(im);
     t.addEventListener("click",()=>tap(w,t));b.appendChild(t)});
-  $("capBig").textContent="Show me the "+round.target.w;$("capSmall").textContent=round.cat?"All of these are "+round.cat:"";
+  $("capBig").textContent="Show me the "+round.target.w;$("capSmall").textContent="";
   busy=false;say(prompt());
 }
 async function tap(w,el){
   if(busy||el.classList.contains("no"))return;
   if(w===round.target){
-    busy=true;el.classList.add("yes");[...$("board").children].forEach(t=>{if(t!==el)t.classList.add("fade")});
-    state.stars++;$("starCount").textContent=state.stars;rounds++;if(wrongs===0)firsts++;showScore();
-    const fi=Math.floor(Math.random()*w.s.length),fact=w.s[fi];$("capBig").textContent=w.w[0].toUpperCase()+w.w.slice(1)+"!";$("capSmall").textContent=fact;
+    busy=true;celebrating=true;el.classList.add("yes");[...$("board").children].forEach(t=>{if(t!==el)t.classList.add("fade")});
+    chime();sparks(el,14);
+    state.stars++;rounds++;goRounds++;if(wrongs===0)firsts++;showScore();flyStar(el);
+    $("capBig").textContent=w.w[0].toUpperCase()+w.w.slice(1)+"!";
     const ci=Math.floor(Math.random()*PRAISE.length);
-    const cheer=state.stars%10===0?["c/ten","Ten stars! You're a superstar!"]:["c/"+ci,PRAISE[ci]];
+    const parts=[state.stars%JAR===0?["c/five","Five stars! You're a superstar!"]:["c/"+ci,PRAISE[ci]]];
+    /* a fact only some of the time, so rounds stay quick */
+    if(state.facts&&goRounds%state.facts===0){const fi=Math.floor(Math.random()*w.s.length);parts.push(["f/"+key(w)+"-"+(fi+1),w.s[fi]]);$("capSmall").textContent=w.s[fi]}
+    else $("capSmall").textContent="";
     played++;if(played%20===0)nextBg();
-    const t0=Date.now();await say([cheer,["f/"+key(w)+"-"+(fi+1),fact]],true);
-    if(Date.now()-t0<1800)await sleep(1800-(Date.now()-t0));
-    await sleep(500);if(started&&$("panel").hidden)newRound();
+    /* a tap anywhere after a moment skips ahead, so the game never seems stuck */
+    skipAt=Date.now()+1200;const skip=new Promise(r=>skipNow=r);
+    await Promise.race([(async()=>{const t0=Date.now();await say(parts,true);const left=1600-(Date.now()-t0);await sleep(Math.max(left,0)+500)})(),skip]);
+    skipNow=null;celebrating=false;speakToken++;hush();$("sayBtn").classList.remove("on");
+    if(!started||!$("panel").hidden)return;
+    if(state.limit&&goRounds>=state.limit)showDone();else newRound();
   }else{
-    wrongs++;el.classList.add("no");
+    wrongs++;el.classList.add("no");boop();
     if(wrongs>=2){const right=[...$("board").children].find(t=>t.getAttribute("aria-label")===round.target.w);if(right){right.classList.remove("hint");void right.offsetWidth;right.classList.add("hint")}}
-    $("capSmall").textContent="That's incorrect. "+w.a+" Please try again.";
-    say([["c/wrong","That's incorrect."],["w/"+key(w),w.a],["c/again","Please try again."]]);
+    /* name what was tapped, then ask again: no scolding, and the child hears the word to find */
+    $("capSmall").textContent=w.a;
+    await sleep(300);
+    say([["w/"+key(w),w.a],...prompt()]);
   }
 }
+$("stage").addEventListener("pointerdown",()=>{if(celebrating&&skipNow&&Date.now()>=skipAt)skipNow()});
+function showDone(){started=false;busy=true;$("done").hidden=false;$("doneNote").textContent="Great job! "+goRounds+" pictures found.";sparks($("done").querySelector(".big3"),30);
+  say([["c/done","All done! Great job!"]],true)}
 $("sayBtn").addEventListener("click",()=>{if(round&&!busy)say(prompt())});
 
 /* ---------- settings ---------- */
 function paintSettings(){
   document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===state.level)));
   document.querySelectorAll("[data-tiles]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.tiles===state.tiles)));
-  try{localStorage.setItem("showme-settings",JSON.stringify({level:state.level,tiles:state.tiles}))}catch(e){}
+  document.querySelectorAll("[data-limit]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.limit===state.limit)));
+  document.querySelectorAll("[data-facts]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.facts===state.facts)));
+  document.querySelectorAll("[data-scene]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scene===state.scene)));
+  paintScene();
+  try{localStorage.setItem("showme-settings",JSON.stringify({level:state.level,tiles:state.tiles,limit:state.limit,facts:state.facts,scene:state.scene}))}catch(e){}
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-level],[data-tiles]");if(!b)return;
-  if(b.dataset.level)state.level=b.dataset.level;else state.tiles=+b.dataset.tiles;paintSettings()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-level],[data-tiles],[data-limit],[data-facts],[data-scene]");if(!b)return;const d=b.dataset;
+  if(d.level)state.level=d.level;else if(d.tiles)state.tiles=+d.tiles;else if(d.limit!=null)state.limit=+d.limit;else if(d.facts!=null)state.facts=+d.facts;else state.scene=d.scene;paintSettings()});
 async function leave(){
-  if(!$("bye").hidden)return;busy=true;started=false;$("bye").hidden=false;
+  if(!$("bye").hidden)return;busy=true;started=false;celebrating=false;$("done").hidden=true;$("bye").hidden=false;
   await Promise.race([say([["c/thanks","Thank you for playing."]]),sleep(6000)]);await sleep(400);
   const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
   if(NATIVE_APP&&A&&A.exitApp){try{A.exitApp();return}catch(e){}}
   $("bye").hidden=true;$("cover").hidden=false;busy=false;
 }
-$("exitBtn").addEventListener("click",leave);$("exitBtn2").addEventListener("click",leave);
-$("goBtn").addEventListener("click",()=>{if(!PLAY.length)return;started=true;$("cover").hidden=true;newRound()});
+$("goBtn").addEventListener("click",()=>{if(!PLAY.length)return;started=true;goRounds=0;$("cover").hidden=true;newRound()});
 
 /* press and hold, so little fingers stay in the game */
-let holdT=null;const g=$("grownBtn");
-const endHold=()=>{clearTimeout(holdT);holdT=null;g.classList.remove("holding")};
-g.addEventListener("pointerdown",e=>{e.preventDefault();g.classList.add("holding");holdT=setTimeout(()=>{endHold();openPanel()},900)});
-["pointerup","pointerleave","pointercancel"].forEach(n=>g.addEventListener(n,endHold));
-g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPanel()}});
-g.addEventListener("contextmenu",e=>e.preventDefault());
+function holdable(el,fn,ms=1200){let t=null;const end=()=>{clearTimeout(t);t=null;el.classList.remove("holding")};
+  el.addEventListener("pointerdown",e=>{e.preventDefault();el.classList.add("holding");t=setTimeout(()=>{end();fn()},ms)});
+  ["pointerup","pointerleave","pointercancel"].forEach(n=>el.addEventListener(n,end));
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}});
+  el.addEventListener("contextmenu",e=>e.preventDefault())}
+holdable($("grownBtn"),()=>openPanel());
+["exitBtn","exitBtn2","exitBtn3"].forEach(id=>holdable($(id),leave));
+holdable($("againBtn"),()=>{$("done").hidden=true;speakToken++;hush();started=true;goRounds=0;newRound()});
 
 /* ---------- grown-ups panel and word bank ---------- */
 let shown=0,filtered=[];
@@ -320,8 +428,8 @@ function renderList(reset){
   const next=filtered.slice(shown,shown+40);next.forEach(w=>$("wl").appendChild(rowFor(w)));shown+=next.length;
   $("moreBtn").hidden=shown>=filtered.length;$("moreBtn").textContent="Show more words ("+(filtered.length-shown)+" left)";
 }
-function openPanel(){speakToken++;hush();$("sayBtn").classList.remove("on");$("panel").hidden=false;if(!$("wl").children.length)renderList(true)}
-$("closePanel").addEventListener("click",()=>{$("panel").hidden=true;if(started)newRound()});
+function openPanel(){speakToken++;hush();celebrating=false;showScore();$("sayBtn").classList.remove("on");$("panel").hidden=false;if(!$("wl").children.length)renderList(true)}
+$("closePanel").addEventListener("click",()=>{$("panel").hidden=true;if(started){if(state.limit&&goRounds>=state.limit)showDone();else newRound()}});
 $("q").addEventListener("input",()=>renderList(true));
 $("moreBtn").addEventListener("click",()=>renderList(false));
 addEventListener("claude:export",e=>{try{e.detail.setRows("#wl",WORDS.map(w=>({Word:w.w,Categories:w.c.join(", "),"Sentence 1":w.s[0],"Sentence 2":w.s[1],"Sentence 3":w.s[2],"Photo in game":w.i?"yes":"no"})))}catch(_){}});
@@ -330,13 +438,14 @@ addEventListener("claude:export",e=>{try{e.detail.setRows("#wl",WORDS.map(w=>({W
 function start(saved){
   if(saved&&saved.level)state.level=saved.level==="hard"?"hard":"easy";
   if(saved&&saved.tiles)state.tiles=saved.tiles===6?6:4;
-  if(saved&&saved.stars){state.stars=saved.stars|0;$("starCount").textContent=state.stars}
+  if(saved&&saved.stars){state.stars=saved.stars|0}
+  paintJar();
   paintSettings();
   fetch("words.json").then(r=>r.json()).then(list=>{
-    WORDS=list;PLAY=list.filter(w=>w.i);byCat={};
+    WORDS=list;PLAY=list.filter(w=>w.i&&!RETIRED.has(w.w));byCat={};
     PLAY.forEach(w=>w.c.forEach(c=>(byCat[c]??=[]).push(w)));
     const nc=new Set(list.flatMap(w=>w.c)).size;
-    $("bankFacts").textContent=list.length+" nouns in "+nc+" categories, each with three sentences. "+PLAY.length+" have a real photo and appear in the game; the other "+(list.length-PLAY.length)+" are listed here without a photo.";
+    $("bankFacts").textContent=list.length+" nouns in "+nc+" categories, each with three sentences. "+PLAY.length+" appear in the game. "+RETIRED.size+" have photos that are hard to recognise and are left out of play for now: "+[...RETIRED].join(", ")+".";
     $("loadNote").textContent=PLAY.length+" pictures ready. Turn the sound on.";
   }).catch(()=>{$("loadNote").textContent="The word list did not load. Close this page and open it again."});
 }

@@ -1,7 +1,7 @@
 # Credits
 
 ## Voice
-Recorded with the Microsoft Edge neural voice "Christopher" (en-US-ChristopherNeural), slowed to about 130 words a minute.
+Recorded with the Microsoft Edge neural voice "Jenny" (en-US-JennyNeural): questions slowed 20%, cheers 10% and facts 28%.
 
 ## Photos
 - First 500 words: ImageNet sample images, the Fruits-360 set by Mihai Oltean, Wikimedia Commons, and photos added by the owner.
