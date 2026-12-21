@@ -58,7 +58,8 @@ async def edge():
         async with sem:
             if (OUT / (l['id'] + '.ogg')).exists() or left() < 30: return
             mp3 = TMP / (l['id'] + '.mp3')
-            if not await one(l['text'], mp3, rate): bad.append(l['id']); return
+            r = os.environ.get('FACT_RATE') if l['id'].startswith('f/') else os.environ.get('CHEER_RATE') if l['id'].startswith('c/') else None
+            if not await one(l['text'], mp3, r or rate): bad.append(l['id']); return
             await asyncio.to_thread(encode, mp3, OUT / (l['id'] + '.ogg')); mp3.unlink()
             n[0] += 1
             if n[0] % 200 == 0: print('clips', n[0], round(left()), flush=True)

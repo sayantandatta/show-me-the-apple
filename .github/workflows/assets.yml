@@ -19,16 +19,18 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: pip install -q edge-tts piper-tts
       - name: Bring back earlier results
-        run: git clone -q --depth 1 -b voice4-out "https://github.com/${{ github.repository }}" voice && rm -rf voice/.git || mkdir -p voice
+        run: git clone -q --depth 1 -b voice5-out "https://github.com/${{ github.repository }}" voice && rm -rf voice/.git || mkdir -p voice
       - run: python -u tools/make_voice.py
         env:
-          VOICE: en-US-ChristopherNeural
+          VOICE: en-US-JennyNeural
           PITCH: '+0Hz'
-          WPM: '129'
-          RATE: '-39%'
-      - name: Push the clips to the voice4-out branch
+          WPM: '125'
+          RATE: '-20%'
+          CHEER_RATE: '-10%'
+          FACT_RATE: '-28%'
+      - name: Push the clips to the voice5-out branch
         run: |
-          cd voice && git init -q -b voice4-out
+          cd voice && git init -q -b voice5-out
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Voice clips"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" voice4-out
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" voice5-out
