@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-23T17:25:50.513Z",
+ "updated": "2026-12-23T17:40:27.786Z",
  "decisions": {
   "abacus": "keep",
   "accordion": "keep",
@@ -204,7 +204,108 @@
   "coyote": "keep",
   "crab": "keep",
   "cracker": "delete",
-  "cradle": "keep"
+  "cradle": "keep",
+  "cranberry": "keep",
+  "crane": "keep",
+  "crayon": "keep",
+  "cricket": "delete",
+  "crocodile": "keep",
+  "croissant": "keep",
+  "crow": "keep",
+  "crown": "keep",
+  "crystal": "delete",
+  "cuckoo": "delete",
+  "cucumber": "keep",
+  "cup": "keep",
+  "cupboard": "keep",
+  "curry": "delete",
+  "curtain": "keep",
+  "cupcake": "keep",
+  "cushion": "keep",
+  "custard-apple": "keep",
+  "cymbals": "delete",
+  "daisy": "keep",
+  "dal": "delete",
+  "dalmatian": "keep",
+  "dandelion": "keep",
+  "dates": "delete",
+  "deer": "keep",
+  "desert": "keep",
+  "desk": "keep",
+  "diamond": "keep",
+  "diaper": "keep",
+  "dice": "keep",
+  "digger": "delete",
+  "dinosaur": "keep",
+  "dishwasher": "delete",
+  "doctor": "keep",
+  "dog": "keep",
+  "doll": "keep",
+  "dollhouse": "delete",
+  "dolphin": "keep",
+  "donkey": "keep",
+  "door": "keep",
+  "doormat": "delete",
+  "dosa": "delete",
+  "double-decker-bus": "delete",
+  "doughnut": "keep",
+  "dove": "keep",
+  "dragon-fruit": "keep",
+  "dragonfly": "keep",
+  "drawers": "delete",
+  "dress": "delete",
+  "drill": "delete",
+  "drone": "delete",
+  "drum": "keep",
+  "drumstick": "keep",
+  "duck": "keep",
+  "duckling": "delete",
+  "dumbbell": "delete",
+  "dump-truck": "delete",
+  "dumpling": "delete",
+  "dustpan": "keep",
+  "eagle": "keep",
+  "ear": "keep",
+  "earring": "keep",
+  "earth": "delete",
+  "eel": "delete",
+  "egg": "keep",
+  "eggplant": "keep",
+  "elbow": "delete",
+  "elephant": "keep",
+  "emu": "keep",
+  "envelope": "keep",
+  "eraser": "delete",
+  "eye": "keep",
+  "eyebrow": "delete",
+  "face": "keep",
+  "falcon": "keep",
+  "fan": "keep",
+  "farmer": "keep",
+  "fast-train": "delete",
+  "father": "delete",
+  "feather": "keep",
+  "fence": "keep",
+  "fern": "keep",
+  "ferret": "keep",
+  "ferry": "delete",
+  "field": "keep",
+  "fig": "keep",
+  "finger": "keep",
+  "fire": "keep",
+  "fire-station": "delete",
+  "fire-truck": "keep",
+  "firefighter": "delete",
+  "firefly": "delete",
+  "fish": "keep",
+  "fishing-rod": "delete",
+  "flag": "keep",
+  "flamingo": "keep",
+  "flask": "delete",
+  "flip-flops": "keep",
+  "flour": "delete",
+  "flower": "keep",
+  "flowerpot": "delete"
  },
  "replace": {
   "abacus": {
@@ -491,6 +592,106 @@
    "file": "next/img/crab.jpg",
    "sha": "a8827d22107400e12678046d876b516727a4c3e6",
    "at": "2026-12-23T17:25:50.513Z"
+  },
+  "cranberry": {
+   "file": "next/img/cranberry.jpg",
+   "sha": "abc72abbe12437c9a1a598cb912dad80387a5f88",
+   "at": "2026-12-23T17:40:12.844Z"
+  },
+  "crocodile": {
+   "file": "next/img/crocodile.jpg",
+   "sha": "871a476a1863c2fca76314a1791bd3a5d864063d",
+   "at": "2026-12-23T17:40:13.897Z"
+  },
+  "cucumber": {
+   "file": "next/img/cucumber.jpg",
+   "sha": "83b1f76509fc3037baedcd7fd83b17c44b4b1e6d",
+   "at": "2026-12-23T17:40:14.988Z"
+  },
+  "cup": {
+   "file": "next/img/cup.jpg",
+   "sha": "9fa23ed41cbdd2ccaa3583a0a34e0feb3db4d7e0",
+   "at": "2026-12-23T17:40:15.809Z"
+  },
+  "cupboard": {
+   "file": "next/img/cupboard.jpg",
+   "sha": "9a40d3a1718eae34d37a6d4004f1eb94178931e5",
+   "at": "2026-12-23T17:40:16.620Z"
+  },
+  "curtain": {
+   "file": "next/img/curtain.jpg",
+   "sha": "242006c4c30a25a0a3e5b0b469f140add7352a1e",
+   "at": "2026-12-23T17:40:17.245Z"
+  },
+  "desk": {
+   "file": "next/img/desk.jpg",
+   "sha": "aa47758a6bfe0f91ad8cfc24fa03d2c81c396f1b",
+   "at": "2026-12-23T17:40:17.811Z"
+  },
+  "diaper": {
+   "file": "next/img/diaper.jpg",
+   "sha": "1b053122f2f39bf1bd62f86971644954b4b1c3bc",
+   "at": "2026-12-23T17:40:19.056Z"
+  },
+  "doctor": {
+   "file": "next/img/doctor.jpg",
+   "sha": "96a0d2e1ac8114ed07bcf974b3a23586631b69d9",
+   "at": "2026-12-23T17:40:19.809Z"
+  },
+  "doll": {
+   "file": "next/img/doll.jpg",
+   "sha": "b7ba97f229df47123820cd6e0a5c2b65313f2bab",
+   "at": "2026-12-23T17:40:20.727Z"
+  },
+  "dolphin": {
+   "file": "next/img/dolphin.jpg",
+   "sha": "30e575cfc052add75bf240600c5c8b048a90ea49",
+   "at": "2026-12-23T17:40:21.437Z"
+  },
+  "donkey": {
+   "file": "next/img/donkey.jpg",
+   "sha": "2de2dd7e840c2d7779cc485a7e3b48c27d2beb30",
+   "at": "2026-12-23T17:40:22.059Z"
+  },
+  "duck": {
+   "file": "next/img/duck.jpg",
+   "sha": "1a04824cb386ea026e2f5b743514ce2e569e96b2",
+   "at": "2026-12-23T17:40:22.677Z"
+  },
+  "dustpan": {
+   "file": "next/img/dustpan.jpg",
+   "sha": "801154b0d2398885f8ce887300fe3611342728c5",
+   "at": "2026-12-23T17:40:23.221Z"
+  },
+  "egg": {
+   "file": "next/img/egg.jpg",
+   "sha": "db1cdce8d1cb04c4c7e922558e0739351bb4b243",
+   "at": "2026-12-23T17:40:24.003Z"
+  },
+  "eggplant": {
+   "file": "next/img/eggplant.jpg",
+   "sha": "99a6c37418056088218ae77f194c415ecccf47c5",
+   "at": "2026-12-23T17:40:24.614Z"
+  },
+  "field": {
+   "file": "next/img/field.jpg",
+   "sha": "c703116a787a5baf1c0582d4e08678af941bec68",
+   "at": "2026-12-23T17:40:25.398Z"
+  },
+  "fig": {
+   "file": "next/img/fig.jpg",
+   "sha": "56998064a4001134ab93883319b4b91d9e953563",
+   "at": "2026-12-23T17:40:26.252Z"
+  },
+  "fish": {
+   "file": "next/img/fish.jpg",
+   "sha": "7586c601df446a5bf2d9f3e694b15221235b9d28",
+   "at": "2026-12-23T17:40:27.286Z"
+  },
+  "flag": {
+   "file": "next/img/flag.jpg",
+   "sha": "e671a535f11ee0e1d5f3cb7de5c74c817aabc57e",
+   "at": "2026-12-23T17:40:27.786Z"
   }
  }
 }
