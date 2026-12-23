@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-23T17:45:18.627Z",
+ "updated": "2026-12-23T17:53:13.420Z",
  "decisions": {
   "abacus": "keep",
   "accordion": "keep",
@@ -360,7 +360,70 @@
   "greenhouse": "delete",
   "grocery-shop": "delete",
   "guava": "keep",
-  "guinea-pig": "delete"
+  "guinea-pig": "delete",
+  "guitar": "keep",
+  "gulab-jamun": "delete",
+  "hair": "keep",
+  "hair-clip": "delete",
+  "hair-dryer": "keep",
+  "hairbrush": "keep",
+  "hammer": "keep",
+  "hamster": "delete",
+  "hand": "keep",
+  "handbag": "keep",
+  "hanger": "keep",
+  "hare": "delete",
+  "harmonica": "delete",
+  "harmonium": "delete",
+  "harp": "keep",
+  "hat": "keep",
+  "hawk": "keep",
+  "hay": "keep",
+  "hazelnut": "delete",
+  "head": "delete",
+  "headphones": "keep",
+  "hedgehog": "delete",
+  "helicopter": "keep",
+  "helmet": "keep",
+  "hen": "keep",
+  "heron": "delete",
+  "hibiscus": "keep",
+  "high-chair": "delete",
+  "hill": "keep",
+  "hippo": "keep",
+  "honey": "keep",
+  "honeycomb": "delete",
+  "hoodie": "delete",
+  "horse": "keep",
+  "horse-cart": "delete",
+  "hose": "delete",
+  "hospital": "keep",
+  "hot-air-balloon": "delete",
+  "hot-chocolate": "delete",
+  "hot-dog": "delete",
+  "hourglass": "delete",
+  "house": "keep",
+  "hula-hoop": "delete",
+  "hummingbird": "delete",
+  "hut": "keep",
+  "hyena": "keep",
+  "ice-cream": "keep",
+  "ice-cube": "delete",
+  "ice-lolly": "delete",
+  "ice-skates": "delete",
+  "iceberg": "delete",
+  "icicle": "delete",
+  "idli": "delete",
+  "igloo": "keep",
+  "iguana": "keep",
+  "iron": "keep",
+  "island": "delete",
+  "jackal": "keep",
+  "jackfruit": "keep",
+  "jacket": "keep",
+  "jaguar": "keep",
+  "jalebi": "delete",
+  "jam": "keep"
  },
  "replace": {
   "abacus": {
@@ -777,6 +840,66 @@
    "file": "next/img/guava.jpg",
    "sha": "f5395d5243178947a7224a0f70edc792f2f9b678",
    "at": "2026-12-23T17:45:18.627Z"
+  },
+  "hair-dryer": {
+   "file": "next/img/hair-dryer.jpg",
+   "sha": "bd8fe054d2d89f55c96a2bb3f91eba41449ddc1c",
+   "at": "2026-12-23T17:53:04.215Z"
+  },
+  "hat": {
+   "file": "next/img/hat.jpg",
+   "sha": "590ed93eb552a2c14c8b4f9116b4cb39e2d8f8fa",
+   "at": "2026-12-23T17:53:04.913Z"
+  },
+  "helicopter": {
+   "file": "next/img/helicopter.jpg",
+   "sha": "431d11bf63906497cfa70a4d0edad344f23222a3",
+   "at": "2026-12-23T17:53:05.565Z"
+  },
+  "hen": {
+   "file": "next/img/hen.jpg",
+   "sha": "ef5fb9c1584238e64f67c40d7504608c8f95ef50",
+   "at": "2026-12-23T17:53:06.146Z"
+  },
+  "hill": {
+   "file": "next/img/hill.jpg",
+   "sha": "4a6acc5d38b235c3308dbc19de4afd87a85befed",
+   "at": "2026-12-23T17:53:07.193Z"
+  },
+  "hospital": {
+   "file": "next/img/hospital.jpg",
+   "sha": "ec45257677730b2d6518c91a031be8357b69b6e9",
+   "at": "2026-12-23T17:53:08.413Z"
+  },
+  "house": {
+   "file": "next/img/house.jpg",
+   "sha": "610c3acbfdb517753720b7a91281d35d88ecf67d",
+   "at": "2026-12-23T17:53:09.298Z"
+  },
+  "hut": {
+   "file": "next/img/hut.jpg",
+   "sha": "cc83ef2186956c6fe8d40e979a781e4ff7473361",
+   "at": "2026-12-23T17:53:10.143Z"
+  },
+  "hyena": {
+   "file": "next/img/hyena.jpg",
+   "sha": "f1d0186dc20483f12c55b6cc3b406a075ca208ca",
+   "at": "2026-12-23T17:53:10.753Z"
+  },
+  "ice-cream": {
+   "file": "next/img/ice-cream.jpg",
+   "sha": "302a8cb03f215bb1cc76437d134263ed70f36b4d",
+   "at": "2026-12-23T17:53:11.334Z"
+  },
+  "iron": {
+   "file": "next/img/iron.jpg",
+   "sha": "0de8baadca3f41078cef1a68b4df7156ebe2c269",
+   "at": "2026-12-23T17:53:12.198Z"
+  },
+  "jacket": {
+   "file": "next/img/jacket.jpg",
+   "sha": "a251604e45d8488505caa452db4cf8089d62601d",
+   "at": "2026-12-23T17:53:13.420Z"
   }
  }
 }
