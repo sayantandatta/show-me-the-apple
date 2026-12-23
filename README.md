@@ -39,6 +39,15 @@ Press and hold the **lock** button to open it. It shows this session's stars and
 
 It also lists the whole word bank with search. Seven words whose photos are hard to recognise (airport, statue, sea, harmonium, king, hair, head) stay in the word bank but are left out of play until better photos are added.
 
+## Reviewing words and photos
+
+Open the admin page: **https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html**
+
+1. Paste a fine-grained GitHub token for this repository (Contents and Actions: read and write). It stays in that browser.
+2. For each word, choose **Keep** or **Delete**, tap the photo to see it large, or **Upload new photo** (cropped to a square, 400 × 400).
+3. **Save to repository** commits the decisions to `next/changes.json` and new photos to `next/img/`. The app does not change yet, and you can come back and carry on later.
+4. **Build next version** runs the *Apply next version* workflow: deleted words lose their photo and voice clips, new photos replace the old ones, the commit is tagged `v<date>` and a new APK is built. The applied list is kept in `next/applied/`.
+
 ## What is inside
 
 | Item | Count |
@@ -65,6 +74,9 @@ Each word has five clips: the question, a naming line and three facts. The namin
 | `www/fonts/` | Baloo 2 and Nunito, bundled so nothing loads from the internet |
 | `android/` | The Android project (Capacitor) |
 | `.github/workflows/build-apk.yml` | Builds the APK on every push to `main` |
+| `admin/index.html` | The word and photo review page (not part of the app) |
+| `next/` | Saved review: `changes.json` and new photos waiting for the next version |
+| `tools/apply_next.py` | Applies the saved review; run by `.github/workflows/apply-next.yml` |
 | `CREDITS.md` | Voice and photo credits |
 
 ### A word entry

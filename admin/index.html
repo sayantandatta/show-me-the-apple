@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show me the apple · Word admin</title>
+<style>
+/* Plan: a working tool, not a toy. Calm light page, one blue accent, green for keep, red for delete,
+   amber for a new photo. Cards in a grid; a sticky bar with counts, filters and Save. */
+:root{--bg:#F3F7FB;--card:#fff;--ink:#14304A;--muted:#5B7288;--line:#D6E2EC;--blue:#1E7FD8;--blue-d:#145EA6;
+  --keep:#1F9D55;--keep-bg:#E3F6EA;--del:#D93A2E;--del-bg:#FDE8E6;--new:#C77700;--new-bg:#FFF3DC;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+h1{font-size:18px;margin:0;margin-right:auto}
+.counts{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.counts span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg);white-space:nowrap}
+.counts b{font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:600}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:disabled{background:#9DB9D6;border-color:#9DB9D6;cursor:default}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:7px 8px}
+input[type=search],select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px}
+input[type=search]{flex:1;min-width:160px}
+.status{font-size:13px;color:var(--muted)}
+.status.err{color:var(--del)}
+
+main{padding:14px;max-width:1400px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.keep{border-color:var(--keep)}
+.card.delete{border-color:var(--del);background:var(--del-bg)}
+.card.delete .ph img{opacity:.35;filter:grayscale(1)}
+.ph{position:relative;aspect-ratio:1;background:#E9F0F6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#fff;border:1px solid var(--line)}
+.tag.new{background:var(--new-bg);border-color:var(--new);color:var(--new)}
+.tag.out{left:auto;right:8px;background:#fff;color:var(--muted)}
+.info{padding:8px 10px 4px}
+.info strong{font-size:17px}
+.cats{color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
+.acts button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 4px;font-weight:700;font-size:14px}
+.acts .k[aria-pressed=true]{background:var(--keep);border-color:var(--keep);color:#fff}
+.acts .d[aria-pressed=true]{background:var(--del);border-color:var(--del);color:#fff}
+.acts .up{grid-column:1/-1;font-weight:600;color:var(--blue-d)}
+.acts .undo{grid-column:1/-1;font-weight:600;color:var(--new);border-color:var(--new-bg);background:var(--new-bg)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.more{display:block;margin:16px auto}
+
+/* sign-in and dialogs */
+.sheet{position:fixed;inset:0;background:rgba(20,48,74,.45);z-index:20;display:grid;place-items:center;padding:16px}
+.box{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:20px;display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+.box h2{margin:0;font-size:20px}
+.box ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.box input[type=password]{border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+.box .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.box code{background:var(--bg);border-radius:6px;padding:1px 5px;font-size:13px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare figure{margin:0}
+.compare img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.compare figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.big img{width:100%;border-radius:12px}
+.note{font-size:13px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <h1>Word admin</h1>
+    <div class="counts" id="counts"></div>
+  </div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search a word or category" aria-label="Search words">
+    <select id="filter" aria-label="Show">
+      <option value="all">All words</option>
+      <option value="todo">Not decided yet</option>
+      <option value="keep">Keep</option>
+      <option value="delete">Delete</option>
+      <option value="new">New photo</option>
+      <option value="out">Out of play</option>
+    </select>
+    <button class="btn primary" id="saveBtn" disabled>Save to repository</button>
+    <button class="btn" id="buildBtn" title="Apply the saved changes and build the next app version">Build next version</button>
+    <button class="btn ghost" id="signOut">Forget token</button>
+  </div>
+  <div class="status" id="status" role="status">Loading…</div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No words match.</p>
+  <button class="btn more" id="moreBtn" hidden>Show more</button>
+</main>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<div class="sheet" id="signIn" hidden><div class="box">
+  <h2>Connect to the repository</h2>
+  <p class="note">This page saves straight to <code>sayantandatta/show-me-the-apple</code> on GitHub. It needs a GitHub token that only you hold. The token stays in this browser on this device.</p>
+  <ol>
+    <li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+    <li>Repository access: <b>Only select repositories</b> → <code>show-me-the-apple</code>.</li>
+    <li>Permissions: <b>Contents: Read and write</b>, and <b>Actions: Read and write</b> (for the build button).</li>
+    <li>Generate, copy it, and paste it here.</li>
+  </ol>
+  <input type="password" id="tokenIn" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token">
+  <p class="status err" id="tokenErr" hidden></p>
+  <div class="row"><button class="btn primary" id="tokenGo">Connect</button></div>
+</div></div>
+
+<div class="sheet" id="viewer" hidden><div class="box">
+  <h2 id="vTitle"></h2>
+  <div id="vBody"></div>
+  <div class="row"><button class="btn" id="vClose">Close</button></div>
+</div></div>
+
+<div class="sheet" id="confirm" hidden><div class="box">
+  <h2>Build the next version?</h2>
+  <p id="cText"></p>
+  <p class="note">Deleted words lose their photo and voice clips. Replaced photos overwrite the old ones. The change is a normal commit, so it can be undone from the repository history.</p>
+  <div class="row"><button class="btn" id="cNo">Cancel</button><button class="btn primary" id="cYes">Build it</button></div>
+</div></div>
+
+<script>
+const OWNER="sayantandatta",REPO="show-me-the-apple",BRANCH="main";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/";
+const CHANGES="next/changes.json";
+const $=id=>document.getElementById(id);
+let TOKEN="";try{TOKEN=localStorage.getItem("sma-admin-token")||""}catch(e){}
+
+/* saved = what is in the repository; draft = what you have changed here and not yet saved */
+let WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{}},draft={decisions:{},replace:{}},pending={},shown=60,pickFor=null;
+const slug=w=>w.i.replace(/\.jpg$/,"");
+
+function setStatus(t,err){$("status").textContent=t;$("status").classList.toggle("err",!!err)}
+async function gh(path,opt={}){
+  const r=await fetch(path.startsWith("http")?path:API+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOKEN,"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{}),...(opt.headers||{})}});
+  if(!r.ok){const e=new Error((await r.text().catch(()=>""))||r.statusText);e.status=r.status;throw e}
+  return r.status===204?null:r.json();
+}
+async function raw(path){
+  const r=await fetch(API+"/contents/"+path+"?ref="+BRANCH,{headers:{"Accept":"application/vnd.github.raw+json","Authorization":"Bearer "+TOKEN},cache:"no-store"});
+  if(r.status===404)return null;if(!r.ok){const e=new Error(r.statusText);e.status=r.status;throw e}return r.text();
+}
+
+/* ---------- start ---------- */
+async function load(){
+  if(!TOKEN){$("signIn").hidden=false;setStatus("Connect a GitHub token to start.");return}
+  setStatus("Loading the word list…");
+  try{
+    const [wj,cj,html]=await Promise.all([raw("www/words.json"),raw(CHANGES),raw("www/index.html")]);
+    WORDS=JSON.parse(wj).sort((a,b)=>a.w.localeCompare(b.w));
+    const m=html&&html.match(/const RETIRED=new Set\((\[[^\]]*\])\)/);RETIRED=new Set(m?JSON.parse(m[1]):[]);
+    const c=cj?JSON.parse(cj):{};
+    saved={decisions:c.decisions||{},replace:c.replace||{}};
+    draft=JSON.parse(JSON.stringify(saved));pending={};
+    setStatus(cj?"Loaded. Last saved "+new Date(c.updated).toLocaleString()+".":"Loaded. Nothing saved yet.");
+  }catch(e){
+    if(e.status===401||e.status===403){$("signIn").hidden=false;$("tokenErr").hidden=false;$("tokenErr").textContent="GitHub refused the token. Check it has access to show-me-the-apple.";setStatus("Token refused.",true);return}
+    setStatus("Could not load from GitHub: "+e.message,true);return;
+  }
+  render();
+}
+$("tokenGo").onclick=()=>{const t=$("tokenIn").value.trim();if(!t)return;TOKEN=t;try{localStorage.setItem("sma-admin-token",t)}catch(e){}$("tokenIn").value="";$("signIn").hidden=true;$("tokenErr").hidden=true;load()};
+$("signOut").onclick=()=>{if(dirty()&&!confirm("You have unsaved changes. Forget the token anyway?"))return;try{localStorage.removeItem("sma-admin-token")}catch(e){}TOKEN="";location.reload()};
+
+/* ---------- state helpers ---------- */
+const decision=s=>draft.decisions[s]||"";
+const hasNew=s=>!!(pending[s]||draft.replace[s]);
+function dirty(){return Object.keys(pending).length>0||JSON.stringify(draft)!==JSON.stringify(saved)}
+function photoUrl(w){const s=slug(w);
+  if(pending[s])return pending[s].url;
+  if(draft.replace[s])return RAW+draft.replace[s].file+"?v="+draft.replace[s].sha.slice(0,8);
+  return RAW+"www/img/"+w.i}
+
+/* ---------- list ---------- */
+function matches(w){
+  const q=$("q").value.trim().toLowerCase(),f=$("filter").value,s=slug(w),d=decision(s);
+  if(q&&!(w.w.toLowerCase().includes(q)||w.c.some(c=>c.toLowerCase().includes(q))))return false;
+  if(f==="todo")return !d;if(f==="keep")return d==="keep";if(f==="delete")return d==="delete";
+  if(f==="new")return hasNew(s);if(f==="out")return RETIRED.has(w.w);return true;
+}
+function render(){
+  const list=WORDS.filter(matches),g=$("grid");g.innerHTML="";
+  list.slice(0,shown).forEach(w=>g.appendChild(card(w)));
+  $("empty").hidden=list.length>0;$("moreBtn").hidden=list.length<=shown;
+  $("moreBtn").textContent="Show more ("+(list.length-shown)+" left)";
+  counts();
+}
+function card(w){
+  const s=slug(w),d=decision(s),el=document.createElement("article");
+  el.className="card"+(d?" "+d:"");el.dataset.s=s;
+  el.innerHTML='<div class="ph"><img loading="lazy" alt=""></div><div class="info"><strong></strong><div class="cats"></div></div>'+
+    '<div class="acts"><button class="k">Keep</button><button class="d">Delete</button><button class="up">Upload new photo</button></div>';
+  const img=el.querySelector("img");img.src=photoUrl(w);img.alt=w.w;img.onclick=()=>view(w);
+  el.querySelector("strong").textContent=w.w;el.querySelector(".cats").textContent=w.c.join(" · ");
+  if(hasNew(s)){const t=document.createElement("span");t.className="tag new";t.textContent=pending[s]?"New photo, not saved":"New photo";el.querySelector(".ph").appendChild(t);
+    const u=document.createElement("button");u.className="undo";u.textContent="Use the original photo";u.onclick=()=>undoPhoto(s);el.querySelector(".acts").appendChild(u)}
+  if(RETIRED.has(w.w)){const t=document.createElement("span");t.className="tag out";t.textContent="Out of play";el.querySelector(".ph").appendChild(t)}
+  const k=el.querySelector(".k"),x=el.querySelector(".d");
+  k.setAttribute("aria-pressed",d==="keep");x.setAttribute("aria-pressed",d==="delete");
+  k.onclick=()=>decide(s,"keep");x.onclick=()=>decide(s,"delete");
+  el.querySelector(".up").onclick=()=>{pickFor=s;$("file").value="";$("file").click()};
+  return el;
+}
+function refresh(s){const old=document.querySelector('.card[data-s="'+CSS.escape(s)+'"]');const w=WORDS.find(x=>slug(x)===s);if(old&&w)old.replaceWith(card(w));counts()}
+function counts(){
+  const n=WORDS.length,v=Object.values(draft.decisions),keep=v.filter(x=>x==="keep").length,del=v.filter(x=>x==="delete").length;
+  const nw=WORDS.filter(w=>hasNew(slug(w))).length;
+  $("counts").innerHTML="<span><b>"+n+"</b> words</span><span><b>"+(n-keep-del)+"</b> to decide</span><span><b>"+keep+"</b> keep</span><span><b>"+del+"</b> delete</span><span><b>"+nw+"</b> new photos</span>";
+  const dt=dirty();$("saveBtn").disabled=!dt;$("saveBtn").textContent=dt?"Save to repository":"Saved";
+}
+function decide(s,v){if(draft.decisions[s]===v)delete draft.decisions[s];else draft.decisions[s]=v;refresh(s)}
+function undoPhoto(s){if(pending[s]){URL.revokeObjectURL(pending[s].url);delete pending[s]}delete draft.replace[s];refresh(s)}
+
+$("q").oninput=()=>{shown=60;render()};$("filter").onchange=()=>{shown=60;render()};
+$("moreBtn").onclick=()=>{shown+=60;render()};
+
+/* ---------- photo upload: square crop to 400 × 400, the size the app uses ---------- */
+$("file").onchange=async()=>{
+  const f=$("file").files[0],s=pickFor;if(!f||!s)return;
+  try{
+    const bmp=await createImageBitmap(f);
+    const side=Math.min(bmp.width,bmp.height),c=document.createElement("canvas");c.width=c.height=400;
+    const x=c.getContext("2d");x.imageSmoothingQuality="high";
+    x.drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,400,400);
+    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));
+    if(pending[s])URL.revokeObjectURL(pending[s].url);
+    pending[s]={blob,url:URL.createObjectURL(blob)};
+    const w=WORDS.find(x=>slug(x)===s);refresh(s);compare(w);
+  }catch(e){setStatus("That file could not be read as a picture.",true)}
+};
+function compare(w){
+  const s=slug(w);$("vTitle").textContent=w.w+": new photo";
+  $("vBody").innerHTML='<div class="compare"><figure><img alt="Current photo"><figcaption>Current photo (will be deleted)</figcaption></figure><figure><img alt="New photo"><figcaption>New photo, cropped to a square</figcaption></figure></div><p class="note">Press Save to repository to keep it. The app switches to it in the next version.</p>';
+  const ims=$("vBody").querySelectorAll("img");ims[0].src=RAW+"www/img/"+w.i;ims[1].src=pending[s].url;$("viewer").hidden=false;
+}
+function view(w){
+  $("vTitle").textContent=w.w;$("vBody").innerHTML='<div class="big"><img alt=""></div><p class="note"></p>';
+  const i=$("vBody").querySelector("img");i.src=photoUrl(w);i.alt=w.w;
+  $("vBody").querySelector(".note").textContent=w.c.join(" · ")+". "+w.s.join(" ");$("viewer").hidden=false;
+}
+$("vClose").onclick=()=>$("viewer").hidden=true;
+document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s&&s.id!=="signIn")s.hidden=true}));
+
+/* ---------- save: one commit with every new photo and the change list ---------- */
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(blob)});
+async function save(){
+  if(!dirty())return;$("saveBtn").disabled=true;setStatus("Saving…");
+  try{
+    for(let attempt=0;attempt<3;attempt++){
+      const ref=await gh("/git/ref/heads/"+BRANCH),head=ref.object.sha,base=(await gh("/git/commits/"+head)).tree.sha;
+      const tree=[],rep={...draft.replace},keys=Object.keys(pending);
+      for(let i=0;i<keys.length;i++){const s=keys[i];setStatus("Uploading photo "+(i+1)+" of "+keys.length+"…");
+        const blob=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:await b64(pending[s].blob),encoding:"base64"})});
+        rep[s]={file:"next/img/"+s+".jpg",sha:blob.sha,at:new Date().toISOString()};
+        tree.push({path:rep[s].file,mode:"100644",type:"blob",sha:blob.sha})}
+      /* photos taken back since the last save are removed from the folder */
+      for(const s in saved.replace)if(!rep[s])tree.push({path:saved.replace[s].file,mode:"100644",type:"blob",sha:null});
+      const doc={app:REPO,for_version:"next",note:"Written by admin/index.html. Applied by the 'Apply next version' workflow.",updated:new Date().toISOString(),decisions:draft.decisions,replace:rep};
+      tree.push({path:CHANGES,mode:"100644",type:"blob",content:JSON.stringify(doc,null,1)+"\n"});
+      const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:base,tree})});
+      const kd=Object.values(draft.decisions),msg="Word review: "+kd.filter(x=>x==="keep").length+" keep, "+kd.filter(x=>x==="delete").length+" delete, "+Object.keys(rep).length+" new photos";
+      const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
+      try{await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:JSON.stringify({sha:c.sha})})}
+      catch(e){if(e.status===422&&attempt<2)continue;throw e}
+      for(const s in pending)URL.revokeObjectURL(pending[s].url);
+      draft.replace=rep;pending={};saved=JSON.parse(JSON.stringify(draft));
+      setStatus("Saved at "+new Date().toLocaleTimeString()+". Nothing changes in the app until you build the next version.");render();return;
+    }
+  }catch(e){setStatus("Save failed: "+e.message.slice(0,200),true);$("saveBtn").disabled=false}
+}
+$("saveBtn").onclick=save;
+window.addEventListener("beforeunload",e=>{if(dirty()){e.preventDefault();e.returnValue=""}});
+
+/* ---------- build: run the workflow that applies the saved list ---------- */
+$("buildBtn").onclick=()=>{
+  if(dirty()){setStatus("Save your changes first, then build.",true);return}
+  const del=Object.values(saved.decisions).filter(x=>x==="delete").length,nw=Object.keys(saved.replace).length;
+  if(!del&&!nw){setStatus("Nothing to apply yet: no deletions or new photos are saved.",true);return}
+  $("cText").textContent="This deletes "+del+" word"+(del===1?"":"s")+" and swaps in "+nw+" new photo"+(nw===1?"":"s")+", then builds a new APK (about 10 minutes).";
+  $("confirm").hidden=false;
+};
+$("cNo").onclick=()=>$("confirm").hidden=true;
+$("cYes").onclick=async()=>{
+  $("confirm").hidden=true;setStatus("Starting the build…");
+  try{await gh("/actions/workflows/apply-next.yml/dispatches",{method:"POST",body:JSON.stringify({ref:BRANCH})});
+    setStatus("Build started. Follow it on GitHub under Actions → Apply next version. Reload this page when it finishes.")}
+  catch(e){setStatus(e.status===403?"GitHub refused: the token needs Actions: Read and write.":"Could not start the build: "+e.message.slice(0,160),true)}
+};
+
+load();
+</script>
+</body>
+</html>

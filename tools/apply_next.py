@@ -1,0 +1,73 @@
+"""Apply the word review saved by admin/index.html (next/changes.json) to the app.
+
+- Words marked "delete" are removed from www/words.json, with their photo and voice clips.
+- New photos in next/img/ replace the old photos in www/img/ (the old file is overwritten).
+- A word that gets a new photo and was out of play (RETIRED in www/index.html) goes back into play.
+- "keep" decisions need no change.
+The change list is archived to next/applied/<date>.json and next/img/ is emptied.
+Prints a one-line summary for the commit message.
+"""
+import json, os, re, shutil, sys, datetime
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+CH = 'next/changes.json'
+if not os.path.exists(CH):
+    sys.exit('No next/changes.json: nothing to apply.')
+ch = json.load(open(CH))
+dec = ch.get('decisions', {})
+rep = ch.get('replace', {})
+
+words = json.load(open('www/words.json'))
+slug = lambda w: w['i'][:-4]
+by = {slug(w): w for w in words}
+
+deleted, replaced = [], []
+for s, d in dec.items():
+    if d == 'delete' and s in by:
+        deleted.append(by[s]['w'])
+        for p in [f'www/img/{s}.jpg', f'www/audio/p/{s}.ogg', f'www/audio/w/{s}.ogg'] + [f'www/audio/f/{s}-{i}.ogg' for i in (1, 2, 3)]:
+            if os.path.exists(p):
+                os.remove(p)
+words = [w for w in words if not (dec.get(slug(w)) == 'delete')]
+
+for s, r in rep.items():
+    if dec.get(s) == 'delete' or s not in by:
+        continue
+    src = r['file']
+    if not os.path.exists(src):
+        print('missing', src, file=sys.stderr)
+        continue
+    im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+    side = min(im.size)
+    im = im.crop(((im.width - side) // 2, (im.height - side) // 2, (im.width + side) // 2, (im.height + side) // 2)).resize((400, 400), Image.LANCZOS)
+    im.save(f'www/img/{s}.jpg', quality=86)
+    replaced.append(by[s]['w'])
+
+json.dump(words, open('www/words.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
+# words that got a better photo, or were deleted, leave the out-of-play list
+html = open('www/index.html').read()
+m = re.search(r'const RETIRED=new Set\((\[[^\]]*\])\)', html)
+back = []
+if m:
+    ret = json.loads(m.group(1))
+    keep = [w for w in ret if w not in replaced and w not in deleted]
+    back = [w for w in ret if w in replaced]
+    html = html.replace(m.group(0), 'const RETIRED=new Set(' + json.dumps(keep) + ')')
+    open('www/index.html', 'w').write(html)
+
+stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d-%H%M')
+os.makedirs('next/applied', exist_ok=True)
+ch['applied'] = stamp
+ch['result'] = {'deleted': sorted(deleted), 'replaced': sorted(replaced), 'back_in_play': back, 'words_now': len(words)}
+json.dump(ch, open(f'next/applied/{stamp}.json', 'w'), indent=1)
+os.remove(CH)
+shutil.rmtree('next/img', ignore_errors=True)
+
+if replaced:
+    with open('CREDITS.md', 'a') as f:
+        f.write(f'\nPhotos replaced by the owner on {stamp[:10]}: {", ".join(sorted(replaced))}.\n')
+
+print(f'{len(deleted)} words deleted, {len(replaced)} photos replaced, {len(words)} words now|{stamp}')
