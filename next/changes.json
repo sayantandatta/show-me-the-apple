@@ -1,0 +1,496 @@
+{
+ "app": "show-me-the-apple",
+ "for_version": "next",
+ "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
+ "updated": "2026-12-23T17:25:50.513Z",
+ "decisions": {
+  "abacus": "keep",
+  "accordion": "keep",
+  "acorn": "keep",
+  "airport": "delete",
+  "airship": "delete",
+  "alarm-clock": "keep",
+  "alligator": "keep",
+  "almond": "keep",
+  "alpaca": "keep",
+  "ambulance": "keep",
+  "anchor": "keep",
+  "ant": "keep",
+  "anteater": "keep",
+  "antelope": "keep",
+  "apple": "keep",
+  "apricot": "keep",
+  "apron": "keep",
+  "aquarium": "delete",
+  "arctic-fox": "delete",
+  "arm": "keep",
+  "armadillo": "keep",
+  "armchair": "keep",
+  "asparagus": "keep",
+  "astronaut": "keep",
+  "avocado": "keep",
+  "axe": "keep",
+  "baboon": "keep",
+  "baby": "keep",
+  "backpack": "keep",
+  "baby-bottle": "keep",
+  "badger": "delete",
+  "bagel": "keep",
+  "baguette": "keep",
+  "bakery": "keep",
+  "balcony": "keep",
+  "ball": "keep",
+  "balloon": "keep",
+  "bamboo": "keep",
+  "banana": "keep",
+  "bandage": "keep",
+  "bangle": "keep",
+  "banyan-tree": "delete",
+  "barfi": "delete",
+  "barn": "keep",
+  "barrel": "keep",
+  "baseball": "keep",
+  "basket": "keep",
+  "bathrobe": "delete",
+  "bat": "keep",
+  "basketball": "keep",
+  "bathtub": "keep",
+  "beach": "keep",
+  "battery": "keep",
+  "beans": "keep",
+  "bear": "keep",
+  "beard": "delete",
+  "beaver": "delete",
+  "bee": "keep",
+  "bed": "keep",
+  "beetle": "keep",
+  "beetroot": "keep",
+  "bell": "keep",
+  "belt": "keep",
+  "bench": "keep",
+  "bib": "keep",
+  "bicycle": "keep",
+  "binoculars": "keep",
+  "bird": "keep",
+  "birdhouse": "keep",
+  "biryani": "delete",
+  "biscuit": "keep",
+  "bison": "keep",
+  "bitter-gourd": "keep",
+  "black-panther": "keep",
+  "blackberry": "keep",
+  "blackboard": "delete",
+  "blanket": "keep",
+  "blocks": "keep",
+  "blueberry": "keep",
+  "board-game": "delete",
+  "boat": "keep",
+  "book": "keep",
+  "bookshelf": "keep",
+  "boot": "keep",
+  "bottle": "keep",
+  "bottle-gourd": "delete",
+  "bouncy-castle": "delete",
+  "bow-tie": "keep",
+  "bowl": "keep",
+  "bowling-pin": "delete",
+  "box": "keep",
+  "boy": "keep",
+  "bread": "keep",
+  "bracelet": "delete",
+  "brick": "keep",
+  "bridge": "keep",
+  "broccoli": "keep",
+  "broom": "keep",
+  "brownie": "keep",
+  "brussels-sprout": "keep",
+  "bubble": "keep",
+  "bucket": "keep",
+  "budgie": "delete",
+  "buffalo": "keep",
+  "bull": "keep",
+  "bulldozer": "keep",
+  "bullock-cart": "keep",
+  "bumblebee": "delete",
+  "bun": "keep",
+  "bunk-bed": "keep",
+  "burger": "keep",
+  "bus": "keep",
+  "bush": "keep",
+  "butter": "keep",
+  "butterfly": "keep",
+  "button": "keep",
+  "cabbage": "keep",
+  "cable-car": "delete",
+  "cactus": "keep",
+  "cake": "keep",
+  "calculator": "keep",
+  "calendar": "keep",
+  "calf": "delete",
+  "camel": "keep",
+  "camera": "keep",
+  "can": "keep",
+  "canary": "delete",
+  "candle": "keep",
+  "candy": "keep",
+  "canoe": "keep",
+  "cap": "keep",
+  "capsicum": "keep",
+  "capybara": "delete",
+  "car": "keep",
+  "caravan": "delete",
+  "cardigan": "delete",
+  "carrom": "delete",
+  "carrot": "keep",
+  "cashew": "keep",
+  "catfish": "delete",
+  "castle": "keep",
+  "cat": "keep",
+  "caterpillar": "keep",
+  "cauliflower": "keep",
+  "cave": "keep",
+  "celery": "keep",
+  "centipede": "delete",
+  "cereal": "delete",
+  "chain": "keep",
+  "chair": "keep",
+  "chameleon": "delete",
+  "cheese": "keep",
+  "cheetah": "keep",
+  "chef": "keep",
+  "cherry": "keep",
+  "chess": "delete",
+  "chestnut": "keep",
+  "chick": "keep",
+  "chickpeas": "keep",
+  "chikoo": "delete",
+  "chilli": "keep",
+  "chimney": "keep",
+  "chimpanzee": "keep",
+  "chipmunk": "delete",
+  "chips": "keep",
+  "chocolate": "keep",
+  "chopping-board": "delete",
+  "chopsticks": "delete",
+  "church": "keep",
+  "chutney": "delete",
+  "cicada": "delete",
+  "circus": "keep",
+  "clam": "delete",
+  "clay": "delete",
+  "cliff": "keep",
+  "cloud": "keep",
+  "clock": "keep",
+  "clownfish": "delete",
+  "coat": "keep",
+  "cobra": "delete",
+  "cockatoo": "delete",
+  "cockroach": "keep",
+  "coconut": "keep",
+  "coffee": "keep",
+  "coin": "keep",
+  "comb": "keep",
+  "combine-harvester": "delete",
+  "compass": "keep",
+  "computer": "keep",
+  "cookie": "keep",
+  "cooking-pot": "keep",
+  "coral-reef": "delete",
+  "coriander": "keep",
+  "corn": "keep",
+  "cot": "keep",
+  "cotton": "keep",
+  "cow": "keep",
+  "coyote": "keep",
+  "crab": "keep",
+  "cracker": "delete",
+  "cradle": "keep"
+ },
+ "replace": {
+  "abacus": {
+   "file": "next/img/abacus.jpg",
+   "sha": "e8bf469e6eb901c4b0a61ce2a214ff460604d299",
+   "at": "2026-12-23T17:25:04.772Z"
+  },
+  "acorn": {
+   "file": "next/img/acorn.jpg",
+   "sha": "adf752664981a287a94526f5717ad4e6eff340a5",
+   "at": "2026-12-23T17:25:05.724Z"
+  },
+  "ambulance": {
+   "file": "next/img/ambulance.jpg",
+   "sha": "cb0bb9ce56d0778976fd3e218bee7f1c8c35082c",
+   "at": "2026-12-23T17:25:06.525Z"
+  },
+  "anchor": {
+   "file": "next/img/anchor.jpg",
+   "sha": "c9fd8833efabd221dc99a1044c6ce6c5be42b9b4",
+   "at": "2026-12-23T17:25:07.061Z"
+  },
+  "apple": {
+   "file": "next/img/apple.jpg",
+   "sha": "4533c56c568de4256561cdb25cab6a6fd9923a4e",
+   "at": "2026-12-23T17:25:07.637Z"
+  },
+  "apricot": {
+   "file": "next/img/apricot.jpg",
+   "sha": "ad5cb6d2b654c6a024950886dedad4c7b4df3948",
+   "at": "2026-12-23T17:25:08.764Z"
+  },
+  "apron": {
+   "file": "next/img/apron.jpg",
+   "sha": "72dc5bd4a59f7c141785b14cee377acae552abfc",
+   "at": "2026-12-23T17:25:09.508Z"
+  },
+  "axe": {
+   "file": "next/img/axe.jpg",
+   "sha": "d830ded204a9cba5fcd1c6adf9f674ba882f19b8",
+   "at": "2026-12-23T17:25:10.394Z"
+  },
+  "baboon": {
+   "file": "next/img/baboon.jpg",
+   "sha": "d338d97509d174bb68793305140ad39e1212b644",
+   "at": "2026-12-23T17:25:11.202Z"
+  },
+  "baby": {
+   "file": "next/img/baby.jpg",
+   "sha": "8228f644d3d941b5bb3e862d21d08ccfaeb898ec",
+   "at": "2026-12-23T17:25:11.923Z"
+  },
+  "backpack": {
+   "file": "next/img/backpack.jpg",
+   "sha": "19ea6725779dcc8d3602d7518115bbe8f40fa044",
+   "at": "2026-12-23T17:25:12.656Z"
+  },
+  "balcony": {
+   "file": "next/img/balcony.jpg",
+   "sha": "42f4d2b50b207ac37644f268b35b90736521fedb",
+   "at": "2026-12-23T17:25:13.607Z"
+  },
+  "bandage": {
+   "file": "next/img/bandage.jpg",
+   "sha": "3aab257a067ef2d365d56b1a1d25fcc4f7a324ac",
+   "at": "2026-12-23T17:25:14.177Z"
+  },
+  "basket": {
+   "file": "next/img/basket.jpg",
+   "sha": "ee34b1bf3a833165ad28dd8d477c0a4ef9e62b47",
+   "at": "2026-12-23T17:25:14.801Z"
+  },
+  "bathtub": {
+   "file": "next/img/bathtub.jpg",
+   "sha": "c2874b7921a63ea72b6279517ad90a711c054220",
+   "at": "2026-12-23T17:25:15.367Z"
+  },
+  "beach": {
+   "file": "next/img/beach.jpg",
+   "sha": "32d56d9190042abb459b4aaa646bdff1b6419eb1",
+   "at": "2026-12-23T17:25:16.143Z"
+  },
+  "bear": {
+   "file": "next/img/bear.jpg",
+   "sha": "3f0f7183afa4bc2c305c0d37b27241674a26cf73",
+   "at": "2026-12-23T17:25:17.153Z"
+  },
+  "bee": {
+   "file": "next/img/bee.jpg",
+   "sha": "210da795cf239665896d2a50114c7055282367da",
+   "at": "2026-12-23T17:25:17.885Z"
+  },
+  "beetle": {
+   "file": "next/img/beetle.jpg",
+   "sha": "9d34d820a6cdf7eae8703daad7e5e7d188c55554",
+   "at": "2026-12-23T17:25:18.642Z"
+  },
+  "beetroot": {
+   "file": "next/img/beetroot.jpg",
+   "sha": "e316c7e8cdb33077e88175950888e2bd15285ca1",
+   "at": "2026-12-23T17:25:19.685Z"
+  },
+  "bell": {
+   "file": "next/img/bell.jpg",
+   "sha": "07aac27946f527a82b1f80f1dc50954901309eb4",
+   "at": "2026-12-23T17:25:20.314Z"
+  },
+  "bicycle": {
+   "file": "next/img/bicycle.jpg",
+   "sha": "4c6f9f82aeee286ece483b91615efc97c82561cb",
+   "at": "2026-12-23T17:25:21.254Z"
+  },
+  "biscuit": {
+   "file": "next/img/biscuit.jpg",
+   "sha": "a600cca61b34e05286185c3766a2b380eb9497a9",
+   "at": "2026-12-23T17:25:22.315Z"
+  },
+  "black-panther": {
+   "file": "next/img/black-panther.jpg",
+   "sha": "2e2a05b5091ee3b28565f5b9e693f459a8ace31e",
+   "at": "2026-12-23T17:25:23.282Z"
+  },
+  "blackberry": {
+   "file": "next/img/blackberry.jpg",
+   "sha": "997fe1a2fc28e066aa3c65a77612832353503673",
+   "at": "2026-12-23T17:25:24.322Z"
+  },
+  "blueberry": {
+   "file": "next/img/blueberry.jpg",
+   "sha": "a62b3fda2eca956aa9e6d1cd7c04c983d610489b",
+   "at": "2026-12-23T17:25:25.156Z"
+  },
+  "boat": {
+   "file": "next/img/boat.jpg",
+   "sha": "08825d620bfa418d67b323eb91ea8a4f1bc3ddaf",
+   "at": "2026-12-23T17:25:26.007Z"
+  },
+  "bowl": {
+   "file": "next/img/bowl.jpg",
+   "sha": "9c54cfa20248f5110a526567d21563ee93a0e9a4",
+   "at": "2026-12-23T17:25:26.591Z"
+  },
+  "box": {
+   "file": "next/img/box.jpg",
+   "sha": "d2a5e79d99d1bc133706366a3ad6d827c8c37d21",
+   "at": "2026-12-23T17:25:27.093Z"
+  },
+  "boy": {
+   "file": "next/img/boy.jpg",
+   "sha": "4d4edf2d81bd08adf630fd72b337e4451084e36a",
+   "at": "2026-12-23T17:25:27.819Z"
+  },
+  "bread": {
+   "file": "next/img/bread.jpg",
+   "sha": "fff095bcccf0b9cf996372b9654630d21fa0121e",
+   "at": "2026-12-23T17:25:28.544Z"
+  },
+  "brick": {
+   "file": "next/img/brick.jpg",
+   "sha": "268539003456c079a2bade08b7765e61f556efe0",
+   "at": "2026-12-23T17:25:29.772Z"
+  },
+  "bridge": {
+   "file": "next/img/bridge.jpg",
+   "sha": "ccd4ebb12dbb6a327919d7eb1e7d709c4c6b89c0",
+   "at": "2026-12-23T17:25:30.787Z"
+  },
+  "broom": {
+   "file": "next/img/broom.jpg",
+   "sha": "3c4ffd5ee92fe12c281801f22ad94bcf4b608847",
+   "at": "2026-12-23T17:25:31.530Z"
+  },
+  "bubble": {
+   "file": "next/img/bubble.jpg",
+   "sha": "c740116b25600d2798b13cac703fabc75d377a2c",
+   "at": "2026-12-23T17:25:32.632Z"
+  },
+  "bucket": {
+   "file": "next/img/bucket.jpg",
+   "sha": "109c9efb42308ca74609385b1544dae193c3fa8c",
+   "at": "2026-12-23T17:25:33.252Z"
+  },
+  "bullock-cart": {
+   "file": "next/img/bullock-cart.jpg",
+   "sha": "a6e0c2fff7833f95a0b94d9819c46d9a3c7a9881",
+   "at": "2026-12-23T17:25:34.243Z"
+  },
+  "bus": {
+   "file": "next/img/bus.jpg",
+   "sha": "18253360360bed4ada4028e0a6306951f49e01d5",
+   "at": "2026-12-23T17:25:34.890Z"
+  },
+  "button": {
+   "file": "next/img/button.jpg",
+   "sha": "7237275f517f338701c673ff5557086ddb605ffe",
+   "at": "2026-12-23T17:25:35.706Z"
+  },
+  "cactus": {
+   "file": "next/img/cactus.jpg",
+   "sha": "6bc14bd69a44d506a462a0eba2b9b619bd5b5436",
+   "at": "2026-12-23T17:25:36.664Z"
+  },
+  "camel": {
+   "file": "next/img/camel.jpg",
+   "sha": "9e6f86f31378ea0c297f542aee20d519a345ccac",
+   "at": "2026-12-23T17:25:37.256Z"
+  },
+  "camera": {
+   "file": "next/img/camera.jpg",
+   "sha": "d438637f3c08524ddc2d2edee8b53c9d08f82347",
+   "at": "2026-12-23T17:25:37.861Z"
+  },
+  "candle": {
+   "file": "next/img/candle.jpg",
+   "sha": "ae46cc60ae2a49bc6cccc0260eeeac9067b35da3",
+   "at": "2026-12-23T17:25:38.347Z"
+  },
+  "capsicum": {
+   "file": "next/img/capsicum.jpg",
+   "sha": "c623b7c939b3ebbaef9b28cb958919a6101686e0",
+   "at": "2026-12-23T17:25:39.002Z"
+  },
+  "car": {
+   "file": "next/img/car.jpg",
+   "sha": "a59270fda4d019eff7a6115a7bfae42cb01571b1",
+   "at": "2026-12-23T17:25:40.370Z"
+  },
+  "carrot": {
+   "file": "next/img/carrot.jpg",
+   "sha": "9eb5bd0e4291534a521e9d02064556a605520935",
+   "at": "2026-12-23T17:25:41.445Z"
+  },
+  "cashew": {
+   "file": "next/img/cashew.jpg",
+   "sha": "d51b5d5d41b5aa3333af80a49cee670aedfdddd5",
+   "at": "2026-12-23T17:25:41.974Z"
+  },
+  "cauliflower": {
+   "file": "next/img/cauliflower.jpg",
+   "sha": "453ce3368782e824e095122cc2d3e5cfdffc54f2",
+   "at": "2026-12-23T17:25:42.973Z"
+  },
+  "cave": {
+   "file": "next/img/cave.jpg",
+   "sha": "c4d8755f00eb57cd71607f2cd4e520a186be4f64",
+   "at": "2026-12-23T17:25:43.707Z"
+  },
+  "chain": {
+   "file": "next/img/chain.jpg",
+   "sha": "ac4343cf55eddca2893f73cd1fcb52e9b8b853e6",
+   "at": "2026-12-23T17:25:44.465Z"
+  },
+  "chair": {
+   "file": "next/img/chair.jpg",
+   "sha": "6d13d66d96b9629ba532b05115990d126afe71cb",
+   "at": "2026-12-23T17:25:45.526Z"
+  },
+  "cherry": {
+   "file": "next/img/cherry.jpg",
+   "sha": "51794f8dae6f32fb82b1676ef62f84f32b83a239",
+   "at": "2026-12-23T17:25:46.026Z"
+  },
+  "chickpeas": {
+   "file": "next/img/chickpeas.jpg",
+   "sha": "7e576d429e9d00581bc3cc541464b9c9f2e6f2a4",
+   "at": "2026-12-23T17:25:47.069Z"
+  },
+  "clock": {
+   "file": "next/img/clock.jpg",
+   "sha": "86b31f503ab252043017143901badf1166abf835",
+   "at": "2026-12-23T17:25:47.889Z"
+  },
+  "coat": {
+   "file": "next/img/coat.jpg",
+   "sha": "5103ce12f2b5f515881f705d72c0a7770daf08f8",
+   "at": "2026-12-23T17:25:48.709Z"
+  },
+  "corn": {
+   "file": "next/img/corn.jpg",
+   "sha": "2d627fce1e40af5ea5f5dabe6e70d5d7ef9ac3de",
+   "at": "2026-12-23T17:25:49.539Z"
+  },
+  "crab": {
+   "file": "next/img/crab.jpg",
+   "sha": "a8827d22107400e12678046d876b516727a4c3e6",
+   "at": "2026-12-23T17:25:50.513Z"
+  }
+ }
+}
