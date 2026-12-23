@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-23T17:40:27.786Z",
+ "updated": "2026-12-23T17:45:18.627Z",
  "decisions": {
   "abacus": "keep",
   "accordion": "keep",
@@ -305,7 +305,62 @@
   "flip-flops": "keep",
   "flour": "delete",
   "flower": "keep",
-  "flowerpot": "delete"
+  "flowerpot": "delete",
+  "flute": "keep",
+  "fly": "delete",
+  "foal": "delete",
+  "fog": "delete",
+  "foot": "keep",
+  "football": "keep",
+  "footprint": "delete",
+  "forest": "keep",
+  "fork": "keep",
+  "forklift": "delete",
+  "fountain": "keep",
+  "fox": "keep",
+  "french-fries": "delete",
+  "fridge": "delete",
+  "fried-egg": "delete",
+  "frog": "keep",
+  "frying-pan": "keep",
+  "funnel": "keep",
+  "garage": "delete",
+  "garbage-truck": "delete",
+  "garlic": "keep",
+  "gate": "keep",
+  "gazelle": "keep",
+  "gecko": "keep",
+  "ghee": "delete",
+  "gibbon": "keep",
+  "gift": "keep",
+  "ginger": "keep",
+  "giraffe": "keep",
+  "girl": "keep",
+  "glass": "keep",
+  "glasses": "keep",
+  "globe": "delete",
+  "gloves": "keep",
+  "glue": "delete",
+  "go-kart": "delete",
+  "goal": "delete",
+  "goat": "keep",
+  "goldfish": "delete",
+  "golf-ball": "delete",
+  "gong": "delete",
+  "goose": "keep",
+  "gooseberry": "keep",
+  "gorilla": "keep",
+  "grandma": "delete",
+  "grandpa": "delete",
+  "grapefruit": "keep",
+  "grapes": "keep",
+  "grass": "keep",
+  "grasshopper": "keep",
+  "grater": "keep",
+  "greenhouse": "delete",
+  "grocery-shop": "delete",
+  "guava": "keep",
+  "guinea-pig": "delete"
  },
  "replace": {
   "abacus": {
@@ -692,6 +747,36 @@
    "file": "next/img/flag.jpg",
    "sha": "e671a535f11ee0e1d5f3cb7de5c74c817aabc57e",
    "at": "2026-12-23T17:40:27.786Z"
+  },
+  "flute": {
+   "file": "next/img/flute.jpg",
+   "sha": "917166a344a869e6067789e0710fa7851f28317e",
+   "at": "2026-12-23T17:45:15.356Z"
+  },
+  "garlic": {
+   "file": "next/img/garlic.jpg",
+   "sha": "5050c8d5a7198b6b8cee2949368c9f4d18243c78",
+   "at": "2026-12-23T17:45:16.178Z"
+  },
+  "ginger": {
+   "file": "next/img/ginger.jpg",
+   "sha": "84a8a88662bb0c48cd5f6534a255b49dce2d29bc",
+   "at": "2026-12-23T17:45:16.715Z"
+  },
+  "girl": {
+   "file": "next/img/girl.jpg",
+   "sha": "2c1d0858897ca56e73563886e267e03c54c9d5ec",
+   "at": "2026-12-23T17:45:17.262Z"
+  },
+  "grater": {
+   "file": "next/img/grater.jpg",
+   "sha": "5f14f0b4d7326083865f7aa731f70c51cbc9a1ce",
+   "at": "2026-12-23T17:45:18.014Z"
+  },
+  "guava": {
+   "file": "next/img/guava.jpg",
+   "sha": "f5395d5243178947a7224a0f70edc792f2f9b678",
+   "at": "2026-12-23T17:45:18.627Z"
   }
  }
 }
