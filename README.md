@@ -1,14 +1,27 @@
 # Show me the apple
 
-A tap-the-picture word game for toddlers aged about 2.5 to 3. A voice says "Show me the apple", the child taps the matching photo, and the voice cheers and shares a fact about the word.
+A tap-the-picture word game for toddlers aged about 2½ to 3. A friendly voice says "Show me the apple", three real photos appear, and the child taps the right one. A right tap earns a chime, a flying star and a cheer; a wrong tap gently names the picture that was tapped and asks again.
 
-**Download the Android app:** [ShowMeTheApple.apk](https://github.com/sayantandatta/show-me-the-apple/releases/download/latest/ShowMeTheApple.apk)
+| | |
+|---|---|
+| **Download the Android app** | [ShowMeTheApple.apk](https://github.com/sayantandatta/show-me-the-apple/releases/download/latest/ShowMeTheApple.apk) |
+| **Admin page** (review words, photos and credits; add new words) | [raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html](https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html) |
+| **Photo and voice credits** | [CREDITS.md](CREDITS.md) |
 
-Open the file on an Android phone or tablet and allow installing from this source when asked. The app needs no internet once installed.
+Open the APK on an Android phone or tablet and allow installing from this source when asked. The app needs no internet once installed, has no ads and no links out of the game.
+
+## What it encourages
+
+- **A sense of achievement.** Every right answer is rewarded straight away with a chime, a star that flies into the star track and a cheer. Five stars fill the track and earn a bigger celebration. Rounds are short and the game ends on an "All done!" screen, so a session finishes on a win.
+- **Learning from mistakes, without fear.** A wrong tap is never scolded. The child hears a soft sound and the name of what they tapped ("These are maracas."), then the question again, so every tap teaches a word. After two misses the right picture wiggles as a hint.
+- **Curiosity.** Real photos rather than cartoons connect words to the world the child sees. Short facts after right answers ("An apple grows on a tree") invite questions and conversation with a grown-up.
+- **A bigger vocabulary.** Hundreds of everyday nouns in categories such as animals, food, home, vehicles and the body. Easy mode shows pictures from the same category, which builds sorting and comparison; Hard mode mixes everything.
+- **Listening and attention.** The child must listen to a spoken word and match it to a picture, which builds listening comprehension before reading.
+- **Healthy screen habits.** Sessions end after a set number of rounds (10 or 20), and the exit and settings buttons need a press and hold, so the child stays in the game and a grown-up stays in charge.
 
 ## How it plays
 
-1. Tap the green **Play** button. The voice asks for one word and shows four or six real photos in framed cards.
+1. Tap the green **Play** button. The voice asks for one word and shows three real photos in framed cards (four or six can be chosen in the grown-ups panel).
 2. A right tap plays a chime, sends a star flying into the star track at the top, and the voice cheers ("That's right!"). A fact about the word follows every third right answer by default. Tapping anywhere during the cheer skips ahead to the next picture.
 3. A wrong tap plays a soft "boop", the voice names what was tapped ("These are maracas.") and asks for the word again. After two wrong taps the right picture wiggles as a hint.
 4. Five stars fill the star track; the fifth gets a celebration ("Five stars! You're a superstar!") and the track starts again.
@@ -32,37 +45,44 @@ Press and hold the **lock** button to open it. It shows this session's stars and
 | Setting | Choices |
 |---|---|
 | Level | Easy, Hard |
-| Pictures | 4, 6 |
+| Pictures | 3 (default), 4, 6 |
 | Rounds per go | 10, 20, no limit |
 | Facts | every right answer, every third, off |
 | Background | cartoon sky, your photos (the seven photos change after every 20 words) |
 
-It also lists the whole word bank with search. Seven words whose photos are hard to recognise (airport, statue, sea, harmonium, king, hair, head) stay in the word bank but are left out of play until better photos are added.
+It also lists the whole word bank with search, and each word's photo credit with a working link.
 
-## Reviewing words and photos
+### Photo credits in the game
 
-Open the admin page: **https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html**
+Each photo's credit is printed in fine print below the photo, for example "Photo by Jane Doe on Unsplash" or "Wikimedia Commons". In the game the credit is plain text, not a link: the whole card is the answer button, so a tap anywhere on it, including on the credit, only answers the question and can never open a web page. The tappable links are in the grown-ups panel's word bank, behind the press-and-hold lock, and in [CREDITS.md](CREDITS.md).
 
-1. Paste a fine-grained GitHub token for this repository (Contents and Actions: read and write). It stays in that browser.
-2. Every word is kept unless you press **Delete** on it (press again to undo). Tap a photo to see it large.
-3. **New photo** uploads a replacement, cropped to a 400 × 400 square. The old photo is deleted when the next version is built.
-4. **Add credit** takes the photo credit and link. Paste it as the photo site gives it (Unsplash's "copy attribution" works; the link is picked out). In the next version the credit shows in fine print below the photo, and the word bank in the grown-ups panel shows the full link.
-5. **Save** commits everything to `next/changes.json` and new photos to `next/img/`. The app does not change yet, and you can carry on later.
-6. **Build next version** runs the *Apply next version* workflow: deleted words lose their photo and voice clips, new photos replace the old ones, credits are added to the words and to `CREDITS.md`, the commit is tagged `v<date>` and a new APK is built. The applied list is kept in `next/applied/`.
+## The admin page
+
+**https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html**
+
+The admin page is where the word list is looked after. It works on a phone or a computer and saves straight to this repository. Nothing in the app changes until you build the next version.
+
+1. **Connect.** Paste a fine-grained GitHub token for this repository with Contents and Actions set to read and write. It stays in that browser only.
+2. **Keep or delete.** Every word is kept unless you press **Delete** on it (press again to undo). Tap a photo to see it large.
+3. **New photo.** Upload a replacement; it is cropped to a 400 × 400 square. The old photo is deleted when the next version is built.
+4. **Credits.** **Add credit** takes the credit and its link. Paste it as the photo site gives it (Unsplash's "copy attribution" works and the link is picked out). A filter lists new photos that still need a credit.
+5. **Add a word.** **+ Add a word** at the top asks for the word, the line the voice says when it is tapped by mistake (filled in for you), categories picked from the catalogue of existing ones (or a new one typed in), up to three short facts, a photo and its credit. The voice for new words is recorded when the next version is built.
+6. **Save.** Commits the review to `next/changes.json`, new photos to `next/img/` and photos for new words to `next/new/`. You can save often and carry on later.
+7. **Build next version.** Runs the *Apply next version* workflow: new words are added and their voice recorded, deleted words lose their photo and voice clips, new photos replace old ones, credits are added to the words and to `CREDITS.md`, the commit is tagged `v<date>` and a new APK is built. What was applied is kept in `next/applied/`.
 
 ## What is inside
 
 | Item | Count |
 |---|---|
-| Words, each with a photo | 990 (983 in play) |
-| Categories per word | 3 to 6 |
-| Fact sentences per word | 3 |
-| Recorded voice clips | 4,962 |
-| Background photos | 7 |
+| Words, each with a real photo and a credit | about 625 after the December 2026 review |
+| Categories per word | 3 to 6, from a catalogue of about 250 |
+| Facts per word | up to 3 |
+| Voice clips per word | a question, a naming line and one per fact |
+| Background photos | 7 (optional) |
 
 The look is a bright cartoon day: sky, sun, drifting clouds and green hills, white photo cards with blue frames and a magenta word banner.
 
-Each word has five clips: the question, a naming line and three facts. The naming line fits the word: "This is an apple", "These are grapes", "This is rice", "This is the sky". The clips use the Microsoft neural voice "Jenny", a friendly female voice: questions at about 125 words a minute, cheers a little livelier and facts a little slower. If a clip is ever missing, the phone's own text-to-speech voice reads the line instead.
+The naming line fits the word: "This is an apple", "These are grapes", "This is rice", "This is the sky". The clips use the Microsoft neural voice "Jenny", a friendly female voice: questions at about 125 words a minute, cheers a little livelier and facts a little slower. If a clip is ever missing, the phone's own text-to-speech voice reads the line instead.
 
 ## Project layout
 
@@ -77,8 +97,9 @@ Each word has five clips: the question, a naming line and three facts. The namin
 | `android/` | The Android project (Capacitor) |
 | `.github/workflows/build-apk.yml` | Builds the APK on every push to `main` |
 | `admin/index.html` | The word and photo review page (not part of the app) |
-| `next/` | Saved review: `changes.json` and new photos waiting for the next version |
+| `next/` | Saved review: `changes.json`, new photos (`img/`) and photos for new words (`new/`) waiting for the next version |
 | `tools/apply_next.py` | Applies the saved review; run by `.github/workflows/apply-next.yml` |
+| `tools/voice_new.py` | Records voice clips for words that have none (new words) |
 | `CREDITS.md` | Voice and photo credits |
 
 ### A word entry
@@ -86,7 +107,8 @@ Each word has five clips: the question, a naming line and three facts. The namin
 ```json
 {"w": "apple", "c": ["food", "fruits", "red things"],
  "s": ["An apple is a red fruit.", "An apple is crunchy and sweet.", "An apple makes you strong."],
- "a": "This is an apple.", "i": "apple.jpg"}
+ "a": "This is an apple.", "i": "apple.jpg",
+ "cr": {"t": "Photo by Jane Doe on Unsplash", "u": "https://unsplash.com/photos/…"}}
 ```
 
 ## Building
@@ -105,12 +127,12 @@ The APK appears at `android/app/build/outputs/apk/debug/app-debug.apk`. It is a 
 
 ## Changing things
 
-- **Add or change a word:** add its entry to `www/words.json`, a photo to `www/img/` and its five clips to `www/audio/`. Without clips the phone's own voice is used.
+- **Add, delete or change words and photos:** use the admin page.
 - **Keep two look-alike words apart:** add them as a group to the `LOOKALIKE` list in `www/index.html`.
 - **Change the backgrounds:** replace the files in `www/bg/` and update the `BGS` list in `www/index.html` if the count changes.
 
 ## Credits and rights
 
-Photos come from ImageNet sample images, the Fruits-360 set, Wikipedia and Wikimedia Commons, iNaturalist, Unsplash and the owner's own pictures. The voice is a Microsoft Edge neural voice. Details are in [CREDITS.md](CREDITS.md).
+Photos come from Unsplash, Wikimedia Commons and Wikipedia, iNaturalist, ImageNet sample images, the Fruits-360 set and the owner's own pictures. Each photo's credit is stored with the word and shown below the photo. The voice is a Microsoft Edge neural voice. Details are in [CREDITS.md](CREDITS.md).
 
 The photos are fine for play at home. Check the rights for each image before publishing the app in a store.

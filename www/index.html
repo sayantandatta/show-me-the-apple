@@ -73,6 +73,9 @@ body.photos #bg,body.photos #bg2{display:block}
 .stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
 .board{--cols:2;--rows:2;width:min(100cqw,calc(100cqh * var(--cols) / var(--rows)));aspect-ratio:var(--cols)/var(--rows);display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:clamp(10px,3cqw,20px);padding:4px 4px 10px}
 .board.six{--rows:3}
+/* three pictures: two on top, one centred below; in a row when the phone is on its side */
+.board.three .tile:nth-child(3){grid-column:1/-1;justify-self:center;width:calc((100% - clamp(10px,3cqw,20px))/2)}
+@media (orientation:landscape){.board.three{--cols:3;--rows:1}.board.three .tile:nth-child(3){grid-column:auto;width:auto}}
 @media (orientation:landscape){.board.six{--cols:3;--rows:2}}
 .tile{border:5px solid var(--blue);padding:5px;border-radius:clamp(16px,4.4cqw,28px);background:#fff;box-shadow:0 6px 0 var(--blue-d);position:relative;min-width:0;min-height:0;transition:transform .15s ease,opacity .25s ease,box-shadow .2s ease,border-color .2s}
 .tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:clamp(10px,3cqw,20px);pointer-events:none;-webkit-user-drag:none;user-select:none}
@@ -198,7 +201,7 @@ body.photos #bg,body.photos #bg2{display:block}
     <div class="row"><label id="lvLab">Level</label>
       <div class="seg" role="group" aria-labelledby="lvLab"><button data-level="easy" aria-pressed="true">Easy: same group</button><button data-level="hard" aria-pressed="false">Hard: mixed</button></div></div>
     <div class="row"><label id="tiLab">Pictures</label>
-      <div class="seg" role="group" aria-labelledby="tiLab"><button data-tiles="4" aria-pressed="true">4</button><button data-tiles="6" aria-pressed="false">6</button></div></div>
+      <div class="seg" role="group" aria-labelledby="tiLab"><button data-tiles="3" aria-pressed="true">3</button><button data-tiles="4" aria-pressed="false">4</button><button data-tiles="6" aria-pressed="false">6</button></div></div>
     <div class="row"><label id="liLab">Rounds per go</label>
       <div class="seg" role="group" aria-labelledby="liLab"><button data-limit="10">10</button><button data-limit="20">20</button><button data-limit="0">No limit</button></div></div>
     <div class="row"><label id="faLab">Facts</label>
@@ -245,7 +248,7 @@ const groupOf={};LOOKALIKE.forEach((g,i)=>g.forEach(w=>(groupOf[w]??=[]).push(i)
 const clash=(a,b)=>a===b||(groupOf[a]&&groupOf[b]&&groupOf[a].some(i=>groupOf[b].includes(i)));
 
 let WORDS=[],PLAY=[],byCat={};
-const state={level:"easy",tiles:4,stars:0,limit:20,facts:3,scene:"cartoon"};
+const state={level:"easy",tiles:3,stars:0,limit:20,facts:3,scene:"cartoon"};
 /* Photos kept in the word bank but left out of the game because they are hard to recognise. */
 const RETIRED=new Set(["airport","statue","sea","harmonium","king","hair","head"]);
 let round=null,busy=true,recent=[],wrongs=0,started=false,played=0,rounds=0,firsts=0,goRounds=0,celebrating=false,skipNow=null,skipAt=0;
@@ -283,7 +286,7 @@ const BGS=[1,2,3,4,5,6,7];let bgNow=0,bgTop=false;
 function nextBg(){if(state.scene!=="photos")return;let n;do{n=BGS[Math.floor(Math.random()*BGS.length)]}while(n===bgNow);bgNow=n;
   const im=new Image();im.onload=()=>{const show=document.getElementById(bgTop?"bg":"bg2"),hide=document.getElementById(bgTop?"bg2":"bg");
     show.style.backgroundImage="url(bg/"+n+".jpg)";show.style.opacity=1;hide.style.opacity=0;bgTop=!bgTop};im.src="bg/"+n+".jpg"}
-try{const s=JSON.parse(localStorage.getItem("showme-settings")||"{}");if(s.level==="hard")state.level="hard";if(s.tiles===6)state.tiles=6;
+try{const s=JSON.parse(localStorage.getItem("showme-settings")||"{}");if(s.level==="hard")state.level="hard";if(s.v===2&&[3,4,6].includes(s.tiles))state.tiles=s.tiles;  /* older settings predate the three-picture default */
   if([0,10,20].includes(s.limit))state.limit=s.limit;if([0,1,3].includes(s.facts))state.facts=s.facts;if(s.scene==="photos")state.scene="photos"}catch(e){}
 function paintScene(){document.body.classList.toggle("photos",state.scene==="photos");if(state.scene==="photos"&&!bgNow)nextBg()}
 paintScene();
@@ -350,7 +353,7 @@ async function newRound(){
   round=chooseRound(PLAY,byCat,state.level,state.tiles,recent);
   recent.push(round.target.w);if(recent.length>40)recent.shift();
   await preload(round.tiles);
-  const b=$("board");b.className="board"+(state.tiles===6?" six":"");b.textContent="";
+  const b=$("board");b.className="board"+(state.tiles===6?" six":state.tiles===3?" three":"");b.textContent="";
   round.tiles.forEach(w=>{const t=document.createElement("button");t.className="tile";t.setAttribute("aria-label",w.w);
     const im=document.createElement("img");im.src="img/"+w.i;im.alt="";im.draggable=false;t.appendChild(im);
     /* the credit is plain text here: the whole card is the answer button, and a link would take a toddler out of the game */
@@ -369,7 +372,7 @@ async function tap(w,el){
     const ci=Math.floor(Math.random()*PRAISE.length);
     const parts=[state.stars%JAR===0?["c/five","Five stars! You're a superstar!"]:["c/"+ci,PRAISE[ci]]];
     /* a fact only some of the time, so rounds stay quick */
-    if(state.facts&&goRounds%state.facts===0){const fi=Math.floor(Math.random()*w.s.length);parts.push(["f/"+key(w)+"-"+(fi+1),w.s[fi]]);$("capSmall").textContent=w.s[fi]}
+    if(state.facts&&goRounds%state.facts===0&&w.s&&w.s.length){const fi=Math.floor(Math.random()*w.s.length);parts.push(["f/"+key(w)+"-"+(fi+1),w.s[fi]]);$("capSmall").textContent=w.s[fi]}
     else $("capSmall").textContent="";
     played++;if(played%20===0)nextBg();
     /* a tap anywhere after a moment skips ahead, so the game never seems stuck */
@@ -400,7 +403,7 @@ function paintSettings(){
   document.querySelectorAll("[data-facts]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.facts===state.facts)));
   document.querySelectorAll("[data-scene]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scene===state.scene)));
   paintScene();
-  try{localStorage.setItem("showme-settings",JSON.stringify({level:state.level,tiles:state.tiles,limit:state.limit,facts:state.facts,scene:state.scene}))}catch(e){}
+  try{localStorage.setItem("showme-settings",JSON.stringify({v:2,level:state.level,tiles:state.tiles,limit:state.limit,facts:state.facts,scene:state.scene}))}catch(e){}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-level],[data-tiles],[data-limit],[data-facts],[data-scene]");if(!b)return;const d=b.dataset;
   if(d.level)state.level=d.level;else if(d.tiles)state.tiles=+d.tiles;else if(d.limit!=null)state.limit=+d.limit;else if(d.facts!=null)state.facts=+d.facts;else state.scene=d.scene;paintSettings()});
@@ -426,7 +429,9 @@ holdable($("againBtn"),()=>{$("done").hidden=true;speakToken++;hush();started=tr
 /* ---------- grown-ups panel and word bank ---------- */
 let shown=0,filtered=[];
 function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u||""}}
-function creditLine(c){return [c.t,c.u&&host(c.u)].filter(Boolean).join(" · ")}
+/* "Photo by … on Unsplash" already names the site, so the address is only added when the text does not */
+function creditLine(c){const h=c.u?host(c.u):"",site=h.split(".").slice(-2,-1)[0]||"";
+  return [c.t,h&&!(c.t||"").toLowerCase().includes(site.toLowerCase())?h:""].filter(Boolean).join(" · ")}
 function rowFor(w){const li=document.createElement("li");
   if(w.i){const im=document.createElement("img");im.loading="lazy";im.src="img/"+w.i;im.alt="";li.appendChild(im)}else{const p=document.createElement("div");p.className="ph";p.textContent="no photo yet";li.appendChild(p)}
   const d=document.createElement("div");const s=document.createElement("strong");s.textContent=w.w;d.appendChild(s);
@@ -449,7 +454,7 @@ addEventListener("claude:export",e=>{try{e.detail.setRows("#wl",WORDS.map(w=>({W
 /* ---------- boot ---------- */
 function start(saved){
   if(saved&&saved.level)state.level=saved.level==="hard"?"hard":"easy";
-  if(saved&&saved.tiles)state.tiles=saved.tiles===6?6:4;
+  if(saved&&[3,4,6].includes(saved.tiles))state.tiles=saved.tiles;
   if(saved&&saved.stars){state.stars=saved.stars|0}
   paintJar();
   paintSettings();

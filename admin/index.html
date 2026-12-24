@@ -58,6 +58,15 @@ main{padding:14px;max-width:1400px;margin:0 auto}
 .box textarea,.box input[type=url]{border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;font:inherit}
 .box textarea{min-height:72px;resize:vertical}
 .box label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.picked{font-size:13px;color:var(--ink)}
+.box input[type=text]{border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;font:inherit}
+.addph{display:flex;gap:10px;align-items:center}
+.addph img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.tag.added{background:#E6F0FF;border-color:var(--blue);color:var(--blue-d)}
+.err{color:var(--del);font-size:13px;margin:0}
 .preview{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 .more{display:block;margin:16px auto}
@@ -83,6 +92,7 @@ main{padding:14px;max-width:1400px;margin:0 auto}
 <header>
   <div class="bar">
     <h1>Word admin</h1>
+    <button class="btn primary" id="addBtn">+ Add a word</button>
     <div class="counts" id="counts"></div>
   </div>
   <div class="bar">
@@ -93,6 +103,7 @@ main{padding:14px;max-width:1400px;margin:0 auto}
       <option value="new">New photo</option>
       <option value="nocredit">New photo, no credit yet</option>
       <option value="credit">Has a credit</option>
+      <option value="added">New words</option>
       <option value="out">Out of play</option>
     </select>
     <button class="btn primary" id="saveBtn" disabled>Save</button>
@@ -130,6 +141,21 @@ main{padding:14px;max-width:1400px;margin:0 auto}
   <div class="row"><button class="btn" id="vClose">Close</button></div>
 </div></div>
 
+<div class="sheet" id="addDlg" hidden><div class="box">
+  <h2 id="addTitle">Add a word</h2>
+  <label>Word<input type="text" id="aWord" placeholder="giraffe" autocomplete="off"></label>
+  <label>What the voice says when this picture is tapped by mistake<input type="text" id="aName" placeholder="This is a giraffe."></label>
+  <div><b>Categories</b> <span class="note">pick at least one, so Easy rounds can use it</span>
+    <input type="search" id="aCatQ" placeholder="Find a category, or type a new one and press Enter" style="width:100%;margin:6px 0">
+    <div class="chips" id="aCats"></div><p class="picked" id="aPicked"></p></div>
+  <label>Three short facts (optional, read after a right answer)<input type="text" id="aS1" placeholder="Fact 1, for example: A giraffe has a long neck."><input type="text" id="aS2" placeholder="Fact 2"><input type="text" id="aS3" placeholder="Fact 3"></label>
+  <div><b>Photo</b><div class="addph"><img id="aImg" alt=""><button class="btn" id="aPhoto">Choose a photo</button></div></div>
+  <label>Photo credit (optional; paste it as the site gives it)<textarea id="aCr" placeholder="Photo by Jane Doe on Unsplash"></textarea></label>
+  <label>Credit link<input type="url" id="aCrLink" placeholder="https://unsplash.com/photos/…"></label>
+  <p class="err" id="aErr" hidden></p>
+  <div class="row"><button class="btn" id="aNo">Cancel</button><button class="btn primary" id="aYes">Add word</button></div>
+</div></div>
+
 <div class="sheet" id="credit" hidden><div class="box">
   <h2 id="crTitle">Photo credit</h2>
   <p class="note">Paste the credit as the photo site gives it, for example Unsplash's "Photo by … on Unsplash". The link is picked out for you. It will show in fine print below the photo in the next version.</p>
@@ -156,7 +182,7 @@ let TOKEN="";try{TOKEN=localStorage.getItem("sma-admin-token")||""}catch(e){}
 
 /* saved = what is in the repository; draft = what you have changed here and not yet saved */
 /* Every word is kept unless it is marked "delete". Credits are {t: text, u: link}, keyed by word. */
-let WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{},credits:{}},draft={decisions:{},replace:{},credits:{}},pending={},shown=60,pickFor=null,crFor=null;
+let BASE=[],WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{},credits:{},add:{}},draft={decisions:{},replace:{},credits:{},add:{}},pending={},shown=60,pickFor=null,crFor=null;
 const slug=w=>w.i.replace(/\.jpg$/,"");
 
 function setStatus(t,err){$("status").textContent=t;$("status").classList.toggle("err",!!err)}
@@ -176,11 +202,11 @@ async function load(){
   setStatus("Loading the word list…");
   try{
     const [wj,cj,html]=await Promise.all([raw("www/words.json"),raw(CHANGES),raw("www/index.html")]);
-    WORDS=JSON.parse(wj).sort((a,b)=>a.w.localeCompare(b.w));
+    BASE=JSON.parse(wj);
     const m=html&&html.match(/const RETIRED=new Set\((\[[^\]]*\])\)/);RETIRED=new Set(m?JSON.parse(m[1]):[]);
     const c=cj?JSON.parse(cj):{};
     const dels={};for(const k in (c.decisions||{}))if(c.decisions[k]==="delete")dels[k]="delete";  /* older saves also listed "keep" */
-    saved={decisions:dels,replace:c.replace||{},credits:c.credits||{}};
+    saved={decisions:dels,replace:c.replace||{},credits:c.credits||{},add:c.add||{}};
     draft=JSON.parse(JSON.stringify(saved));pending={};
     setStatus(cj?"Loaded. Last saved "+new Date(c.updated).toLocaleString()+".":"Loaded. Nothing saved yet.");
   }catch(e){
@@ -194,11 +220,13 @@ $("signOut").onclick=()=>{if(dirty()&&!confirm("You have unsaved changes. Forget
 
 /* ---------- state helpers ---------- */
 const decision=s=>draft.decisions[s]==="delete"?"delete":"";
-const credit=s=>draft.credits[s];
-const hasNew=s=>!!(pending[s]||draft.replace[s]);
+/* a credit saved here wins; otherwise the one already in the app (photo sources) */
+const credit=s=>{if(draft.credits[s])return draft.credits[s];if(draft.replace[s]||pending[s])return null;const w=BASE.find(x=>x.i===s+".jpg");return w&&w.cr||null};
+const hasNew=s=>!draft.add[s]&&!!(pending[s]||draft.replace[s]);
 function dirty(){return Object.keys(pending).length>0||JSON.stringify(draft)!==JSON.stringify(saved)}
 function photoUrl(w){const s=slug(w);
   if(pending[s])return pending[s].url;
+  if(w.isNew)return RAW+(draft.add[s].file||"")+"?v="+(draft.add[s].sha||"").slice(0,8);
   if(draft.replace[s])return RAW+draft.replace[s].file+"?v="+draft.replace[s].sha.slice(0,8);
   return RAW+"www/img/"+w.i}
 
@@ -207,9 +235,13 @@ function matches(w){
   const q=$("q").value.trim().toLowerCase(),f=$("filter").value,s=slug(w),d=decision(s);
   if(q&&!(w.w.toLowerCase().includes(q)||w.c.some(c=>c.toLowerCase().includes(q))))return false;
   if(f==="delete")return d==="delete";if(f==="new")return hasNew(s);
-  if(f==="nocredit")return hasNew(s)&&!credit(s);if(f==="credit")return !!credit(s);if(f==="out")return RETIRED.has(w.w);return true;
+  if(f==="nocredit")return hasNew(s)&&!credit(s);if(f==="credit")return !!credit(s);if(f==="added")return !!w.isNew;if(f==="out")return RETIRED.has(w.w);return true;
 }
+/* the list shows the app's words plus the new words waiting for the next version */
+function mergeWords(){WORDS=BASE.concat(Object.entries(draft.add).map(([s,a])=>({...a,i:s+".jpg",isNew:true}))).sort((a,b)=>a.w.localeCompare(b.w))}
+function catalogue(){const m={};BASE.forEach(w=>w.c.forEach(c=>m[c]=(m[c]||0)+1));Object.values(draft.add).forEach(a=>a.c.forEach(c=>m[c]=(m[c]||0)+1));return Object.keys(m).sort((a,b)=>m[b]-m[a]||a.localeCompare(b))}
 function render(){
+  mergeWords();
   const list=WORDS.filter(matches),g=$("grid");g.innerHTML="";
   list.slice(0,shown).forEach(w=>g.appendChild(card(w)));
   $("empty").hidden=list.length>0;$("moreBtn").hidden=list.length<=shown;
@@ -228,16 +260,20 @@ function card(w){
   el.querySelector("strong").textContent=w.w;el.querySelector(".cats").textContent=w.c.join(" · ");
   if(hasNew(s)){const t=document.createElement("span");t.className="tag new";t.textContent=pending[s]?"New photo, not saved":"New photo";el.querySelector(".ph").appendChild(t);
     const u=document.createElement("button");u.className="undo";u.textContent="Use the original photo";u.onclick=()=>undoPhoto(s);el.querySelector(".acts").appendChild(u)}
+  if(w.isNew){const t=document.createElement("span");t.className="tag added";t.textContent="New word";el.querySelector(".ph").appendChild(t);
+    const x=el.querySelector(".d");x.textContent="Remove this new word";x.onclick=()=>removeAdd(s);
+    el.querySelector(".up").textContent="Edit";el.querySelector(".up").onclick=()=>openAdd(s);
+    const u=el.querySelector(".undo");if(u)u.remove();return el}
   if(RETIRED.has(w.w)){const t=document.createElement("span");t.className="tag out";t.textContent="Out of play";el.querySelector(".ph").appendChild(t)}
   const x=el.querySelector(".d");x.setAttribute("aria-pressed",d==="delete");x.textContent=d?"Marked for delete · undo":"Delete";
   x.onclick=()=>toggleDelete(s);
   el.querySelector(".up").onclick=()=>{pickFor=s;$("file").value="";$("file").click()};
   return el;
 }
-function refresh(s){const old=document.querySelector('.card[data-s="'+CSS.escape(s)+'"]');const w=WORDS.find(x=>slug(x)===s);if(old&&w)old.replaceWith(card(w));counts()}
+function refresh(s){mergeWords();const old=document.querySelector('.card[data-s="'+CSS.escape(s)+'"]');const w=WORDS.find(x=>slug(x)===s);if(old&&w)old.replaceWith(card(w));counts()}
 function counts(){
-  const n=WORDS.length,del=Object.keys(draft.decisions).length,nw=WORDS.filter(w=>hasNew(slug(w))).length,nc=Object.keys(draft.credits).length;
-  $("counts").innerHTML="<span><b>"+(n-del)+"</b> kept</span><span><b>"+del+"</b> to delete</span><span><b>"+nw+"</b> new photos</span><span><b>"+nc+"</b> credits</span>";
+  const na=Object.keys(draft.add).length,n=WORDS.length,del=Object.keys(draft.decisions).length,nw=WORDS.filter(w=>hasNew(slug(w))).length,nc=Object.keys(draft.credits).length;
+  $("counts").innerHTML="<span><b>"+(n-del)+"</b> kept</span><span><b>"+del+"</b> to delete</span><span><b>"+nw+"</b> new photos</span><span><b>"+nc+"</b> credits</span>"+(na?"<span><b>"+na+"</b> new words</span>":"");
   const dt=dirty();$("saveBtn").disabled=!dt;$("saveBtn").textContent=dt?"Save":"Saved";
 }
 function toggleDelete(s){if(draft.decisions[s])delete draft.decisions[s];else draft.decisions[s]="delete";refresh(s)}
@@ -275,6 +311,60 @@ function undoPhoto(s){if(pending[s]){URL.revokeObjectURL(pending[s].url);delete 
 $("q").oninput=()=>{shown=60;render()};$("filter").onchange=()=>{shown=60;render()};
 $("moreBtn").onclick=()=>{shown+=60;render()};
 
+/* ---------- new words ---------- */
+let addFor=null,addCats=[],addBlob=null;
+const toSlug=t=>t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function naming(word){const w=word.trim().toLowerCase();if(!w)return "";const an=/^[aeiou]/i.test(w)?"an":"a";return /s$/i.test(w)&&!/ss$/i.test(w)?"These are "+w+".":"This is "+an+" "+w+"."}
+function openAdd(s){
+  addFor=s||null;const a=s?draft.add[s]:null;addBlob=null;
+  $("addTitle").textContent=a?"Edit new word":"Add a word";$("aYes").textContent=a?"Save changes":"Add word";
+  $("aWord").value=a?a.w:"";$("aName").value=a?a.a:"";$("aName").dataset.auto=a?"":"1";
+  [$("aS1").value,$("aS2").value,$("aS3").value]=a?[a.s[0]||"",a.s[1]||"",a.s[2]||""]:["","",""];
+  addCats=a?a.c.slice():[];$("aCatQ").value="";
+  const cr=s?draft.credits[s]:null;$("aCr").value=cr?cr.t:"";$("aCrLink").value=cr?cr.u:"";
+  $("aImg").src=s?(pending[s]?pending[s].url:photoUrl(WORDS.find(x=>slug(x)===s))):"";$("aImg").style.visibility=s?"visible":"hidden";
+  $("aErr").hidden=true;paintCats();$("addDlg").hidden=false;$("aWord").focus();
+}
+function paintCats(){
+  const q=$("aCatQ").value.trim().toLowerCase(),box=$("aCats");box.innerHTML="";
+  const all=catalogue();addCats.forEach(c=>{if(!all.includes(c))all.unshift(c)});
+  all.filter(c=>!q||c.toLowerCase().includes(q)||addCats.includes(c)).slice(0,120).forEach(c=>{
+    const b=document.createElement("button");b.type="button";b.textContent=c;b.setAttribute("aria-pressed",addCats.includes(c));
+    b.onclick=()=>{addCats=addCats.includes(c)?addCats.filter(x=>x!==c):addCats.concat(c);paintCats()};box.appendChild(b)});
+  $("aPicked").textContent=addCats.length?"Picked: "+addCats.join(", "):"No category picked yet.";
+}
+$("addBtn").onclick=()=>openAdd();
+$("aCatQ").oninput=paintCats;
+$("aCatQ").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const c=$("aCatQ").value.trim().toLowerCase();if(c&&!addCats.includes(c))addCats.push(c);$("aCatQ").value="";paintCats()}};
+$("aWord").oninput=()=>{if($("aName").dataset.auto)$("aName").value=naming($("aWord").value)};
+$("aName").oninput=()=>{$("aName").dataset.auto=""};
+$("aPhoto").onclick=()=>{pickFor="__add__";$("file").value="";$("file").click()};
+$("aCr").addEventListener("paste",e=>{
+  const h=e.clipboardData&&e.clipboardData.getData("text/html");
+  if(h&&/<a\s/i.test(h)){e.preventDefault();const d=new DOMParser().parseFromString(h,"text/html");const l=[...d.querySelectorAll("a[href]")].map(a=>a.href).filter(x=>/^https?:/.test(x));
+    $("aCr").value=d.body.textContent.replace(/\s+/g," ").trim();if(l.length)$("aCrLink").value=cleanUrl(l[l.length-1]);return}
+  setTimeout(()=>{const p=splitCredit($("aCr").value);if(p.u){$("aCr").value=p.t;if(!$("aCrLink").value)$("aCrLink").value=cleanUrl(p.u)}},0)});
+$("aNo").onclick=()=>$("addDlg").hidden=true;
+$("aYes").onclick=()=>{
+  const w=$("aWord").value.trim().toLowerCase(),s=toSlug(w),err=t=>{$("aErr").textContent=t;$("aErr").hidden=false};
+  if(!w)return err("Type the word.");
+  if(BASE.some(x=>x.w===w||slug(x)===s))return err("“"+w+"” is already in the app.");
+  if(draft.add[s]&&s!==addFor)return err("“"+w+"” is already in your new words.");
+  if(!addCats.length)return err("Pick at least one category.");
+  if(!addBlob&&!(addFor&&(pending[addFor]||draft.add[addFor].file)))return err("Choose a photo.");
+  const u=$("aCrLink").value.trim();if(u&&!/^https?:\/\//.test(u))return err("The credit link must start with http:// or https://");
+  const old=addFor?draft.add[addFor]:null;
+  if(addFor&&addFor!==s){/* renamed: move everything to the new key */
+    if(pending[addFor]){pending[s]=pending[addFor];delete pending[addFor]}delete draft.add[addFor];delete draft.credits[addFor]}
+  draft.add[s]={w,c:addCats.slice(),s:[$("aS1").value,$("aS2").value,$("aS3").value].map(x=>x.trim()).filter(Boolean),a:$("aName").value.trim()||naming(w),
+    file:old&&old.file&&addFor===s?old.file:"",sha:old&&old.sha&&addFor===s?old.sha:""};
+  if(addBlob){if(pending[s])URL.revokeObjectURL(pending[s].url);pending[s]={blob:addBlob,url:URL.createObjectURL(addBlob)};draft.add[s].file="";draft.add[s].sha=""}
+  const t=$("aCr").value.trim();if(t||u)draft.credits[s]={t,u};else delete draft.credits[s];
+  $("addDlg").hidden=true;$("q").value=w;$("filter").value="all";shown=60;render();
+  setStatus("Added “"+w+"”. Press Save to keep it.");
+};
+function removeAdd(s){if(!confirm("Remove the new word “"+draft.add[s].w+"”?"))return;if(pending[s]){URL.revokeObjectURL(pending[s].url);delete pending[s]}delete draft.add[s];delete draft.credits[s];render()}
+
 /* ---------- photo upload: square crop to 400 × 400, the size the app uses ---------- */
 $("file").onchange=async()=>{
   const f=$("file").files[0],s=pickFor;if(!f||!s)return;
@@ -284,6 +374,7 @@ $("file").onchange=async()=>{
     const x=c.getContext("2d");x.imageSmoothingQuality="high";
     x.drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,400,400);
     const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));
+    if(s==="__add__"){addBlob=blob;$("aImg").src=URL.createObjectURL(blob);$("aImg").style.visibility="visible";return}
     if(pending[s])URL.revokeObjectURL(pending[s].url);
     pending[s]={blob,url:URL.createObjectURL(blob)};
     const w=WORDS.find(x=>slug(x)===s);refresh(s);compare(w);
@@ -310,22 +401,24 @@ async function save(){
   try{
     for(let attempt=0;attempt<3;attempt++){
       const ref=await gh("/git/ref/heads/"+BRANCH),head=ref.object.sha,base=(await gh("/git/commits/"+head)).tree.sha;
-      const tree=[],rep={...draft.replace},keys=Object.keys(pending);
+      const tree=[],rep={...draft.replace},add=JSON.parse(JSON.stringify(draft.add)),keys=Object.keys(pending);
       for(let i=0;i<keys.length;i++){const s=keys[i];setStatus("Uploading photo "+(i+1)+" of "+keys.length+"…");
         const blob=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:await b64(pending[s].blob),encoding:"base64"})});
-        rep[s]={file:"next/img/"+s+".jpg",sha:blob.sha,at:new Date().toISOString()};
-        tree.push({path:rep[s].file,mode:"100644",type:"blob",sha:blob.sha})}
+        const file=(add[s]?"next/new/":"next/img/")+s+".jpg";
+        if(add[s]){add[s].file=file;add[s].sha=blob.sha}else rep[s]={file,sha:blob.sha,at:new Date().toISOString()};
+        tree.push({path:file,mode:"100644",type:"blob",sha:blob.sha})}
       /* photos taken back since the last save are removed from the folder */
       for(const s in saved.replace)if(!rep[s])tree.push({path:saved.replace[s].file,mode:"100644",type:"blob",sha:null});
-      const doc={app:REPO,for_version:"next",note:"Written by admin/index.html. Applied by the 'Apply next version' workflow.",updated:new Date().toISOString(),decisions:draft.decisions,replace:rep,credits:draft.credits};
+      for(const s in saved.add)if(saved.add[s].file&&!(add[s]&&add[s].file===saved.add[s].file))tree.push({path:saved.add[s].file,mode:"100644",type:"blob",sha:null});
+      const doc={app:REPO,for_version:"next",note:"Written by admin/index.html. Applied by the 'Apply next version' workflow.",updated:new Date().toISOString(),decisions:draft.decisions,replace:rep,credits:draft.credits,add};
       tree.push({path:CHANGES,mode:"100644",type:"blob",content:JSON.stringify(doc,null,1)+"\n"});
       const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:base,tree})});
-      const msg="Word review: "+Object.keys(draft.decisions).length+" to delete, "+Object.keys(rep).length+" new photos, "+Object.keys(draft.credits).length+" credits";
+      const msg="Word review: "+Object.keys(add).length+" new words, "+Object.keys(draft.decisions).length+" to delete, "+Object.keys(rep).length+" new photos, "+Object.keys(draft.credits).length+" credits";
       const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
       try{await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:JSON.stringify({sha:c.sha})})}
       catch(e){if(e.status===422&&attempt<2)continue;throw e}
       for(const s in pending)URL.revokeObjectURL(pending[s].url);
-      draft.replace=rep;pending={};saved=JSON.parse(JSON.stringify(draft));
+      draft.replace=rep;draft.add=add;pending={};saved=JSON.parse(JSON.stringify(draft));
       setStatus("Saved at "+new Date().toLocaleTimeString()+". Nothing changes in the app until you build the next version.");render();return;
     }
   }catch(e){setStatus("Save failed: "+e.message.slice(0,200),true);$("saveBtn").disabled=false}
@@ -336,9 +429,9 @@ window.addEventListener("beforeunload",e=>{if(dirty()){e.preventDefault();e.retu
 /* ---------- build: run the workflow that applies the saved list ---------- */
 $("buildBtn").onclick=()=>{
   if(dirty()){setStatus("Save your changes first, then build.",true);return}
-  const del=Object.keys(saved.decisions).length,nw=Object.keys(saved.replace).length,nc=Object.keys(saved.credits).length;
-  if(!del&&!nw&&!nc){setStatus("Nothing to apply yet: no deletions, new photos or credits are saved.",true);return}
-  $("cText").textContent="This deletes "+del+" word"+(del===1?"":"s")+" and swaps in "+nw+" new photo"+(nw===1?"":"s")+", adds "+nc+" credit"+(nc===1?"":"s")+", then builds a new APK (about 10 minutes).";
+  const del=Object.keys(saved.decisions).length,nw=Object.keys(saved.replace).length,nc=Object.keys(saved.credits).length,na=Object.keys(saved.add).length;
+  if(!del&&!nw&&!nc&&!na){setStatus("Nothing to apply yet: no deletions, new photos or credits are saved.",true);return}
+  $("cText").textContent=(na?"This adds "+na+" new word"+(na===1?"":"s")+" (with voice), ":"This ")+"deletes "+del+" word"+(del===1?"":"s")+" and swaps in "+nw+" new photo"+(nw===1?"":"s")+", adds "+nc+" credit"+(nc===1?"":"s")+", then builds a new APK (about 10 minutes).";
   $("confirm").hidden=false;
 };
 $("cNo").onclick=()=>$("confirm").hidden=true;
