@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-24T04:35:34.468Z",
+ "updated": "2026-12-24T04:47:05.157Z",
  "decisions": {
   "airport": "delete",
   "airship": "delete",
@@ -277,7 +277,51 @@
   "shawl": "delete",
   "shelf": "delete",
   "shoelace": "delete",
-  "shopping-cart": "delete"
+  "shopping-cart": "delete",
+  "shovel": "delete",
+  "sitar": "delete",
+  "skipping-rope": "delete",
+  "skis": "delete",
+  "skunk": "delete",
+  "sled": "delete",
+  "sleeping-bag": "delete",
+  "slug": "delete",
+  "smoothie": "delete",
+  "snow-leopard": "delete",
+  "snowflake": "delete",
+  "soap": "delete",
+  "spider-web": "delete",
+  "sponge": "delete",
+  "spring-roll": "delete",
+  "squid": "delete",
+  "stapler": "delete",
+  "starfruit": "delete",
+  "steam-engine": "delete",
+  "steering-wheel": "delete",
+  "stegosaurus": "delete",
+  "stick": "delete",
+  "stick-insect": "delete",
+  "sticker": "delete",
+  "stingray": "delete",
+  "stork": "delete",
+  "submarine": "delete",
+  "sugar": "delete",
+  "sunflower-seeds": "delete",
+  "sunset": "delete",
+  "surfboard": "delete",
+  "sushi": "delete",
+  "sweatshirt": "delete",
+  "swim-ring": "delete",
+  "swordfish": "delete",
+  "tabla": "delete",
+  "tablet": "delete",
+  "taco": "delete",
+  "tadpole": "delete",
+  "tamarind": "delete",
+  "tambourine": "delete",
+  "tangerine": "delete",
+  "tanker": "delete",
+  "tapir": "delete"
  },
  "replace": {
   "abacus": {
@@ -1049,6 +1093,56 @@
    "file": "next/img/shirt.jpg",
    "sha": "60b225b5e6019af87457ead0201aed4d69387c04",
    "at": "2026-12-24T04:35:34.468Z"
+  },
+  "shrimp": {
+   "file": "next/img/shrimp.jpg",
+   "sha": "dd50f4e81e3c60342f0a0dbacde8ae9759c5f7e6",
+   "at": "2026-12-24T04:46:59.256Z"
+  },
+  "snake": {
+   "file": "next/img/snake.jpg",
+   "sha": "e8a4c601cae35f5fbdf13f8b41c7f3dedf5766ec",
+   "at": "2026-12-24T04:46:59.769Z"
+  },
+  "snail": {
+   "file": "next/img/snail.jpg",
+   "sha": "118f7885683c807f19b61cb83d347704008d81b8",
+   "at": "2026-12-24T04:47:00.532Z"
+  },
+  "spider": {
+   "file": "next/img/spider.jpg",
+   "sha": "96a4ddc7b34a5995c1e73a919765296a26948b23",
+   "at": "2026-12-24T04:47:01.333Z"
+  },
+  "spoon": {
+   "file": "next/img/spoon.jpg",
+   "sha": "c5ac141535472c9372952d12fbd223bab6d79691",
+   "at": "2026-12-24T04:47:02.021Z"
+  },
+  "stove": {
+   "file": "next/img/stove.jpg",
+   "sha": "38f8ca2547674707b1cce0d4fa4895dee8977ebe",
+   "at": "2026-12-24T04:47:02.731Z"
+  },
+  "strawberry": {
+   "file": "next/img/strawberry.jpg",
+   "sha": "d5be1c190448d7d6852370ef0cd54edc1814b415",
+   "at": "2026-12-24T04:47:03.251Z"
+  },
+  "suitcase": {
+   "file": "next/img/suitcase.jpg",
+   "sha": "007b419f6eb9c7cbf33383e15fa82e4b080d65f6",
+   "at": "2026-12-24T04:47:04.027Z"
+  },
+  "sweet-potato": {
+   "file": "next/img/sweet-potato.jpg",
+   "sha": "7a3ba71a964b18aaeb580310613dcf339a5888f1",
+   "at": "2026-12-24T04:47:04.628Z"
+  },
+  "tea": {
+   "file": "next/img/tea.jpg",
+   "sha": "05c9b48a241facd82733f89e3629552cf6392b1a",
+   "at": "2026-12-24T04:47:05.157Z"
   }
  },
  "credits": {
@@ -1655,6 +1749,46 @@
   "shirt": {
    "t": "Photo by Nimble Made on Unsplash",
    "u": "https://unsplash.com/photos/white-button-up-shirt-on-clothes-hanger-hMMXhKSZk7k"
+  },
+  "shrimp": {
+   "t": "Photo by note thanun on Unsplash",
+   "u": "https://unsplash.com/photos/a-close-up-of-a-small-orange-animal-in-the-sand-lcq5uwE_eXw"
+  },
+  "snake": {
+   "t": "Photo by The New York Public Library on Unsplash",
+   "u": "https://unsplash.com/photos/a-colorful-coral-snake-coiled-on-a-white-background-lYPgBQazBq8"
+  },
+  "snail": {
+   "t": "Photo by amirali mirhashemian on Unsplash",
+   "u": "https://unsplash.com/photos/brown-snail-on-green-grass-during-daytime-5TEN19lBTBI"
+  },
+  "spider": {
+   "t": "Photo by Aritras Saha on Unsplash",
+   "u": "https://unsplash.com/photos/a-black-and-white-photo-of-a-spider-5Hlo8_5ceYE"
+  },
+  "spoon": {
+   "t": "Photo by Anna Kumpan on Unsplash",
+   "u": "https://unsplash.com/photos/silver-spoon-on-white-table-sL1E3sUxcAs"
+  },
+  "stove": {
+   "t": "Photo by Callum Hill on Unsplash",
+   "u": "https://unsplash.com/photos/black-and-white-chess-pieces-on-black-and-silver-gas-stove-hWloR2p8GBk"
+  },
+  "strawberry": {
+   "t": "Photo by Moment InFocus on Unsplash",
+   "u": "https://unsplash.com/photos/a-single-ripe-red-strawberry-on-a-light-blue-background-zUHoDDrw0gk"
+  },
+  "suitcase": {
+   "t": "Photo by American Green Travel on Unsplash",
+   "u": "https://unsplash.com/photos/three-pieces-of-blue-luggage-sitting-next-to-each-other-ji5XMfO3dXY"
+  },
+  "sweet-potato": {
+   "t": "Photo by Daij on Unsplash",
+   "u": "https://unsplash.com/photos/sweet-potatoes-and-other-produce-are-for-sale-ho7FbFUy4gc"
+  },
+  "tea": {
+   "t": "Photo by Svitlana on Unsplash",
+   "u": "https://unsplash.com/photos/clear-glass-mug-with-brown-liquid-inside-eXw6CPGWwcg"
   }
  }
 }
