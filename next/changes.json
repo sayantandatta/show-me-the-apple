@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-23T18:20:31.945Z",
+ "updated": "2026-12-24T03:11:13.789Z",
  "decisions": {
   "abacus": "keep",
   "accordion": "keep",
@@ -574,16 +574,41 @@
   "oven": "keep",
   "owl": "keep",
   "ox": "keep",
-  "oyster": "keep",
+  "oyster": "delete",
   "paint": "keep",
-  "paint-roller": "keep",
+  "paint-roller": "delete",
   "paintbrush": "keep",
   "painting": "keep",
-  "pajamas": "keep",
-  "pakora": "keep",
+  "pajamas": "delete",
+  "pakora": "delete",
   "palace": "keep",
   "palm-tree": "keep",
-  "pancake": "keep"
+  "pancake": "keep",
+  "panda": "keep",
+  "paneer": "delete",
+  "papad": "delete",
+  "papaya": "keep",
+  "paper": "delete",
+  "parachute": "keep",
+  "paratha": "delete",
+  "parrot": "keep",
+  "passion-fruit": "keep",
+  "pasta": "keep",
+  "peach": "keep",
+  "peacock": "keep",
+  "peanut": "keep",
+  "pear": "keep",
+  "peas": "keep",
+  "pencil-case": "delete",
+  "persimmon": "delete",
+  "petrol-pump": "keep",
+  "phone": "keep",
+  "piano": "keep",
+  "pickle": "delete",
+  "pickup-truck": "delete",
+  "picture-frame": "delete",
+  "pie": "keep",
+  "pig": "keep"
  },
  "replace": {
   "abacus": {
@@ -1158,13 +1183,13 @@
   },
   "paintbrush": {
    "file": "next/img/paintbrush.jpg",
-   "sha": "7299e78a63855194ff1c882bb4f2118f86f9769e",
-   "at": "2026-12-23T18:20:29.653Z"
+   "sha": "5b00660f02531f31d8a03afb6edb09a5336eed40",
+   "at": "2026-12-24T03:11:05.412Z"
   },
   "painting": {
    "file": "next/img/painting.jpg",
-   "sha": "8184d700b645372785e0516c6a74b730f65f702d",
-   "at": "2026-12-23T18:20:30.443Z"
+   "sha": "99485a9c295d210a68174c370f39852fc671f464",
+   "at": "2026-12-24T03:11:06.286Z"
   },
   "pajamas": {
    "file": "next/img/pajamas.jpg",
@@ -1175,6 +1200,56 @@
    "file": "next/img/palm-tree.jpg",
    "sha": "db45fd28948573a1558de2931bddfbe563507558",
    "at": "2026-12-23T18:20:31.945Z"
+  },
+  "panda": {
+   "file": "next/img/panda.jpg",
+   "sha": "290296000a1b0ba89af1472a7fd3b36ad9058df1",
+   "at": "2026-12-24T03:11:07.261Z"
+  },
+  "papaya": {
+   "file": "next/img/papaya.jpg",
+   "sha": "048cbaad4bb3b26cd5d3d18b9dda21975fd8707b",
+   "at": "2026-12-24T03:11:07.777Z"
+  },
+  "parachute": {
+   "file": "next/img/parachute.jpg",
+   "sha": "729f041fd7f9557be3072f2daf83853582a1f40a",
+   "at": "2026-12-24T03:11:08.493Z"
+  },
+  "pasta": {
+   "file": "next/img/pasta.jpg",
+   "sha": "ca5f6650deec2f8d51dc838ee674070c59c2099f",
+   "at": "2026-12-24T03:11:09.060Z"
+  },
+  "peach": {
+   "file": "next/img/peach.jpg",
+   "sha": "52f9c250c52b0970c7cc6762bff4702caaff67cc",
+   "at": "2026-12-24T03:11:09.822Z"
+  },
+  "peacock": {
+   "file": "next/img/peacock.jpg",
+   "sha": "0554cb1ac4eee5eeac6ac18fa746cbffd0ef1034",
+   "at": "2026-12-24T03:11:10.600Z"
+  },
+  "pear": {
+   "file": "next/img/pear.jpg",
+   "sha": "c4a7f251dbd196917f8e2962d2aa9c1fdb367ab1",
+   "at": "2026-12-24T03:11:11.328Z"
+  },
+  "peas": {
+   "file": "next/img/peas.jpg",
+   "sha": "448acda7c412e3556a7e9dd73daf60e66419cdb6",
+   "at": "2026-12-24T03:11:12.104Z"
+  },
+  "pebble": {
+   "file": "next/img/pebble.jpg",
+   "sha": "47d698f670f52a396f691468916ca1ecd91976e9",
+   "at": "2026-12-24T03:11:12.820Z"
+  },
+  "pig": {
+   "file": "next/img/pig.jpg",
+   "sha": "da58ba55ffe1c34f1dd23db99752010dcdc03feb",
+   "at": "2026-12-24T03:11:13.788Z"
   }
  }
 }
