@@ -1,4 +1,4 @@
-# Show me the apple
+# Show Me
 
 A tap-the-picture word game for toddlers aged about 2½ to 3. A friendly voice says "Show me the apple", three real photos appear, and the child taps the right one. A right tap earns a chime, a flying star and a cheer; a wrong tap gently names the picture that was tapped and asks again.
 

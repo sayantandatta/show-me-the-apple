@@ -1,10 +1,10 @@
 # Notice for parents and guardians
 
-This is the notice shown when *Show me the apple* is first opened. A parent or guardian must press and hold **Agree** before the game starts. It can be read again from the grown-ups area of the app.
+This is the notice shown when *Show Me* is first opened. A parent or guardian must press and hold **Agree** before the game starts. It can be read again from the grown-ups area of the app.
 
 ## 1. Who this app is for
 
-Show me the apple is a word game for young children, about 2 to 5 years old. It is made to be played with a parent or guardian close by. Please stay with your child while they play.
+Show Me is a word game for young children, about 2 to 5 years old. It is made to be played with a parent or guardian close by. Please stay with your child while they play.
 
 ## 2. A learning aid, not professional advice
 

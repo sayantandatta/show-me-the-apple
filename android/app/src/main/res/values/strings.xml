@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Show me the apple</string>
-    <string name="title_activity_main">Show me the apple</string>
+    <string name="app_name">Show Me</string>
+    <string name="title_activity_main">Show Me</string>
     <string name="package_name">com.sayantandatta.showmetheapple</string>
     <string name="custom_url_scheme">com.sayantandatta.showmetheapple</string>
 </resources>

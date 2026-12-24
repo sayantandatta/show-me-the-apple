@@ -42,7 +42,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Show me the apple (latest build)
+          name: Show Me (latest build)
           body: "Android APK built from the latest commit. Download ShowMeTheApple.apk, open it on the phone or tablet, and allow installing from this source when asked."
           files: ShowMeTheApple.apk
           prerelease: false
