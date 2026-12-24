@@ -155,6 +155,18 @@ body.photos #bg,body.photos #bg2{display:block}
 .bye b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,9vw,48px);line-height:1.05;color:var(--ink);text-wrap:balance}
 .bye span{display:block;font-weight:700;margin-top:10px;color:var(--muted)}
 .bye .card{padding:26px 20px}
+/* the notice a parent or guardian must accept before the game opens */
+.terms{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px 14px;background:rgba(79,192,242,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.terms .card{width:min(560px,100%);max-height:100%;min-height:0;box-sizing:border-box;padding:16px 16px 16px;gap:10px;text-align:left;align-items:stretch}
+.terms h2{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;margin:0;color:var(--ink);text-align:center}
+.terms .sub{text-align:center;font-size:14px}
+.terms .txt{overflow:auto;-webkit-overflow-scrolling:touch;border:3px solid var(--line);border-radius:16px;padding:4px 14px 10px;background:#F7FBFE;min-height:0;flex:1;-webkit-user-select:text;user-select:text}
+.terms .txt h3{font-size:15.5px;margin:12px 0 2px;color:var(--ink);font-family:var(--body);font-weight:800}
+.terms .txt p{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:500;margin:0 0 4px}
+.terms .txt .tv{color:var(--muted);font-size:12.5px;margin-top:10px}
+.terms .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.terms .agree{background:var(--green);border-color:#fff;color:#fff;box-shadow:0 5px 0 var(--green-d);padding:12px 26px;font-size:18px}
+.terms .pill{padding:10px 20px}
 </style>
 <div class="bye" id="bye" hidden><div class="card"><b>Thank you for playing!</b><span id="byeScore"></span></div></div>
 <div class="done" id="done" hidden><div class="card">
@@ -165,6 +177,35 @@ body.photos #bg,body.photos #bg2{display:block}
     <button class="pill hold" id="againBtn" aria-label="Play again: press and hold"><svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="36" rx="18" pathLength="1"/></svg>Hold to play again</button>
     <button class="pill hold" id="exitBtn3" aria-label="Exit: press and hold"><svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="36" rx="18" pathLength="1"/></svg>Hold to exit</button>
   </div></div></div>
+<div class="terms" id="terms" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <h2 id="termsTitle">For parents and guardians</h2>
+  <p class="sub" id="termsSub">Please read this before your child plays.</p>
+  <div class="txt" id="termsTxt" tabindex="0">
+<h3>1. Who this app is for</h3>
+<p>Show me the apple is a word game for young children, about 2 to 5 years old. It is made to be played with a parent or guardian close by. Please stay with your child while they play.</p>
+<h3>2. A learning aid, not professional advice</h3>
+<p>The game is for fun and for building early vocabulary. It does not replace teaching, and it is not advice from a doctor, a speech therapist or any other professional. We make no promise about what any child will learn. If you are worried about your child's speech, hearing, sight or development, please speak to a qualified professional.</p>
+<h3>3. Screen time and supervision</h3>
+<p>Young children do best with short sessions. The game stops after a set number of rounds, which you can change in the grown-ups settings. You decide how, and for how long, your child uses this device, and you are responsible for that use.</p>
+<h3>4. Privacy</h3>
+<p>The app has no accounts, no adverts and no purchases. It does not collect, store or send any personal information about you or your child. Stars and settings are kept only on this device. The game works without an internet connection.</p>
+<h3>5. Links</h3>
+<p>The game screens have no links. The grown-ups area, opened by pressing and holding the lock, lists photo credits with links to other websites. Those websites are not ours and we are not responsible for what they show.</p>
+<h3>6. Photos, words and voice</h3>
+<p>The pictures are real photographs taken by other people and are credited to their owners. The voice is computer-generated. We try to keep every word, picture and fact correct and suitable for young children, but mistakes can happen. If you find something wrong or unsuitable, please tell us at github.com/sayantandatta/show-me-the-apple.</p>
+<h3>7. No warranty</h3>
+<p>The app is free and is provided "as is", without warranties of any kind. As far as the law allows, its makers are not liable for any loss or harm that comes from using it. Nothing here takes away rights that the law says cannot be taken away.</p>
+<h3>8. Your agreement</h3>
+<p>By choosing Agree you confirm that you are a parent or legal guardian aged 18 or over, that you have read this notice, and that you accept it for yourself and for the child who will play. If you do not agree, choose Exit.</p>
+<p class="tv">Notice version 1 · 24 December 2026</p>
+  </div>
+  <div class="acts" id="termsAsk">
+    <button class="pill" id="termsExit">Exit</button>
+    <button class="pill hold agree" id="termsAgree" aria-label="Agree: press and hold"><svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="36" rx="18" pathLength="1"/></svg>Hold to agree</button>
+  </div>
+  <div class="acts" id="termsRead" hidden><button class="pill" id="termsClose">Close</button></div>
+  <p class="sub" id="termsNote" hidden>Close this window to leave.</p>
+</div></div>
 <div class="cover" id="cover">
   <div class="card">
     <div class="banner">Show me the apple</div>
@@ -218,6 +259,7 @@ body.photos #bg,body.photos #bg2{display:block}
     <div class="row"><label id="scLab">Background</label>
       <div class="seg" role="group" aria-labelledby="scLab"><button data-scene="cartoon">Cartoon sky</button><button data-scene="photos">Your photos</button></div></div>
     <p class="facts">Easy shows pictures that share one category with the answer, such as four fruits. Hard mixes any objects. Look-alikes such as cup and mug never appear together. After the set number of rounds the game shows an "All done!" screen. The lock and exit buttons need a press and hold, so little fingers stay in the game.</p>
+    <div class="row"><button class="more" id="termsBtn" style="align-self:flex-start">Read the notice for parents and guardians</button></div>
     <h3>Word bank</h3>
     <p class="facts" id="bankFacts"></p>
     <div class="row"><input id="q" type="search" placeholder="Search a word or a category, such as fruits" aria-label="Search the word bank" autocomplete="off"></div>
@@ -434,6 +476,19 @@ function holdable(el,fn,ms=1200){let t=null;const end=()=>{clearTimeout(t);t=nul
   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}});
   el.addEventListener("contextmenu",e=>e.preventDefault())}
 holdable($("grownBtn"),()=>openPanel());
+
+/* ---------- the notice for parents: must be accepted once on this device, and again if its text changes ---------- */
+const TERMS_VERSION="1";
+function termsAccepted(){try{return localStorage.getItem("showme-terms")===TERMS_VERSION}catch(e){return false}}
+function showTerms(readOnly){$("termsAsk").hidden=!!readOnly;$("termsRead").hidden=!readOnly;$("termsNote").hidden=true;
+  $("termsSub").textContent=readOnly?"You agreed to this notice on this device.":"Please read this before your child plays. Then press and hold Agree.";
+  $("terms").hidden=false;$("termsTxt").scrollTop=0}
+holdable($("termsAgree"),()=>{try{localStorage.setItem("showme-terms",TERMS_VERSION)}catch(e){}$("terms").hidden=true});
+$("termsExit").addEventListener("click",()=>{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(NATIVE_APP&&A&&A.exitApp){try{A.exitApp();return}catch(e){}}$("termsNote").hidden=false});
+$("termsClose").addEventListener("click",()=>{$("terms").hidden=true});
+$("termsBtn").addEventListener("click",()=>showTerms(true));
+if(!termsAccepted())showTerms(false);
 ["exitBtn","exitBtn2","exitBtn3"].forEach(id=>holdable($(id),leave));
 holdable($("againBtn"),()=>{$("done").hidden=true;speakToken++;hush();started=true;goRounds=0;newRound()});
 

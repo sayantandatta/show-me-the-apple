@@ -7,8 +7,13 @@ A tap-the-picture word game for toddlers aged about 2½ to 3. A friendly voice s
 | **Download the Android app** | [ShowMeTheApple.apk](https://github.com/sayantandatta/show-me-the-apple/releases/download/latest/ShowMeTheApple.apk) |
 | **Admin page** (review words, photos and credits; add new words) | [raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html](https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html) |
 | **Photo and voice credits** | [CREDITS.md](CREDITS.md) |
+| **Notice for parents and guardians** (shown on first open) | [DISCLAIMER.md](DISCLAIMER.md) |
 
 Open the APK on an Android phone or tablet and allow installing from this source when asked. The app needs no internet once installed, has no ads and no links out of the game.
+
+## Notice for parents and guardians
+
+The first time the app is opened it shows a notice for parents and guardians: who the app is for, that it is a learning aid and not professional advice, screen time and supervision, privacy (no accounts, adverts, purchases or data collection), links, photos and voice, no warranty, and the agreement itself. The game does not open until a grown-up presses and holds **Agree**; **Exit** closes the app. The agreement is remembered on the device and asked again only if the notice text changes (`TERMS_VERSION` in `www/index.html`). It can be read again from the grown-ups panel. The full text is in [DISCLAIMER.md](DISCLAIMER.md).
 
 ## What it encourages
 
