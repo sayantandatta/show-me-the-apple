@@ -91,7 +91,7 @@ main{padding:14px;max-width:1400px;margin:0 auto}
 
 <header>
   <div class="bar">
-    <h1>Word admin</h1>
+    <h1>Word admin <small style="font-weight:400;font-size:12px;color:var(--muted)">page version 24 Dec, 2</small></h1>
     <button class="btn primary" id="addBtn">+ Add a word</button>
     <div class="counts" id="counts"></div>
   </div>
@@ -175,14 +175,16 @@ main{padding:14px;max-width:1400px;margin:0 auto}
 <script>
 const OWNER="sayantandatta",REPO="show-me-the-apple",BRANCH="main";
 const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
-const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/";
+/* photos are loaded from the exact commit, so a new build or save never shows an old cached photo */
+let RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/";
+const pinRaw=sha=>{RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+sha+"/"};
 const CHANGES="next/changes.json";
 const $=id=>document.getElementById(id);
 let TOKEN="";try{TOKEN=localStorage.getItem("sma-admin-token")||""}catch(e){}
 
 /* saved = what is in the repository; draft = what you have changed here and not yet saved */
 /* Every word is kept unless it is marked "delete". Credits are {t: text, u: link}, keyed by word. */
-let BASE=[],WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{},credits:{},add:{}},draft={decisions:{},replace:{},credits:{},add:{}},pending={},shown=60,pickFor=null,crFor=null;
+let LAST=null,BASE=[],WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{},credits:{},add:{}},draft={decisions:{},replace:{},credits:{},add:{}},pending={},shown=60,pickFor=null,crFor=null;
 const slug=w=>w.i.replace(/\.jpg$/,"");
 
 function setStatus(t,err){$("status").textContent=t;$("status").classList.toggle("err",!!err)}
@@ -201,14 +203,18 @@ async function load(){
   if(!TOKEN){$("signIn").hidden=false;setStatus("Connect a GitHub token to start.");return}
   setStatus("Loading the word list…");
   try{
-    const [wj,cj,html]=await Promise.all([raw("www/words.json"),raw(CHANGES),raw("www/index.html")]);
+    const head=(await gh("/git/ref/heads/"+BRANCH)).object.sha;pinRaw(head);
+    const [wj,cj,html,applied]=await Promise.all([raw("www/words.json"),raw(CHANGES),raw("www/index.html"),gh("/contents/next/applied?ref="+head).catch(()=>[])]);
+    LAST=null;const lastFile=(applied||[]).map(f=>f.name).filter(n=>n.endsWith(".json")).sort().pop();
+    if(lastFile){try{LAST=JSON.parse(await raw("next/applied/"+lastFile))}catch(e){}}
     BASE=JSON.parse(wj);
     const m=html&&html.match(/const RETIRED=new Set\((\[[^\]]*\])\)/);RETIRED=new Set(m?JSON.parse(m[1]):[]);
     const c=cj?JSON.parse(cj):{};
     const dels={};for(const k in (c.decisions||{}))if(c.decisions[k]==="delete")dels[k]="delete";  /* older saves also listed "keep" */
     saved={decisions:dels,replace:c.replace||{},credits:c.credits||{},add:c.add||{}};
     draft=JSON.parse(JSON.stringify(saved));pending={};
-    setStatus(cj?"Loaded. Last saved "+new Date(c.updated).toLocaleString()+".":"Loaded. Nothing saved yet.");
+    const built=LAST&&LAST.result?"The last build ("+LAST.applied.slice(0,10)+") put "+LAST.result.replaced.length+" new photos and "+(LAST.result.credited||[]).length+" credits into the app; they show here as the current photos. ":"";
+    setStatus(built+(cj?"Changes waiting for the next build: last saved "+new Date(c.updated).toLocaleString()+".":"Nothing new is waiting for the next build yet."));
   }catch(e){
     if(e.status===401||e.status===403){$("signIn").hidden=false;$("tokenErr").hidden=false;$("tokenErr").textContent="GitHub refused the token. Check it has access to show-me-the-apple.";setStatus("Token refused.",true);return}
     setStatus("Could not load from GitHub: "+e.message,true);return;
@@ -272,8 +278,8 @@ function card(w){
 }
 function refresh(s){mergeWords();const old=document.querySelector('.card[data-s="'+CSS.escape(s)+'"]');const w=WORDS.find(x=>slug(x)===s);if(old&&w)old.replaceWith(card(w));counts()}
 function counts(){
-  const na=Object.keys(draft.add).length,n=WORDS.length,del=Object.keys(draft.decisions).length,nw=WORDS.filter(w=>hasNew(slug(w))).length,nc=Object.keys(draft.credits).length;
-  $("counts").innerHTML="<span><b>"+(n-del)+"</b> kept</span><span><b>"+del+"</b> to delete</span><span><b>"+nw+"</b> new photos</span><span><b>"+nc+"</b> credits</span>"+(na?"<span><b>"+na+"</b> new words</span>":"");
+  const na=Object.keys(draft.add).length,n=WORDS.length,del=Object.keys(draft.decisions).length,nw=WORDS.filter(w=>hasNew(slug(w))).length,nc=WORDS.filter(w=>credit(slug(w))).length,ncw=Object.keys(draft.credits).length;
+  $("counts").innerHTML="<span><b>"+(n-del)+"</b> kept</span><span><b>"+del+"</b> to delete</span><span><b>"+nw+"</b> new photos waiting</span><span><b>"+nc+"</b> credited</span>"+(na?"<span><b>"+na+"</b> new words</span>":"");
   const dt=dirty();$("saveBtn").disabled=!dt;$("saveBtn").textContent=dt?"Save":"Saved";
 }
 function toggleDelete(s){if(draft.decisions[s])delete draft.decisions[s];else draft.decisions[s]="delete";refresh(s)}
@@ -417,6 +423,7 @@ async function save(){
       const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
       try{await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:JSON.stringify({sha:c.sha})})}
       catch(e){if(e.status===422&&attempt<2)continue;throw e}
+      pinRaw(c.sha);
       for(const s in pending)URL.revokeObjectURL(pending[s].url);
       draft.replace=rep;draft.add=add;pending={};saved=JSON.parse(JSON.stringify(draft));
       setStatus("Saved at "+new Date().toLocaleTimeString()+". Nothing changes in the app until you build the next version.");render();return;
