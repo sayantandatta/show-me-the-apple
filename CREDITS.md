@@ -293,3 +293,11 @@ Photos replaced by the owner on 2026-12-24: abacus, acorn, ambulance, anchor, an
 | watermelon |  | https://unsplash.com/s/photos/watermelon |
 | well | Photo by Max Tcvetkov on Unsplash | https://unsplash.com/photos/a-stone-structure-with-a-roof-GQDcJ8hrZXM |
 | whale | Photo by Chinh Le Duc on Unsplash | https://unsplash.com/photos/a-humpback-whale-swims-under-the-surface-of-the-water-P19iVmm7XUA |
+
+Photos replaced by the owner on 2026-12-24: field.
+
+### Photo credits added on 2026-12-24
+
+| Word | Credit | Link |
+|---|---|---|
+| field | Photo by Nick van den Berg on Unsplash | https://unsplash.com/photos/green-grassland-under-clear-sky-tpyh8Eu7LgQ |
