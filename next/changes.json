@@ -1,0 +1,20 @@
+{
+ "app": "show-me-the-apple",
+ "for_version": "next",
+ "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
+ "updated": "2026-12-24T05:38:02.406Z",
+ "decisions": {},
+ "replace": {
+  "field": {
+   "file": "next/img/field.jpg",
+   "sha": "aea1bdba48bf431b9dfd6c6b63388b1d462ad842",
+   "at": "2026-12-24T05:38:02.406Z"
+  }
+ },
+ "credits": {
+  "field": {
+   "t": "Photo by Nick van den Berg on Unsplash",
+   "u": "https://unsplash.com/photos/green-grassland-under-clear-sky-tpyh8Eu7LgQ"
+  }
+ }
+}
