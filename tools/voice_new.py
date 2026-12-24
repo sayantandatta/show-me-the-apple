@@ -1,10 +1,10 @@
-"""Record voice clips for words that do not have them yet (new words from the admin page).
+"""Record voice clips that are missing: new words from the admin page and new cheers.
 Same voice and pace as the rest of the app: Jenny, questions -20%, facts -28%.
 Writes www/audio/p/<slug>.ogg ("Show me the …"), w/<slug>.ogg (naming line) and f/<slug>-N.ogg (facts)."""
-import asyncio, json, pathlib, subprocess, sys
+import asyncio, json, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 A = ROOT / 'www' / 'audio'
-VOICE, PITCH, RATE, FACT_RATE = 'en-US-JennyNeural', '+0Hz', '-20%', '-28%'
+VOICE, PITCH, RATE, FACT_RATE, CHEER_RATE = 'en-US-JennyNeural', '+0Hz', '-20%', '-28%', '-10%'
 
 def encode(src, dst):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-af',
@@ -21,6 +21,10 @@ async def main():
         todo.append((f'w/{s}', w['a'], RATE))
         for n, t in enumerate(w.get('s', []), 1):
             todo.append((f'f/{s}-{n}', t, FACT_RATE))
+    # the cheers in the PRAISE list of www/index.html are clips c/0, c/1, …
+    m = re.search(r'const PRAISE=(\[.*?\]);', open(ROOT / 'www' / 'index.html').read(), re.S)
+    for n, t in enumerate(json.loads(m.group(1)) if m else []):
+        todo.append((f'c/{n}', t, CHEER_RATE))
     todo = [t for t in todo if not (A / (t[0] + '.ogg')).exists()]
     print('clips to record', len(todo), flush=True)
     bad = []

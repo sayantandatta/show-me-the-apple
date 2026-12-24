@@ -74,16 +74,25 @@ body.photos #bg,body.photos #bg2{display:block}
 .board{--cols:2;--rows:2;width:min(100cqw,calc(100cqh * var(--cols) / var(--rows)));aspect-ratio:var(--cols)/var(--rows);display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:clamp(10px,3cqw,20px);padding:4px 4px 10px}
 .board.six{--rows:3}
 /* three pictures: two on top, one centred below; in a row when the phone is on its side */
-.board.three .tile:nth-child(3){grid-column:1/-1;justify-self:center;width:calc((100% - clamp(10px,3cqw,20px))/2)}
-@media (orientation:landscape){.board.three{--cols:3;--rows:1}.board.three .tile:nth-child(3){grid-column:auto;width:auto}}
+.board.three{--cols:3;--rows:1}
+/* three pictures, phone upright: one tall column of big photos, with the buttons and stars in a rail down the right side */
+@media (orientation:portrait){
+  .board.three{--cols:1;--rows:3;gap:10px;padding:2px 2px 8px}
+  .app.three{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:10px 8px}
+  .app.three .stage{grid-column:1;grid-row:1}
+  .app.three .top{grid-column:2;grid-row:1;flex-direction:column;min-height:0;gap:12px;padding-bottom:6px}
+  .app.three .cap{grid-column:1/-1;grid-row:2;min-height:66px}
+  .app.three .jar{flex:1;min-height:0;flex-direction:column;justify-content:space-evenly;width:54px;height:auto;padding:10px 4px;gap:clamp(2px,1.2vh,10px)}
+  .app.three .jar svg{width:34px;height:34px}
+}
 @media (orientation:landscape){.board.six{--cols:3;--rows:2}}
 .tile{border:5px solid var(--blue);padding:5px;border-radius:clamp(16px,4.4cqw,28px);background:#fff;box-shadow:0 6px 0 var(--blue-d);position:relative;min-width:0;min-height:0;transition:transform .15s ease,opacity .25s ease,box-shadow .2s ease,border-color .2s}
 .tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:clamp(10px,3cqw,20px);pointer-events:none;-webkit-user-drag:none;user-select:none}
 .tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--blue-d)}
 /* a photo credit, in fine print below the photo (only for photos that have one) */
-.tile.credited{display:flex;flex-direction:column;gap:2px}
+.tile.credited{display:flex;flex-direction:column;gap:1px;padding-bottom:2px}
 .tile.credited img{flex:1;min-height:0;height:auto}
-.tile .fine{flex:none;font-size:9px;line-height:1.15;color:#6A7F93;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:0 4px;font-family:var(--body);font-weight:500;overflow-wrap:anywhere}
+.tile .fine{flex:none;font-size:6.5px;line-height:1.15;letter-spacing:.01em;color:#6A7F93;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;padding:0 4px;font-family:var(--body);font-weight:500;overflow-wrap:anywhere}
 #wl .fine{font-size:12px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
 #wl .fine a{color:var(--muted)}
 .tile.no{animation:wobble .45s ease;opacity:.5;border-color:#9DB3C6;box-shadow:0 6px 0 #7890A5}
@@ -220,7 +229,8 @@ body.photos #bg,body.photos #bg2{display:block}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const PRAISE=["That's right!","That's correct!","Correct, you're awesome!","Yes! Well done!","You got it! Great job!","Wow, that's right!"];
+const PRAISE=["That's right!","That's correct!","Correct, you're awesome!","Yes! Well done!","You got it! Great job!","Wow, that's right!",
+  "That's fantastic!","Brilliant!","Wow, you are smart!","Super effort!","That's a job well done!","You are smarter than me!","Fabulous!"];
 const LOOKALIKE=[["cup","mug","teapot","jug"],["phone","telephone","remote"],["computer","laptop","keyboard","television"],["bed","cot","cradle","mosquito net","pillow"],["chair","rocking chair","bench","sofa"],
  ["bus","school bus","tram","van"],["train","fast train"],["truck","pickup truck","garbage truck","tow truck","fire truck"],["boat","canoe","sailboat","ship"],["car","taxi","jeep","police car","go-kart"],
  ["basket","laundry basket","shopping cart"],["bowl","soup","cooking pot"],["ball","tennis ball","rugby ball","baseball"],["lion","tiger","leopard","cheetah"],["monkey","gorilla","chimpanzee","orangutan"],
@@ -353,6 +363,7 @@ async function newRound(){
   round=chooseRound(PLAY,byCat,state.level,state.tiles,recent);
   recent.push(round.target.w);if(recent.length>40)recent.shift();
   await preload(round.tiles);
+  $("app").classList.toggle("three",state.tiles===3);
   const b=$("board");b.className="board"+(state.tiles===6?" six":state.tiles===3?" three":"");b.textContent="";
   round.tiles.forEach(w=>{const t=document.createElement("button");t.className="tile";t.setAttribute("aria-label",w.w);
     const im=document.createElement("img");im.src="img/"+w.i;im.alt="";im.draggable=false;t.appendChild(im);

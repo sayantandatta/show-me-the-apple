@@ -21,8 +21,8 @@ Open the APK on an Android phone or tablet and allow installing from this source
 
 ## How it plays
 
-1. Tap the green **Play** button. The voice asks for one word and shows three real photos in framed cards (four or six can be chosen in the grown-ups panel).
-2. A right tap plays a chime, sends a star flying into the star track at the top, and the voice cheers ("That's right!"). A fact about the word follows every third right answer by default. Tapping anywhere during the cheer skips ahead to the next picture.
+1. Tap the green **Play** button. The voice asks for one word and shows three real photos in framed cards, stacked in one tall column with the speaker, stars, lock and exit buttons in a rail down the right side (side by side when the phone is turned on its side). Four or six photos can be chosen in the grown-ups panel.
+2. A right tap plays a chime, sends a star flying into the star track at the top, and the voice cheers with one of 13 lines, such as "That's right!", "Brilliant!" or "Wow, you are smart!". A fact about the word follows every third right answer by default. Tapping anywhere during the cheer skips ahead to the next picture.
 3. A wrong tap plays a soft "boop", the voice names what was tapped ("These are maracas.") and asks for the word again. After two wrong taps the right picture wiggles as a hint.
 4. Five stars fill the star track; the fifth gets a celebration ("Five stars! You're a superstar!") and the track starts again.
 5. After 20 rounds (changeable) an **All done!** screen appears. Playing again needs a press and hold.
@@ -54,7 +54,7 @@ It also lists the whole word bank with search, and each word's photo credit with
 
 ### Photo credits in the game
 
-Each photo's credit is printed in fine print below the photo, for example "Photo by Jane Doe on Unsplash" or "Wikimedia Commons". In the game the credit is plain text, not a link: the whole card is the answer button, so a tap anywhere on it, including on the credit, only answers the question and can never open a web page. The tappable links are in the grown-ups panel's word bank, behind the press-and-hold lock, and in [CREDITS.md](CREDITS.md).
+Each photo's credit is printed in very small print below the photo, for example "Photo by Jane Doe on Unsplash" or "Wikimedia Commons". In the game the credit is plain text, not a link: the whole card is the answer button, so a tap anywhere on it, including on the credit, only answers the question and can never open a web page. The tappable links are in the grown-ups panel's word bank, behind the press-and-hold lock, and in [CREDITS.md](CREDITS.md).
 
 ## The admin page
 
