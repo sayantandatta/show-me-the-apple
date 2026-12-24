@@ -250,7 +250,7 @@ const clash=(a,b)=>a===b||(groupOf[a]&&groupOf[b]&&groupOf[a].some(i=>groupOf[b]
 let WORDS=[],PLAY=[],byCat={};
 const state={level:"easy",tiles:3,stars:0,limit:20,facts:3,scene:"cartoon"};
 /* Photos kept in the word bank but left out of the game because they are hard to recognise. */
-const RETIRED=new Set(["airport","statue","sea","harmonium","king","hair","head"]);
+const RETIRED=new Set(["statue", "king", "hair"]);
 let round=null,busy=true,recent=[],wrongs=0,started=false,played=0,rounds=0,firsts=0,goRounds=0,celebrating=false,skipNow=null,skipAt=0;
 /* session score for grown-ups: how often the first tap was the right one */
 function showScore(){if(!rounds)return;const p=Math.round(100*firsts/rounds);
