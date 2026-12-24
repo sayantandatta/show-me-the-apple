@@ -17,25 +17,26 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 h1{font-size:18px;margin:0;margin-right:auto}
-.counts{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.counts span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg);white-space:nowrap}
+.counts{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.counts span{border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--bg);white-space:nowrap}
 .counts b{font-variant-numeric:tabular-nums}
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;font-weight:600}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.primary:disabled{background:#9DB9D6;border-color:#9DB9D6;cursor:default}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:7px 8px}
 input[type=search],select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px}
-input[type=search]{flex:1;min-width:160px}
+input[type=search]{flex:1 1 100%;min-width:0}
+.bar .grow{flex:1;min-width:0}
+@media (min-width:700px){input[type=search]{flex:1 1 200px}}
 .status{font-size:13px;color:var(--muted)}
 .status.err{color:var(--del)}
 
 main{padding:14px;max-width:1400px;margin:0 auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card.keep{border-color:var(--keep)}
 .card.delete{border-color:var(--del);background:var(--del-bg)}
 .card.delete .ph img{opacity:.35;filter:grayscale(1)}
 .ph{position:relative;aspect-ratio:1;background:#E9F0F6}
@@ -47,11 +48,17 @@ main{padding:14px;max-width:1400px;margin:0 auto}
 .info strong{font-size:17px}
 .cats{color:var(--muted);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
-.acts button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 4px;font-weight:700;font-size:14px}
-.acts .k[aria-pressed=true]{background:var(--keep);border-color:var(--keep);color:#fff}
+.acts button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 2px;font-weight:600;font-size:12.5px;white-space:nowrap;color:var(--blue-d)}
+.acts .d{grid-column:1/-1;font-weight:700;color:var(--del);border-color:#F1C4BF}
 .acts .d[aria-pressed=true]{background:var(--del);border-color:var(--del);color:#fff}
-.acts .up{grid-column:1/-1;font-weight:600;color:var(--blue-d)}
-.acts .undo{grid-column:1/-1;font-weight:600;color:var(--new);border-color:var(--new-bg);background:var(--new-bg)}
+.acts .undo{grid-column:1/-1;color:var(--new);border-color:var(--new-bg);background:var(--new-bg)}
+.cr{font-size:10.5px;line-height:1.3;color:var(--muted);padding:3px 10px 0;overflow-wrap:anywhere}
+.cr a{color:var(--muted)}
+.cr.miss{color:var(--new);font-weight:600}
+.box textarea,.box input[type=url]{border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;font:inherit}
+.box textarea{min-height:72px;resize:vertical}
+.box label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.preview{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 .more{display:block;margin:16px auto}
 
@@ -80,17 +87,16 @@ main{padding:14px;max-width:1400px;margin:0 auto}
   </div>
   <div class="bar">
     <input type="search" id="q" placeholder="Search a word or category" aria-label="Search words">
-    <select id="filter" aria-label="Show">
+    <select id="filter" class="grow" aria-label="Show">
       <option value="all">All words</option>
-      <option value="todo">Not decided yet</option>
-      <option value="keep">Keep</option>
-      <option value="delete">Delete</option>
+      <option value="delete">Marked for delete</option>
       <option value="new">New photo</option>
+      <option value="nocredit">New photo, no credit yet</option>
+      <option value="credit">Has a credit</option>
       <option value="out">Out of play</option>
     </select>
-    <button class="btn primary" id="saveBtn" disabled>Save to repository</button>
+    <button class="btn primary" id="saveBtn" disabled>Save</button>
     <button class="btn" id="buildBtn" title="Apply the saved changes and build the next app version">Build next version</button>
-    <button class="btn ghost" id="signOut">Forget token</button>
   </div>
   <div class="status" id="status" role="status">Loading…</div>
 </header>
@@ -99,6 +105,7 @@ main{padding:14px;max-width:1400px;margin:0 auto}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>No words match.</p>
   <button class="btn more" id="moreBtn" hidden>Show more</button>
+  <p style="text-align:center"><button class="btn ghost" id="signOut">Forget the GitHub token on this device</button></p>
 </main>
 
 <input type="file" id="file" accept="image/*" hidden>
@@ -123,10 +130,19 @@ main{padding:14px;max-width:1400px;margin:0 auto}
   <div class="row"><button class="btn" id="vClose">Close</button></div>
 </div></div>
 
+<div class="sheet" id="credit" hidden><div class="box">
+  <h2 id="crTitle">Photo credit</h2>
+  <p class="note">Paste the credit as the photo site gives it, for example Unsplash's "Photo by … on Unsplash". The link is picked out for you. It will show in fine print below the photo in the next version.</p>
+  <label>Credit<textarea id="crText" placeholder="Photo by Jane Doe on Unsplash"></textarea></label>
+  <label>Link<input type="url" id="crLink" placeholder="https://unsplash.com/photos/…"></label>
+  <p class="preview" id="crPrev"></p>
+  <div class="row"><button class="btn ghost" id="crClear">Remove credit</button><button class="btn" id="crNo">Cancel</button><button class="btn primary" id="crYes">Done</button></div>
+</div></div>
+
 <div class="sheet" id="confirm" hidden><div class="box">
   <h2>Build the next version?</h2>
   <p id="cText"></p>
-  <p class="note">Deleted words lose their photo and voice clips. Replaced photos overwrite the old ones. The change is a normal commit, so it can be undone from the repository history.</p>
+  <p class="note">Every word not marked Delete is kept. Deleted words lose their photo and voice clips. Replaced photos overwrite the old ones, and credits appear in fine print below the photos. The change is a normal commit, so it can be undone from the repository history.</p>
   <div class="row"><button class="btn" id="cNo">Cancel</button><button class="btn primary" id="cYes">Build it</button></div>
 </div></div>
 
@@ -139,7 +155,8 @@ const $=id=>document.getElementById(id);
 let TOKEN="";try{TOKEN=localStorage.getItem("sma-admin-token")||""}catch(e){}
 
 /* saved = what is in the repository; draft = what you have changed here and not yet saved */
-let WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{}},draft={decisions:{},replace:{}},pending={},shown=60,pickFor=null;
+/* Every word is kept unless it is marked "delete". Credits are {t: text, u: link}, keyed by word. */
+let WORDS=[],RETIRED=new Set(),saved={decisions:{},replace:{},credits:{}},draft={decisions:{},replace:{},credits:{}},pending={},shown=60,pickFor=null,crFor=null;
 const slug=w=>w.i.replace(/\.jpg$/,"");
 
 function setStatus(t,err){$("status").textContent=t;$("status").classList.toggle("err",!!err)}
@@ -162,7 +179,8 @@ async function load(){
     WORDS=JSON.parse(wj).sort((a,b)=>a.w.localeCompare(b.w));
     const m=html&&html.match(/const RETIRED=new Set\((\[[^\]]*\])\)/);RETIRED=new Set(m?JSON.parse(m[1]):[]);
     const c=cj?JSON.parse(cj):{};
-    saved={decisions:c.decisions||{},replace:c.replace||{}};
+    const dels={};for(const k in (c.decisions||{}))if(c.decisions[k]==="delete")dels[k]="delete";  /* older saves also listed "keep" */
+    saved={decisions:dels,replace:c.replace||{},credits:c.credits||{}};
     draft=JSON.parse(JSON.stringify(saved));pending={};
     setStatus(cj?"Loaded. Last saved "+new Date(c.updated).toLocaleString()+".":"Loaded. Nothing saved yet.");
   }catch(e){
@@ -175,7 +193,8 @@ $("tokenGo").onclick=()=>{const t=$("tokenIn").value.trim();if(!t)return;TOKEN=t
 $("signOut").onclick=()=>{if(dirty()&&!confirm("You have unsaved changes. Forget the token anyway?"))return;try{localStorage.removeItem("sma-admin-token")}catch(e){}TOKEN="";location.reload()};
 
 /* ---------- state helpers ---------- */
-const decision=s=>draft.decisions[s]||"";
+const decision=s=>draft.decisions[s]==="delete"?"delete":"";
+const credit=s=>draft.credits[s];
 const hasNew=s=>!!(pending[s]||draft.replace[s]);
 function dirty(){return Object.keys(pending).length>0||JSON.stringify(draft)!==JSON.stringify(saved)}
 function photoUrl(w){const s=slug(w);
@@ -187,8 +206,8 @@ function photoUrl(w){const s=slug(w);
 function matches(w){
   const q=$("q").value.trim().toLowerCase(),f=$("filter").value,s=slug(w),d=decision(s);
   if(q&&!(w.w.toLowerCase().includes(q)||w.c.some(c=>c.toLowerCase().includes(q))))return false;
-  if(f==="todo")return !d;if(f==="keep")return d==="keep";if(f==="delete")return d==="delete";
-  if(f==="new")return hasNew(s);if(f==="out")return RETIRED.has(w.w);return true;
+  if(f==="delete")return d==="delete";if(f==="new")return hasNew(s);
+  if(f==="nocredit")return hasNew(s)&&!credit(s);if(f==="credit")return !!credit(s);if(f==="out")return RETIRED.has(w.w);return true;
 }
 function render(){
   const list=WORDS.filter(matches),g=$("grid");g.innerHTML="";
@@ -200,27 +219,57 @@ function render(){
 function card(w){
   const s=slug(w),d=decision(s),el=document.createElement("article");
   el.className="card"+(d?" "+d:"");el.dataset.s=s;
-  el.innerHTML='<div class="ph"><img loading="lazy" alt=""></div><div class="info"><strong></strong><div class="cats"></div></div>'+
-    '<div class="acts"><button class="k">Keep</button><button class="d">Delete</button><button class="up">Upload new photo</button></div>';
+  el.innerHTML='<div class="ph"><img loading="lazy" alt=""></div><div class="cr"></div><div class="info"><strong></strong><div class="cats"></div></div>'+
+    '<div class="acts"><button class="d">Delete</button><button class="up">New photo</button><button class="cb">Add credit</button></div>';
+  const cr=credit(s),crEl=el.querySelector(".cr");
+  if(cr)fine(crEl,cr);else if(hasNew(s)){crEl.classList.add("miss");crEl.textContent="No credit yet"}else crEl.remove();
+  el.querySelector(".cb").textContent=cr?"Edit credit":"Add credit";el.querySelector(".cb").onclick=()=>openCredit(s);
   const img=el.querySelector("img");img.src=photoUrl(w);img.alt=w.w;img.onclick=()=>view(w);
   el.querySelector("strong").textContent=w.w;el.querySelector(".cats").textContent=w.c.join(" · ");
   if(hasNew(s)){const t=document.createElement("span");t.className="tag new";t.textContent=pending[s]?"New photo, not saved":"New photo";el.querySelector(".ph").appendChild(t);
     const u=document.createElement("button");u.className="undo";u.textContent="Use the original photo";u.onclick=()=>undoPhoto(s);el.querySelector(".acts").appendChild(u)}
   if(RETIRED.has(w.w)){const t=document.createElement("span");t.className="tag out";t.textContent="Out of play";el.querySelector(".ph").appendChild(t)}
-  const k=el.querySelector(".k"),x=el.querySelector(".d");
-  k.setAttribute("aria-pressed",d==="keep");x.setAttribute("aria-pressed",d==="delete");
-  k.onclick=()=>decide(s,"keep");x.onclick=()=>decide(s,"delete");
+  const x=el.querySelector(".d");x.setAttribute("aria-pressed",d==="delete");x.textContent=d?"Marked for delete · undo":"Delete";
+  x.onclick=()=>toggleDelete(s);
   el.querySelector(".up").onclick=()=>{pickFor=s;$("file").value="";$("file").click()};
   return el;
 }
 function refresh(s){const old=document.querySelector('.card[data-s="'+CSS.escape(s)+'"]');const w=WORDS.find(x=>slug(x)===s);if(old&&w)old.replaceWith(card(w));counts()}
 function counts(){
-  const n=WORDS.length,v=Object.values(draft.decisions),keep=v.filter(x=>x==="keep").length,del=v.filter(x=>x==="delete").length;
-  const nw=WORDS.filter(w=>hasNew(slug(w))).length;
-  $("counts").innerHTML="<span><b>"+n+"</b> words</span><span><b>"+(n-keep-del)+"</b> to decide</span><span><b>"+keep+"</b> keep</span><span><b>"+del+"</b> delete</span><span><b>"+nw+"</b> new photos</span>";
-  const dt=dirty();$("saveBtn").disabled=!dt;$("saveBtn").textContent=dt?"Save to repository":"Saved";
+  const n=WORDS.length,del=Object.keys(draft.decisions).length,nw=WORDS.filter(w=>hasNew(slug(w))).length,nc=Object.keys(draft.credits).length;
+  $("counts").innerHTML="<span><b>"+(n-del)+"</b> kept</span><span><b>"+del+"</b> to delete</span><span><b>"+nw+"</b> new photos</span><span><b>"+nc+"</b> credits</span>";
+  const dt=dirty();$("saveBtn").disabled=!dt;$("saveBtn").textContent=dt?"Save":"Saved";
 }
-function decide(s,v){if(draft.decisions[s]===v)delete draft.decisions[s];else draft.decisions[s]=v;refresh(s)}
+function toggleDelete(s){if(draft.decisions[s])delete draft.decisions[s];else draft.decisions[s]="delete";refresh(s)}
+/* fine print as it will look under the photo: credit text and the link */
+function fine(el,cr){el.textContent=cr.t?cr.t+" ":"";if(cr.u){const a=document.createElement("a");a.href=cr.u;a.target="_blank";a.rel="noopener";a.textContent=host(cr.u);el.appendChild(a)}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}}
+
+/* ---------- credits: paste whatever the photo site gives you ---------- */
+function openCredit(s){
+  crFor=s;const w=WORDS.find(x=>slug(x)===s),cr=credit(s)||{t:"",u:""};
+  $("crTitle").textContent="Photo credit: "+w.w;$("crText").value=cr.t;$("crLink").value=cr.u;crPreview();$("credit").hidden=false;$("crText").focus();
+}
+const URLRE=/https?:\/\/[^\s<>"')]+/g;
+function splitCredit(txt){const urls=txt.match(URLRE)||[];
+  return {t:txt.replace(URLRE," ").replace(/\s+/g," ").replace(/\s+([.,])/g,"$1").trim(),u:urls.length?urls[urls.length-1]:""}}
+$("crText").addEventListener("paste",e=>{
+  const html=e.clipboardData&&e.clipboardData.getData("text/html");
+  if(html&&/<a\s/i.test(html)){e.preventDefault();const d=new DOMParser().parseFromString(html,"text/html");
+    const links=[...d.querySelectorAll("a[href]")].map(a=>a.href).filter(h=>/^https?:/.test(h));
+    $("crText").value=d.body.textContent.replace(/\s+/g," ").trim();
+    if(links.length)$("crLink").value=cleanUrl(links[links.length-1]);crPreview();return}
+  setTimeout(()=>{const p=splitCredit($("crText").value);if(p.u){$("crText").value=p.t;if(!$("crLink").value)$("crLink").value=cleanUrl(p.u)}crPreview()},0);
+});
+function cleanUrl(u){try{const x=new URL(u);[...x.searchParams.keys()].filter(k=>k.startsWith("utm_")).forEach(k=>x.searchParams.delete(k));return x.toString()}catch(e){return u}}
+$("crText").oninput=$("crLink").oninput=crPreview;
+function crPreview(){const t=$("crText").value.trim(),u=$("crLink").value.trim();$("crPrev").textContent="";
+  if(t||u){$("crPrev").append("Fine print: ");const sp=document.createElement("span");fine(sp,{t,u});$("crPrev").append(sp)}}
+$("crYes").onclick=()=>{const t=$("crText").value.trim(),u=$("crLink").value.trim();
+  if(u&&!/^https?:\/\//.test(u)){$("crPrev").textContent="The link must start with http:// or https://";return}
+  if(t||u)draft.credits[crFor]={t,u};else delete draft.credits[crFor];$("credit").hidden=true;refresh(crFor)};
+$("crNo").onclick=()=>$("credit").hidden=true;
+$("crClear").onclick=()=>{delete draft.credits[crFor];$("credit").hidden=true;refresh(crFor)};
 function undoPhoto(s){if(pending[s]){URL.revokeObjectURL(pending[s].url);delete pending[s]}delete draft.replace[s];refresh(s)}
 
 $("q").oninput=()=>{shown=60;render()};$("filter").onchange=()=>{shown=60;render()};
@@ -242,8 +291,9 @@ $("file").onchange=async()=>{
 };
 function compare(w){
   const s=slug(w);$("vTitle").textContent=w.w+": new photo";
-  $("vBody").innerHTML='<div class="compare"><figure><img alt="Current photo"><figcaption>Current photo (will be deleted)</figcaption></figure><figure><img alt="New photo"><figcaption>New photo, cropped to a square</figcaption></figure></div><p class="note">Press Save to repository to keep it. The app switches to it in the next version.</p>';
+  $("vBody").innerHTML='<div class="compare"><figure><img alt="Current photo"><figcaption>Current photo (will be deleted)</figcaption></figure><figure><img alt="New photo"><figcaption>New photo, cropped to a square</figcaption></figure></div><p class="note">Press Save to keep it. The app switches to it in the next version.</p><div class="row"><button class="btn primary" id="vCredit">Add the credit now</button></div>';
   const ims=$("vBody").querySelectorAll("img");ims[0].src=RAW+"www/img/"+w.i;ims[1].src=pending[s].url;$("viewer").hidden=false;
+  $("vCredit").onclick=()=>{$("viewer").hidden=true;openCredit(s)};
 }
 function view(w){
   $("vTitle").textContent=w.w;$("vBody").innerHTML='<div class="big"><img alt=""></div><p class="note"></p>';
@@ -267,10 +317,10 @@ async function save(){
         tree.push({path:rep[s].file,mode:"100644",type:"blob",sha:blob.sha})}
       /* photos taken back since the last save are removed from the folder */
       for(const s in saved.replace)if(!rep[s])tree.push({path:saved.replace[s].file,mode:"100644",type:"blob",sha:null});
-      const doc={app:REPO,for_version:"next",note:"Written by admin/index.html. Applied by the 'Apply next version' workflow.",updated:new Date().toISOString(),decisions:draft.decisions,replace:rep};
+      const doc={app:REPO,for_version:"next",note:"Written by admin/index.html. Applied by the 'Apply next version' workflow.",updated:new Date().toISOString(),decisions:draft.decisions,replace:rep,credits:draft.credits};
       tree.push({path:CHANGES,mode:"100644",type:"blob",content:JSON.stringify(doc,null,1)+"\n"});
       const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:base,tree})});
-      const kd=Object.values(draft.decisions),msg="Word review: "+kd.filter(x=>x==="keep").length+" keep, "+kd.filter(x=>x==="delete").length+" delete, "+Object.keys(rep).length+" new photos";
+      const msg="Word review: "+Object.keys(draft.decisions).length+" to delete, "+Object.keys(rep).length+" new photos, "+Object.keys(draft.credits).length+" credits";
       const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
       try{await gh("/git/refs/heads/"+BRANCH,{method:"PATCH",body:JSON.stringify({sha:c.sha})})}
       catch(e){if(e.status===422&&attempt<2)continue;throw e}
@@ -286,9 +336,9 @@ window.addEventListener("beforeunload",e=>{if(dirty()){e.preventDefault();e.retu
 /* ---------- build: run the workflow that applies the saved list ---------- */
 $("buildBtn").onclick=()=>{
   if(dirty()){setStatus("Save your changes first, then build.",true);return}
-  const del=Object.values(saved.decisions).filter(x=>x==="delete").length,nw=Object.keys(saved.replace).length;
-  if(!del&&!nw){setStatus("Nothing to apply yet: no deletions or new photos are saved.",true);return}
-  $("cText").textContent="This deletes "+del+" word"+(del===1?"":"s")+" and swaps in "+nw+" new photo"+(nw===1?"":"s")+", then builds a new APK (about 10 minutes).";
+  const del=Object.keys(saved.decisions).length,nw=Object.keys(saved.replace).length,nc=Object.keys(saved.credits).length;
+  if(!del&&!nw&&!nc){setStatus("Nothing to apply yet: no deletions, new photos or credits are saved.",true);return}
+  $("cText").textContent="This deletes "+del+" word"+(del===1?"":"s")+" and swaps in "+nw+" new photo"+(nw===1?"":"s")+", adds "+nc+" credit"+(nc===1?"":"s")+", then builds a new APK (about 10 minutes).";
   $("confirm").hidden=false;
 };
 $("cNo").onclick=()=>$("confirm").hidden=true;

@@ -44,9 +44,11 @@ It also lists the whole word bank with search. Seven words whose photos are hard
 Open the admin page: **https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html**
 
 1. Paste a fine-grained GitHub token for this repository (Contents and Actions: read and write). It stays in that browser.
-2. For each word, choose **Keep** or **Delete**, tap the photo to see it large, or **Upload new photo** (cropped to a square, 400 × 400).
-3. **Save to repository** commits the decisions to `next/changes.json` and new photos to `next/img/`. The app does not change yet, and you can come back and carry on later.
-4. **Build next version** runs the *Apply next version* workflow: deleted words lose their photo and voice clips, new photos replace the old ones, the commit is tagged `v<date>` and a new APK is built. The applied list is kept in `next/applied/`.
+2. Every word is kept unless you press **Delete** on it (press again to undo). Tap a photo to see it large.
+3. **New photo** uploads a replacement, cropped to a 400 × 400 square. The old photo is deleted when the next version is built.
+4. **Add credit** takes the photo credit and link. Paste it as the photo site gives it (Unsplash's "copy attribution" works; the link is picked out). In the next version the credit shows in fine print below the photo, and the word bank in the grown-ups panel shows the full link.
+5. **Save** commits everything to `next/changes.json` and new photos to `next/img/`. The app does not change yet, and you can carry on later.
+6. **Build next version** runs the *Apply next version* workflow: deleted words lose their photo and voice clips, new photos replace the old ones, credits are added to the words and to `CREDITS.md`, the commit is tagged `v<date>` and a new APK is built. The applied list is kept in `next/applied/`.
 
 ## What is inside
 
