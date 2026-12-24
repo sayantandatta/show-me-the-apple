@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-24T03:27:42.521Z",
+ "updated": "2026-12-24T03:42:59.046Z",
  "decisions": {
   "airport": "delete",
   "airship": "delete",
@@ -307,8 +307,8 @@
   },
   "beetle": {
    "file": "next/img/beetle.jpg",
-   "sha": "9d34d820a6cdf7eae8703daad7e5e7d188c55554",
-   "at": "2026-12-23T17:25:18.642Z"
+   "sha": "f47a7eea54a5e21069ee3be911e74cddf38dd585",
+   "at": "2026-12-24T03:42:54.970Z"
   },
   "beetroot": {
    "file": "next/img/beetroot.jpg",
@@ -347,8 +347,8 @@
   },
   "boat": {
    "file": "next/img/boat.jpg",
-   "sha": "08825d620bfa418d67b323eb91ea8a4f1bc3ddaf",
-   "at": "2026-12-23T17:25:26.007Z"
+   "sha": "93289cb36878f786b676d725ea478bc599a4d077",
+   "at": "2026-12-24T03:42:55.772Z"
   },
   "bowl": {
    "file": "next/img/bowl.jpg",
@@ -397,8 +397,8 @@
   },
   "bullock-cart": {
    "file": "next/img/bullock-cart.jpg",
-   "sha": "a6e0c2fff7833f95a0b94d9819c46d9a3c7a9881",
-   "at": "2026-12-23T17:25:34.243Z"
+   "sha": "b139453e9d18e78c6f4b85c842e76d7c44c3e3c3",
+   "at": "2026-12-24T03:42:56.711Z"
   },
   "bus": {
    "file": "next/img/bus.jpg",
@@ -413,7 +413,7 @@
   "cactus": {
    "file": "next/img/cactus.jpg",
    "sha": "6bc14bd69a44d506a462a0eba2b9b619bd5b5436",
-   "at": "2026-12-23T17:25:36.664Z"
+   "at": "2026-12-24T03:42:58.009Z"
   },
   "camel": {
    "file": "next/img/camel.jpg",
@@ -422,8 +422,8 @@
   },
   "camera": {
    "file": "next/img/camera.jpg",
-   "sha": "d438637f3c08524ddc2d2edee8b53c9d08f82347",
-   "at": "2026-12-23T17:25:37.861Z"
+   "sha": "81a833d27daee03c7ae8ccb7cc20e6c8b051878c",
+   "at": "2026-12-24T03:42:58.519Z"
   },
   "candle": {
    "file": "next/img/candle.jpg",
@@ -457,8 +457,8 @@
   },
   "cave": {
    "file": "next/img/cave.jpg",
-   "sha": "c4d8755f00eb57cd71607f2cd4e520a186be4f64",
-   "at": "2026-12-23T17:25:43.707Z"
+   "sha": "dbc5aa7c84beb5c04278ba5db5fd11ce94eb200d",
+   "at": "2026-12-24T03:42:59.046Z"
   },
   "chain": {
    "file": "next/img/chain.jpg",
@@ -869,6 +869,11 @@
    "file": "next/img/avocado.jpg",
    "sha": "df0ea87b723e2a670f86257dee35ce4c4dec066c",
    "at": "2026-12-24T03:27:40.970Z"
+  },
+  "cabbage": {
+   "file": "next/img/cabbage.jpg",
+   "sha": "98268c3376f2a92a4091998d00f9c868ca8c6bd4",
+   "at": "2026-12-24T03:42:57.481Z"
   }
  },
  "credits": {
@@ -951,6 +956,154 @@
   "bee": {
    "t": "Photo by Ankith Choudhary on Unsplash",
    "u": "https://unsplash.com/photos/honeybee-perched-on-yellow-flower-in-close-up-photography-during-daytime-AbBZKCPzLQQ"
+  },
+  "beetle": {
+   "t": "Photo by Dóra Pápai on Unsplash",
+   "u": "https://unsplash.com/photos/a-vibrant-iridescent-beetle-rests-on-a-rustic-wooden-branch-nWwYPIWXH6Y"
+  },
+  "beetroot": {
+   "t": "Photo by Emma-Jane Hobden on Unsplash",
+   "u": "https://unsplash.com/photos/green-and-red-chili-peppers-lFxgx7Snyfw"
+  },
+  "bell": {
+   "t": "Photo by Luis Felipe Lins on Unsplash",
+   "u": "https://unsplash.com/photos/brown-bell-ICccs4u7-yM"
+  },
+  "bicycle": {
+   "t": "Photo by Robert Bye on Unsplash",
+   "u": "https://unsplash.com/photos/gray-fixie-bike-leaning-on-black-wall-tG36rvCeqng"
+  },
+  "biscuit": {
+   "t": "Photo by Shreyak Singh on Unsplash",
+   "u": "https://unsplash.com/photos/brown-cookies-on-blue-ceramic-plate-bZ_mzIMuTLI"
+  },
+  "black-panther": {
+   "t": "Photo by Jakub Neskora on Unsplash",
+   "u": "https://unsplash.com/photos/a-black-panther-calmly-rests-on-a-rocky-surface-qyGerklowcU"
+  },
+  "blackberry": {
+   "t": "Photo by Antonio Zarza on Unsplash",
+   "u": "https://unsplash.com/photos/blackberries-and-red-berries-on-a-branch-n82i__VV8ps"
+  },
+  "blueberry": {
+   "t": "Photo by Melissa Belanger on Unsplash",
+   "u": "https://unsplash.com/photos/closeup-of-fresh-blueberries-usE0kpV_yLo"
+  },
+  "boat": {
+   "t": "Photo by Jamie Morrison on Unsplash",
+   "u": "https://unsplash.com/photos/yellow-canoe-on-body-of-water-QopVyFOTdTw"
+  },
+  "bowl": {
+   "t": "Photo by Liu T. Corriveau on Unsplash",
+   "u": "https://unsplash.com/photos/a-simple-white-bowl-on-a-white-background-ka8gj7iAMMk"
+  },
+  "box": {
+   "t": "Photo by Kelli McClintock on Unsplash",
+   "u": "https://unsplash.com/photos/white-box-on-white-table-GopRYASfsOc"
+  },
+  "boy": {
+   "t": "AI Generated Illustration",
+   "u": ""
+  },
+  "bread": {
+   "t": "Photo by Charles Chen on Unsplash",
+   "u": "https://unsplash.com/photos/sliced-white-bread-on-wooden-board-w2ZFjDnUL3w"
+  },
+  "brick": {
+   "t": "AI Generated Illustration",
+   "u": ""
+  },
+  "bridge": {
+   "t": "Photo by Modestas Urbonas on Unsplash",
+   "u": "https://unsplash.com/photos/golden-gate-bridge-san-francisco-california-vj_9l20fzj0"
+  },
+  "broom": {
+   "t": "Photo by Saskia Wustefeld on Unsplash",
+   "u": "https://unsplash.com/photos/brown-broom-on-gray-concrete-floor-FVwK84jBaYk"
+  },
+  "bubble": {
+   "t": "Photo by Andrew Keymaster on Unsplash",
+   "u": "https://unsplash.com/photos/green-and-white-bubbles-during-daytime-3vf0fBw15HY"
+  },
+  "bucket": {
+   "t": "Photo by Andrew Keymaster on Unsplash",
+   "u": "https://unsplash.com/photos/green-and-white-bubbles-during-daytime-3vf0fBw15HY"
+  },
+  "bullock-cart": {
+   "t": "Photo by Adi K on Unsplash",
+   "u": "https://unsplash.com/photos/a-man-riding-on-the-back-of-a-ox-drawn-carriage-Y6eQz9wb42g"
+  },
+  "bus": {
+   "t": "Photo by Teddy O on Unsplash",
+   "u": "https://unsplash.com/photos/yellow-and-black-bus-on-road-at-daytime-jtpcrnqP2Mc"
+  },
+  "button": {
+   "t": "Photo by Anna Khromova on Unsplash",
+   "u": "https://unsplash.com/photos/a-colorful-assortment-of-buttons-scattered-on-a-white-surface-o9Oj3iWuW6U"
+  },
+  "cabbage": {
+   "t": "Photo by Everest Louis on Unsplash",
+   "u": "https://unsplash.com/photos/a-large-green-cabbage-growing-in-the-soil-AS3M6jI1fP0"
+  },
+  "cactus": {
+   "t": "Photo by Alex Furgiuele on Unsplash",
+   "u": "https://unsplash.com/photos/cactus-plant-UkH7L-aag8A"
+  },
+  "camel": {
+   "t": "Photo by Yana Yuzvenko on Unsplash",
+   "u": "https://unsplash.com/photos/camel-standing-on-desert-B-rnDwqZ_g8"
+  },
+  "camera": {
+   "t": "Photo by BAILEY MAHON on Unsplash",
+   "u": "https://unsplash.com/photos/person-holding-black-dslr-camera-2b6K4uy0Hbc"
+  },
+  "candle": {
+   "t": "Photo by Sixteen Miles Out on Unsplash",
+   "u": "https://unsplash.com/photos/a-single-lit-candle-glows-in-the-dark-QhlWFtwBBlI"
+  },
+  "capsicum": {
+   "t": "Photo by Irene Kredenets on Unsplash",
+   "u": "https://unsplash.com/photos/four-assorted-colored-bell-peppers-0PUoXmsCSDQ"
+  },
+  "car": {
+   "t": "Photo by Joey Banks on Unsplash",
+   "u": "https://unsplash.com/photos/ford-mustang-parked-on-asphalt-lot-YApiWyp0lqo"
+  },
+  "carrot": {
+   "t": "Photo by K8 on Unsplash",
+   "u": "https://unsplash.com/photos/carrots-with-green-leafy-tops-GHRT9j21m2M"
+  },
+  "cashew": {
+   "t": "Photo by Mockup Graphics on Unsplash",
+   "u": "https://unsplash.com/photos/brown-wooden-round-bowl-with-white-background-xWRwCmhcWDM"
+  },
+  "cauliflower": {
+   "t": "Photo by engin akyurt on Unsplash",
+   "u": "https://unsplash.com/photos/fresh-cauliflower-heads-displayed-at-market-cjxRVLDLG8w"
+  },
+  "chain": {
+   "t": "Photo by Felicia Montenegro on Unsplash",
+   "u": "https://unsplash.com/photos/a-close-up-of-a-chain-with-a-sky-in-the-background-VKnWrMnxahg"
+  },
+  "cave": {
+   "t": "Photo by Joshua Sortino on Unsplash",
+   "u": "https://unsplash.com/photos/photo-of-light-towards-inside-of-cave-rAqzj79GUmA"
+  },
+  "chair": {
+   "t": "Photo by Kelly Miller on Unsplash",
+   "u": "https://unsplash.com/photos/brown-wooden-chair-on-grass-covered-plain-BL6XQLZeXpg"
+  },
+  "cherry": {
+   "t": "Photo by Quaritsch Photography on Unsplash",
+   "u": "https://unsplash.com/photos/red-cherry-INprSEBbfG4"
+  },
+  "chickpeas": {
+   "t": "Photo by Karyna Panchenko on Unsplash",
+   "u": "https://unsplash.com/photos/a-bowl-filled-with-chickpeas-sitting-on-top-of-a-table-5352eOUYay4"
+  },
+  "clock": {
+   "t": "Photo by Ocean Ng on Unsplash",
+   "u": "https://unsplash.com/photos/round-analog-wall-clock-pointing-at-1009-L0xOtAnv94Y"
   }
  }
 }
