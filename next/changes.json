@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-24T04:47:05.157Z",
+ "updated": "2026-12-24T05:06:42.028Z",
  "decisions": {
   "airport": "delete",
   "airship": "delete",
@@ -321,7 +321,55 @@
   "tambourine": "delete",
   "tangerine": "delete",
   "tanker": "delete",
-  "tapir": "delete"
+  "tapir": "delete",
+  "tea-set": "delete",
+  "tennis-ball": "delete",
+  "toad": "delete",
+  "toast": "delete",
+  "toaster": "delete",
+  "tofu": "delete",
+  "tongs": "delete",
+  "toolbox": "delete",
+  "tornado": "delete",
+  "toucan": "delete",
+  "tow-truck": "delete",
+  "tower-crane": "delete",
+  "toy-car": "delete",
+  "toy-shop": "delete",
+  "toy-train": "delete",
+  "traffic-cone": "delete",
+  "tram": "delete",
+  "trash-can": "delete",
+  "tray": "delete",
+  "tummy": "delete",
+  "tricycle": "delete",
+  "triceratops": "delete",
+  "turban": "delete",
+  "turtle": "delete",
+  "tyre": "delete",
+  "ukulele": "delete",
+  "uniform": "delete",
+  "upma": "delete",
+  "vada": "delete",
+  "van": "delete",
+  "vase": "delete",
+  "vest": "delete",
+  "volcano": "delete",
+  "volleyball": "delete",
+  "wardrobe": "delete",
+  "warthog": "delete",
+  "wasp": "delete",
+  "watering-can": "delete",
+  "weighing-scale": "delete",
+  "wheelbarrow": "delete",
+  "wheelchair": "delete",
+  "wild-boar": "delete",
+  "wombat": "delete",
+  "worm": "delete",
+  "yacht": "delete",
+  "yam": "delete",
+  "yogurt": "delete",
+  "zebra-crossing": "delete"
  },
  "replace": {
   "abacus": {
@@ -1143,6 +1191,71 @@
    "file": "next/img/tea.jpg",
    "sha": "05c9b48a241facd82733f89e3629552cf6392b1a",
    "at": "2026-12-24T04:47:05.157Z"
+  },
+  "teddy-bear": {
+   "file": "next/img/teddy-bear.jpg",
+   "sha": "a0a50ee4f6390b10d3259c89cea3be825ffa1a54",
+   "at": "2026-12-24T05:06:32.708Z"
+  },
+  "television": {
+   "file": "next/img/television.jpg",
+   "sha": "66e2160ca5b0f7ce6d9b123be75d69694cdea6e4",
+   "at": "2026-12-24T05:06:33.484Z"
+  },
+  "toe": {
+   "file": "next/img/toe.jpg",
+   "sha": "977baea6e374d917185c1f75e9f47a7f2ed4d3f7",
+   "at": "2026-12-24T05:06:34.249Z"
+  },
+  "tomato": {
+   "file": "next/img/tomato.jpg",
+   "sha": "efd6c99a212d57b8fb46963cf1fae812d1b091c6",
+   "at": "2026-12-24T05:06:35.043Z"
+  },
+  "train": {
+   "file": "next/img/train.jpg",
+   "sha": "14ec810f6aa2e4a09b4f0dac2fbc0ee7b0886103",
+   "at": "2026-12-24T05:06:36.049Z"
+  },
+  "umbrella": {
+   "file": "next/img/umbrella.jpg",
+   "sha": "b9011e9b142d6831f74b2b663a0f78e028215ac9",
+   "at": "2026-12-24T05:06:36.788Z"
+  },
+  "vacuum-cleaner": {
+   "file": "next/img/vacuum-cleaner.jpg",
+   "sha": "84660c4c9996e368fcb92c2528c6f1530ce6b581",
+   "at": "2026-12-24T05:06:37.307Z"
+  },
+  "violin": {
+   "file": "next/img/violin.jpg",
+   "sha": "00020b4c8d0ad9e34069468e5bdeec4848e4fb43",
+   "at": "2026-12-24T05:06:38.295Z"
+  },
+  "wallet": {
+   "file": "next/img/wallet.jpg",
+   "sha": "a050eabd7c3b3625463be1885ff6aa875d48ed24",
+   "at": "2026-12-24T05:06:39.045Z"
+  },
+  "walnut": {
+   "file": "next/img/walnut.jpg",
+   "sha": "cd8ac758cbb4bfda4e40c4cfb17bef434e97b283",
+   "at": "2026-12-24T05:06:39.999Z"
+  },
+  "watermelon": {
+   "file": "next/img/watermelon.jpg",
+   "sha": "89485a75f2a332d812e17aa5f6cc25125d814479",
+   "at": "2026-12-24T05:06:40.540Z"
+  },
+  "well": {
+   "file": "next/img/well.jpg",
+   "sha": "bb8213a7727e477c29bc815e7df2b6266f10b88f",
+   "at": "2026-12-24T05:06:41.503Z"
+  },
+  "whale": {
+   "file": "next/img/whale.jpg",
+   "sha": "9f5bc8803d582dbb5878b8f315df2a829dd1c698",
+   "at": "2026-12-24T05:06:42.028Z"
   }
  },
  "credits": {
@@ -1789,6 +1902,62 @@
   "tea": {
    "t": "Photo by Svitlana on Unsplash",
    "u": "https://unsplash.com/photos/clear-glass-mug-with-brown-liquid-inside-eXw6CPGWwcg"
+  },
+  "teddy-bear": {
+   "t": "Photo by Carter Baran on Unsplash",
+   "u": "https://unsplash.com/photos/brown-teddy-bear-with-black-and-white-bow-tie-75IgLbgqRls"
+  },
+  "television": {
+   "t": "Photo by Oscar Nord on Unsplash",
+   "u": "https://unsplash.com/photos/a-flat-screen-tv-sitting-on-top-of-a-white-cabinet-Sd87V72cJEU"
+  },
+  "toe": {
+   "t": "Photo by C WC on Unsplash",
+   "u": "https://unsplash.com/photos/a-persons-bare-feet-in-a-bathtub-KH4AAPjb-tI"
+  },
+  "tomato": {
+   "t": "Photo by Trương Tuyết Ly on Unsplash",
+   "u": "https://unsplash.com/photos/a-single-red-tomato-with-green-stem-casting-a-shadow-LLAWazUCB3Q"
+  },
+  "train": {
+   "t": "Photo by Jacques Bopp on Unsplash",
+   "u": "https://unsplash.com/photos/red-and-white-train-near-trees-during-daytime-CIb3g_RUlb0"
+  },
+  "umbrella": {
+   "t": "Photo by Vincent Péré on Unsplash",
+   "u": "https://unsplash.com/photos/blue-yellow-and-red-umbrella-VeTPeODeFEU"
+  },
+  "vacuum-cleaner": {
+   "t": "Photo by Dreame Vacuum Cleaner on Unsplash",
+   "u": "https://unsplash.com/photos/a-person-using-a-cordless-vacuum-cleaner-on-a-floor-yy-msv5-LFo"
+  },
+  "violin": {
+   "t": "Photo by Ria Nurul Kamariah on Unsplash",
+   "u": "https://unsplash.com/photos/a-violin-sitting-on-top-of-sheet-music-Ro7BTZEuqwE"
+  },
+  "walking-stick": {
+   "t": "Photo by Ethan Rougon on Unsplash",
+   "u": "https://unsplash.com/photos/brown-wooden-box-on-white-surface-oIlix2slmsI"
+  },
+  "wallet": {
+   "t": "Photo by Ethan Rougon on Unsplash",
+   "u": "https://unsplash.com/photos/brown-wooden-box-on-white-surface-oIlix2slmsI"
+  },
+  "walnut": {
+   "t": "Photo by Pranjall Kumar on Unsplash",
+   "u": "https://unsplash.com/photos/brown-garlic-on-brown-bowl-9o2jAhtTdK8"
+  },
+  "watermelon": {
+   "t": "",
+   "u": "https://unsplash.com/s/photos/watermelon"
+  },
+  "well": {
+   "t": "Photo by Max Tcvetkov on Unsplash",
+   "u": "https://unsplash.com/photos/a-stone-structure-with-a-roof-GQDcJ8hrZXM"
+  },
+  "whale": {
+   "t": "Photo by Chinh Le Duc on Unsplash",
+   "u": "https://unsplash.com/photos/a-humpback-whale-swims-under-the-surface-of-the-water-P19iVmm7XUA"
   }
  }
 }
