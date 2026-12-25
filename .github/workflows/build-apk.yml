@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths-ignore: ['admin/**', 'next/**', 'README.md']
+    paths-ignore: ['admin/**', 'next/**', 'docs/**', 'store/**', '**.md']
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,24 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../ShowMeTheApple.apk
+      - name: Build the signed release bundle for Google Play (skipped until the signing key exists)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::notice::No signing key yet, so no Play bundle was built. Run the 'Create signing key' workflow once."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+          cd android
+          ./gradlew bundleRelease --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab ../ShowMe.aab
+          rm -f "$RUNNER_TEMP/upload.jks"
+          echo "::notice::Play bundle built: ShowMe.aab, version code $GITHUB_RUN_NUMBER"
       - uses: actions/upload-artifact@v4
         with:
           name: ShowMeTheApple-apk
@@ -43,6 +61,8 @@ jobs:
         with:
           tag_name: latest
           name: Show Me (latest build)
-          body: "Android APK built from the latest commit. Download ShowMeTheApple.apk, open it on the phone or tablet, and allow installing from this source when asked."
-          files: ShowMeTheApple.apk
+          body: "Built from the latest commit. ShowMeTheApple.apk installs directly on a phone or tablet (allow installing from this source when asked). ShowMe.aab, when present, is the signed bundle to upload to Google Play Console."
+          files: |
+            ShowMeTheApple.apk
+            ShowMe.aab
           prerelease: false
