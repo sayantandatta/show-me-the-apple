@@ -2,7 +2,7 @@
  "app": "show-me-the-apple",
  "for_version": "next",
  "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
- "updated": "2026-12-24T05:54:03.830Z",
+ "updated": "2026-12-25T05:06:41.978Z",
  "decisions": {},
  "replace": {
   "almond": {
@@ -15,7 +15,24 @@
   "almond": {
    "t": "Photo by Elisabeth Rosenak on Unsplash",
    "u": "https://unsplash.com/photos/a-pile-of-almonds-sitting-on-top-of-each-other-kAWWYOq1cIs"
+  },
+  "tumbler": {
+   "t": "Photo by Andrew Neel on Unsplash",
+   "u": "https://unsplash.com/photos/person-holding-gray-stainless-steel-drinking-cup-_71nlAn-2YA"
   }
  },
- "add": {}
+ "add": {
+  "tumbler": {
+   "w": "tumbler",
+   "c": [
+    "things at home"
+   ],
+   "s": [
+    "You use a tumbler to drink water"
+   ],
+   "a": "This is a tumbler.",
+   "file": "next/new/tumbler.jpg",
+   "sha": "30bca5ede5105c00a075a404ccb5eda242caa873"
+  }
+ }
 }
