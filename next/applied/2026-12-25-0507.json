@@ -34,5 +34,21 @@
    "file": "next/new/tumbler.jpg",
    "sha": "30bca5ede5105c00a075a404ccb5eda242caa873"
   }
+ },
+ "applied": "2026-12-25-0507",
+ "result": {
+  "added": [
+   "tumbler"
+  ],
+  "deleted": [],
+  "replaced": [
+   "almond"
+  ],
+  "credited": [
+   "almond",
+   "tumbler"
+  ],
+  "back_in_play": [],
+  "words_now": 625
  }
 }

@@ -301,3 +301,12 @@ Photos replaced by the owner on 2026-12-24: field.
 | Word | Credit | Link |
 |---|---|---|
 | field | Photo by Nick van den Berg on Unsplash | https://unsplash.com/photos/green-grassland-under-clear-sky-tpyh8Eu7LgQ |
+
+Photos replaced by the owner on 2026-12-25: almond.
+
+### Photo credits added on 2026-12-25
+
+| Word | Credit | Link |
+|---|---|---|
+| almond | Photo by Elisabeth Rosenak on Unsplash | https://unsplash.com/photos/a-pile-of-almonds-sitting-on-top-of-each-other-kAWWYOq1cIs |
+| tumbler | Photo by Andrew Neel on Unsplash | https://unsplash.com/photos/person-holding-gray-stainless-steel-drinking-cup-_71nlAn-2YA |
