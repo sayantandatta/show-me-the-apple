@@ -6,10 +6,10 @@ def runNumber = System.getenv("GITHUB_RUN_NUMBER")
 def keystoreFile = System.getenv("KEYSTORE_FILE")
 
 android {
-    namespace "com.sayantandatta.showmetheapple"
+    namespace "com.sayantandatta.showme"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.sayantandatta.showmetheapple"
+        applicationId "com.sayantandatta.showme"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode runNumber ? runNumber.toInteger() : 1

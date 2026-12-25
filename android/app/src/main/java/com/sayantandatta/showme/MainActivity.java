@@ -1,4 +1,4 @@
-package com.sayantandatta.showmetheapple;
+package com.sayantandatta.showme;
 
 import android.os.Bundle;
 import android.view.WindowManager;

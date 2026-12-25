@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Show Me</title>
-<meta name="claude:search" content="A picture game for toddlers aged two and a half to three. A voice says show me the apple, the child taps the matching real photo out of four or six, and hears cheerful praise and one fact about the word. Easy level picks pictures from the same category, hard level mixes random objects. Includes a grown-ups panel with a 500-noun word bank, categories and knowledge sentences. Also called a first words quiz or tap the picture flashcards.">
+<meta name="claude:search" content="Show Me: a picture word game for young children aged about two to five. A voice asks for a word, the child taps the matching real photo out of three, and hears cheerful praise and sometimes a fact about the word. Easy level picks pictures from the same category, hard level mixes them. Includes a grown-ups panel with the word bank, settings and photo credits.">
 <style>@font-face{font-family:"Baloo 2";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Nunito";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}</style>
 <style>
 /* Plan: a bright cartoon day, after the reference screenshots. Sky and hills behind, white photo cards with thick blue frames,
@@ -128,7 +128,7 @@ body.photos #bg,body.photos #bg2{display:block}
       <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16"/></svg></button>
   </div>
   <div class="stage" id="stage"><div class="board" id="board" aria-live="off"></div></div>
-  <div class="cap" aria-live="polite"><b id="capBig">Show me the apple</b><span id="capSmall"></span></div>
+  <div class="cap" aria-live="polite"><b id="capBig">Show me…</b><span id="capSmall"></span></div>
 </div>
 
 <style>
@@ -260,6 +260,7 @@ body.photos #bg,body.photos #bg2{display:block}
       <div class="seg" role="group" aria-labelledby="scLab"><button data-scene="cartoon">Cartoon sky</button><button data-scene="photos">Your photos</button></div></div>
     <p class="facts">Easy shows pictures that share one category with the answer, such as four fruits. Hard mixes any objects. Look-alikes such as cup and mug never appear together. After the set number of rounds the game shows an "All done!" screen. The lock and exit buttons need a press and hold, so little fingers stay in the game.</p>
     <div class="row"><button class="more" id="termsBtn" style="align-self:flex-start">Read the notice for parents and guardians</button></div>
+    <p class="facts">Privacy: the app collects no personal information. <a href="https://github.com/sayantandatta/show-me-the-apple/blob/main/PRIVACY.md" target="_blank" rel="noopener">Read the privacy policy</a> (opens a website).</p>
     <h3>Word bank</h3>
     <p class="facts" id="bankFacts"></p>
     <div class="row"><input id="q" type="search" placeholder="Search a word or a category, such as fruits" aria-label="Search the word bank" autocomplete="off"></div>

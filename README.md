@@ -4,10 +4,11 @@ A tap-the-picture word game for toddlers aged about 2½ to 3. A friendly voice s
 
 | | |
 |---|---|
-| **Download the Android app** | [ShowMeTheApple.apk](https://github.com/sayantandatta/show-me-the-apple/releases/download/latest/ShowMeTheApple.apk) |
+| **Download the Android app** | [ShowMe.apk](https://github.com/sayantandatta/show-me-the-apple/releases/download/latest/ShowMe.apk) |
 | **Admin page** (review words, photos and credits; add new words) | [raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html](https://raw.githack.com/sayantandatta/show-me-the-apple/main/admin/index.html) |
 | **Photo and voice credits** | [CREDITS.md](CREDITS.md) |
 | **Notice for parents and guardians** (shown on first open) | [DISCLAIMER.md](DISCLAIMER.md) |
+| **Privacy policy** | [PRIVACY.md](PRIVACY.md) |
 
 Open the APK on an Android phone or tablet and allow installing from this source when asked. The app needs no internet once installed, has no ads and no links out of the game.
 
@@ -118,7 +119,7 @@ The naming line fits the word: "This is an apple", "These are grapes", "This is 
 
 ## Building
 
-Every push to `main` builds `ShowMeTheApple.apk` with GitHub Actions and attaches it to the **latest** release, so the download link above always points to the newest build.
+Every push to `main` builds `ShowMe.apk` with GitHub Actions and attaches it to the **latest** release, so the download link above always points to the newest build.
 
 To build by hand you need Node 20, JDK 21 and the Android SDK:
 
@@ -129,6 +130,20 @@ cd android && ./gradlew assembleDebug
 ```
 
 The APK appears at `android/app/build/outputs/apk/debug/app-debug.apk`. It is a debug build, signed with a debug key: fine for installing at home, not for a store.
+
+### Google Play bundle
+
+The app targets Android 16 (API level 36). Once a signing key is stored, every build also produces `ShowMe.aab`, a signed release bundle for Google Play Console, and attaches it to the **latest** release. Each build gets the next version code.
+
+To create the signing key (once):
+
+1. On GitHub, create a fine-grained personal access token for this repository with **Secrets: Read and write**.
+2. In the repository, open **Settings → Secrets and variables → Actions** and add it as a secret named `ADMIN_TOKEN`.
+3. Open **Actions → Create signing key → Run workflow**. It creates the upload key and stores it as the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. The key never leaves GitHub.
+4. Delete the `ADMIN_TOKEN` secret and the token.
+5. Run **Actions → Build Android APK → Run workflow**. The release now includes `ShowMe.aab`.
+
+Google Play App Signing keeps the app's real signing key at Google. If the upload key is ever lost, Play Console support can reset it.
 
 ## Changing things
 

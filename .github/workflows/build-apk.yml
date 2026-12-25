@@ -33,7 +33,7 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../ShowMeTheApple.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../ShowMe.apk
       - name: Build the signed release bundle for Google Play (skipped until the signing key exists)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -54,15 +54,15 @@ jobs:
           echo "::notice::Play bundle built: ShowMe.aab, version code $GITHUB_RUN_NUMBER"
       - uses: actions/upload-artifact@v4
         with:
-          name: ShowMeTheApple-apk
-          path: ShowMeTheApple.apk
+          name: ShowMe-apk
+          path: ShowMe.apk
       - name: Publish APK as the "latest" release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Show Me (latest build)
-          body: "Built from the latest commit. ShowMeTheApple.apk installs directly on a phone or tablet (allow installing from this source when asked). ShowMe.aab, when present, is the signed bundle to upload to Google Play Console."
+          body: "Built from the latest commit. ShowMe.apk installs directly on a phone or tablet (allow installing from this source when asked). ShowMe.aab, when present, is the signed bundle to upload to Google Play Console."
           files: |
-            ShowMeTheApple.apk
+            ShowMe.apk
             ShowMe.aab
           prerelease: false

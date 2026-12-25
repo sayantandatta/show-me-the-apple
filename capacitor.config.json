@@ -1,5 +1,5 @@
 {
-  "appId": "com.sayantandatta.showmetheapple",
+  "appId": "com.sayantandatta.showme",
   "appName": "Show Me",
   "webDir": "www",
   "android": { "allowMixedContent": false, "backgroundColor": "#ffffff" },
