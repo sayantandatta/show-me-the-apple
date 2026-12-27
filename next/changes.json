@@ -1,0 +1,30 @@
+{
+ "app": "show-me-the-apple",
+ "for_version": "next",
+ "note": "Written by admin/index.html. Applied by the 'Apply next version' workflow.",
+ "updated": "2026-12-27T14:12:44.995Z",
+ "decisions": {},
+ "replace": {
+  "almond": {
+   "file": "next/img/almond.jpg",
+   "sha": "b122aa3e2e46b4794d9d4bddc567093b12612e99",
+   "at": "2026-12-24T05:54:03.830Z"
+  },
+  "envelope": {
+   "file": "next/img/envelope.jpg",
+   "sha": "38fd1809dbc6dda92c02f65dc7bcf42c762cf227",
+   "at": "2026-12-27T14:12:44.995Z"
+  }
+ },
+ "credits": {
+  "almond": {
+   "t": "Photo by Elisabeth Rosenak on Unsplash",
+   "u": "https://unsplash.com/photos/a-pile-of-almonds-sitting-on-top-of-each-other-kAWWYOq1cIs"
+  },
+  "envelope": {
+   "t": "Photo by Valeria Reverdo on Unsplash",
+   "u": "https://unsplash.com/photos/a-white-envelope-on-a-black-background-Axli9F0n26A"
+  }
+ },
+ "add": {}
+}
