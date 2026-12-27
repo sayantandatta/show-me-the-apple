@@ -27,7 +27,7 @@ The app keeps a few settings on the device so the game works as you left it:
 - the grown-ups settings (level, number of pictures, rounds per go, how often facts are read, background)
 - that the notice for parents and guardians was agreed to
 
-This information never leaves the device. It is deleted when you clear the app's storage or uninstall the app.
+This information never leaves the device. The app sends it nowhere, and it is excluded from Android's cloud backup and phone-to-phone transfer. It is deleted when you clear the app's storage or uninstall the app.
 
 ## Internet use
 
